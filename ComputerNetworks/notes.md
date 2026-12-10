@@ -253,3 +253,54 @@ cwnd:  1 -> 2 -> 4 -> 8 (ssthresh) -> 9 -> 10 ... [3 Dup ACKs] -> 5 -> 6 ...
 
 - **Common mistakes:** Mixing up `rwnd` (receiver's limit) with `cwnd` (network's limit), or dropping `cwnd` to `1` on 3 Duplicate ACKs (that's only for Timeouts; 3 Dup ACKs halves `cwnd`).
 - **Interview/exam one-liner:** *"TCP caps in-flight data at `min(rwnd, cwnd)`: Slow Start doubles `cwnd` to `ssthresh`, AIMD grows `+1` per RTT, 3 Dup ACKs halve `cwnd`, and Timeouts reset `cwnd` to `1`."*
+
+---
+
+## 13. HTTP Evolution (Intermediate)
+
+- **HTTP Basics:** Stateless request–response protocol (methods: `GET`, `POST`, `PUT`, `DELETE`). Login state is carried via **cookies / auth tokens** in request headers.
+- **Status Codes:** `2xx` = Success (`200 OK`) | `3xx` = Redirect (`301`) | `4xx` = Client error (`401`, `404`) | `5xx` = Server error (`500`, `502`).
+- **HTTP/1.1 (TCP):** Adds `Keep-Alive` (reuses 1 TCP connection), but suffers from **HTTP Head-of-Line (HoL) blocking** (1 request/response at a time per connection → browsers open **6 parallel TCP connections**).
+- **HTTP/2 (TCP):** Adds **Multiplexing** (interleaves many streams over **1** TCP connection) + **HPACK header compression**. Still suffers from **TCP HoL blocking** (1 lost TCP packet stalls *all* streams).
+- **HTTP/3 (QUIC over UDP):** Runs **QUIC** (UDP + built-in TLS 1.3) in user space; streams are **independent** (no cross-stream HoL blocking) and setup is **1-RTT / 0-RTT**. Falls back to HTTP/2 if a firewall blocks UDP `:443`.
+
+```
+HTTP/1.1:  [Conn 1: Req1 -> Wait -> Resp1] + 5 more TCP connections
+HTTP/2:    [1 TCP Conn: Stream1 + Stream2 interleaved] -> 1 lost pkt stalls ALL
+HTTP/3:    [1 QUIC/UDP Conn: Stream1 | Stream2 independent] -> 1 lost pkt stalls ONLY that stream
+```
+
+- **Common mistakes:** Confusing **HTTP HoL blocking** (1.1: sequential requests) with **TCP HoL blocking** (2: one lost TCP packet stalls all multiplexed streams).
+- **Interview/exam one-liner:** *"HTTP/1.1 had HTTP HoL blocking, HTTP/2 fixed it with multiplexing over 1 TCP connection (leaving TCP HoL blocking), and HTTP/3 solved that using independent QUIC streams over UDP."*
+
+---
+
+## 14. DHCP & NAT in Detail (Intermediate)
+
+- **DHCP (UDP `:68` ↔ `:67`):** Automatically leases network config to new devices via **DORA**:
+  1. **Discover** (Broadcast) → *"Need an IP!"*
+  2. **Offer** → *"Here's `192.168.1.42` for 24h."*
+  3. **Request** (Broadcast) → *"I'll take `.42`!"*
+  4. **Acknowledge** → Delivers **IP + Subnet Mask + Default Gateway + DNS Server**.
+- **PAT (Port Address Translation):** What home NAT actually does — translates **both Private IP and Source Port** into `Public IP : Unique Port` so multiple LAN devices can share 1 Public IP simultaneously without port collisions.
+- **Port Forwarding:** NAT drops unsolicited *incoming* traffic (no PAT entry exists yet). Port forwarding adds a static rule (`Public :25565 → 192.168.1.20:25565`) so external users can reach a home server.
+- **IPv6 (128-bit):** `2^128` (~340 undecillion) addresses written in hex (`2001:db8::1`), giving every device a globally unique public IP and removing the need for NAT.
+
+- **Common mistakes:** Thinking PAT already has an entry for incoming traffic to a home server (it doesn't—you need **Port Forwarding**), or forgetting that DHCP's Request is broadcast so other DHCP servers withdraw their offers.
+- **Interview/exam one-liner:** *"DHCP uses UDP broadcasts (DORA) to assign IP, mask, gateway, and DNS; PAT multiplexes many LAN devices behind one public IP using unique ports; IPv6's 128-bit space removes the need for NAT."*
+
+---
+
+## 15. Network Security Basics (Intermediate)
+
+- **Symmetric vs. Asymmetric Encryption:**
+  - **Symmetric (AES):** 1 shared key; **100×–1,000× faster** → used to encrypt all bulk HTTP data *after* the handshake.
+  - **Asymmetric (RSA / ECDHE):** Public + Private key pair; **slow** → used *only in the handshake* to prove identity and safely agree on the Symmetric Session Key.
+- **TLS Certificates & CAs:** A certificate binds a domain name to its Public Key, digitally signed by a trusted **Certificate Authority (CA)**. Browsers ship with built-in **Root CAs** to catch fake/self-signed certs.
+- **TLS 1.3 Handshake (1-RTT):** `ClientHello` (ciphers + key share) ↔ `ServerHello` + Certificate + key share → both derive the same Symmetric Session Key → encrypted HTTP begins.
+- **Firewalls:**
+  - **Stateless (Packet Filter):** Checks each packet alone (`IP, Port, Protocol`) against Allow/Deny rules.
+  - **Stateful:** Tracks active connections; allows incoming replies to *your* outgoing requests while dropping unsolicited incoming traffic.
+
+- **Common mistakes:** Thinking HTTPS uses asymmetric encryption for the whole download (way too slow—it only uses it in the handshake to establish a fast symmetric key).
+- **Interview/exam one-liner:** *"TLS uses slow asymmetric crypto and CA-signed certificates in a 1-RTT handshake to prove identity and agree on a fast symmetric AES session key."*

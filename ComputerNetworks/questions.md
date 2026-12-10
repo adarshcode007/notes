@@ -1,6 +1,6 @@
 # Computer Networks — Question Log
 
-Total: 22 | 🔴 22 | 🟡 0 | 🟢 0
+Total: 25 | 🔴 25 | 🟡 0 | 🟢 0
 
 ---
 
@@ -221,5 +221,35 @@ Total: 22 | 🔴 22 | 🟡 0 | 🟢 0
 - **My answer:** *(Didn't know)*
 - **Correct answer:** (1) **3 Duplicate ACKs:** `cwnd` cuts in **half** (`16 → 8`) — mild loss, later packets are still arriving. (2) **Timeout:** `cwnd` drops to **`1`** (`16 → 1`) and restarts Slow Start (with `ssthresh = 8`) — severe loss, nothing came back.
 - **Why I got it wrong / key insight:** 3 Dup ACKs = half (`cwnd / 2`); Timeout = reset to `1`.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q23 — HTTP Evolution — Intermediate
+- **Date:** 2026-12-11
+- **Why logged:** flagged by me
+- **Question:** Why did HTTP/1.1 browsers open 6 separate TCP connections per domain, and why was that wasteful compared to HTTP/2?
+- **My answer:** HTTP/1.1 returns responses in fixed order (HTTP HoL blocking), so browsers open 6 parallel TCP connections for speed, wasting resources and increasing congestion; HTTP/2 multiplexes multiple streams over 1 TCP connection.
+- **Correct answer:** HTTP/1.1 suffers from **HTTP Head-of-Line blocking** (1 request/response at a time per connection), forcing browsers to open 6 parallel TCP connections (6× handshakes, 6× Slow Starts, 6× server memory). **HTTP/2** multiplexes all streams concurrently over **1** TCP connection.
+- **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* Key terms: HTTP HoL blocking (1.1) → Multiplexing (2) → Independent QUIC streams (3).
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q24 — DHCP & NAT in Detail — Intermediate
+- **Date:** 2026-12-11
+- **Why logged:** partial, flagged by me
+- **Question:** Why does NAT block an unsolicited incoming connection to a home game server (`192.168.1.20:25565`) by default, what router setting fixes it, and why wouldn't IPv6 need NAT?
+- **My answer:** The server is on a local IP and the router may have stored a different public port in PAT; IPv6 supports `2^128` devices so every device gets a public IP and needs no NAT.
+- **Correct answer:** NAT blocks unsolicited incoming traffic because **no PAT entry exists yet** (nothing inside initiated an outgoing connection), so the router doesn't know which local device to forward it to. **Port Forwarding** fixes this via a static rule (`Public :25565 → 192.168.1.20:25565`). IPv6 (`2^128` addresses) eliminates NAT by giving every device a global public IP.
+- **Why I got it wrong / key insight:** Nailed IPv6, but missed that PAT has *no* entry at all for unsolicited incoming connections, and missed the term **Port Forwarding**.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q25 — Network Security Basics — Intermediate
+- **Date:** 2026-12-11
+- **Why logged:** partial
+- **Question:** Why doesn't HTTPS (TLS) just use Asymmetric encryption for the entire webpage download instead of switching to a Symmetric session key after the handshake?
+- **My answer:** After the handshake both sides trust each other, so no need to check every time—just encrypt and send.
+- **Correct answer:** **Performance / CPU speed:** asymmetric math (RSA/ECDHE) is **100×–1,000× slower** than symmetric encryption (AES). TLS uses asymmetric crypto *only* during the handshake to safely agree on a shared **Symmetric Session Key**, then switches to fast AES for bulk data.
+- **Why I got it wrong / key insight:** The key reason for switching from asymmetric to symmetric is **speed/CPU efficiency**, not just skipping repeated trust checks.
 - **Status:** 🔴 To revise
 - **Revision history:** *(none yet)*

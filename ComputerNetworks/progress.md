@@ -2,9 +2,9 @@
 
 - **Subject:** Computer Networks
 - **Current Level:** Intermediate
-- **Current Topic:** 6. HTTP Evolution
+- **Current Topic:** Intermediate Exit Check (before Advanced #1)
 - **Last Session Date:** 2026-12-11
-- **Overall Completion:** 55% (12 / 22 topics)
+- **Overall Completion:** 68% (15 / 22 topics)
 
 ---
 
@@ -33,9 +33,9 @@
 | 3 | UDP in Depth (Header, Checksum, Use Cases) | ✅ Done | 3/3 (100%) | — | [notes.md](notes.md#10-udp-in-depth-intermediate) |
 | 4 | TCP Mechanics (3-Way Handshake, Teardown, Seq/Ack, States) | ✅ Done | 2.5/3 (83%) | — | [notes.md](notes.md#11-tcp-mechanics-intermediate) |
 | 5 | TCP Flow & Congestion Control (Sliding Window, Slow Start, AIMD) | ✅ Done | 2/3 (67%) | — | [notes.md](notes.md#12-tcp-flow--congestion-control-intermediate) |
-| 6 | HTTP Evolution (HTTP/1.1, HTTP/2, HTTP/3 & QUIC) | ⬜ Not started | — | — | — |
-| 7 | DHCP & NAT in Detail (DORA, PAT, Port Forwarding, IPv6 Intro) | ⬜ Not started | — | — | — |
-| 8 | Network Security Basics (TLS Handshake, Certificates, Firewalls) | ⬜ Not started | — | — | — |
+| 6 | HTTP Evolution (HTTP/1.1, HTTP/2, HTTP/3 & QUIC) | ✅ Done | 3/3 (100%) | — | [notes.md](notes.md#13-http-evolution-intermediate) |
+| 7 | DHCP & NAT in Detail (DORA, PAT, Port Forwarding, IPv6 Intro) | ✅ Done | 2.5/3 (83%) | — | [notes.md](notes.md#14-dhcp--nat-in-detail-intermediate) |
+| 8 | Network Security Basics (TLS Handshake, Certificates, Firewalls) | ✅ Done | 2.5/3 (83%) | — | [notes.md](notes.md#15-network-security-basics-intermediate) |
 
 ### Advanced — Internals, edge cases, design decisions, real systems
 > **Exit check:** Can reason about trade-offs and debug scenarios; quiz score >= 80%
@@ -69,6 +69,9 @@
 | 2026-12-10 | Intermediate #3: UDP in Depth | 3/3 (100%) | Intermediate #4: TCP Mechanics |
 | 2026-12-10 | Intermediate #4: TCP Mechanics | 2.5/3 (83%) | Intermediate #5: TCP Flow & Congestion Control |
 | 2026-12-11 | Intermediate #5: TCP Flow & Congestion Control | 2/3 (67%) | Intermediate #6: HTTP Evolution |
+| 2026-12-11 | Intermediate #6: HTTP Evolution | 3/3 (100%) | Intermediate #7: DHCP & NAT in Detail |
+| 2026-12-11 | Intermediate #7: DHCP & NAT in Detail | 2.5/3 (83%) | Intermediate #8: Network Security Basics |
+| 2026-12-11 | Intermediate #8: Network Security Basics | 2.5/3 (83%) | Take Intermediate Exit Quiz (10 Qs, >= 75%) |
 
 ---
 
