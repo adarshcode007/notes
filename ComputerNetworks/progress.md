@@ -2,9 +2,9 @@
 
 - **Subject:** Computer Networks
 - **Current Level:** Advanced
-- **Current Topic:** 3. BGP & Internet-Scale Routing
+- **Current Topic:** 5. DNS Internals & Security
 - **Last Session Date:** 2026-12-12
-- **Overall Completion:** 77% (17 / 22 topics)
+- **Overall Completion:** 86% (19 / 22 topics)
 
 ---
 
@@ -44,8 +44,8 @@
 |---|---|---|---|---|---|
 | 1 | Socket I/O Models (Blocking, Non-blocking, select/poll/epoll) | ✅ Done | 2/3 (67%) | — | [notes.md](notes.md#16-socket-io-models-advanced) |
 | 2 | Wire-Level Debugging (Packet Captures, Retransmissions, MTU) | ✅ Done | 2/3 (67%) | — | [notes.md](notes.md#17-wire-level-debugging-advanced) |
-| 3 | BGP & Internet-Scale Routing (ASNs, Peering, Path Selection) | ⬜ Not started | — | — | — |
-| 4 | Load Balancing, Proxies & CDNs (L4 vs L7, Anycast, Edge Caching) | ⬜ Not started | — | — | — |
+| 3 | BGP & Internet-Scale Routing (ASNs, Peering, Path Selection) | ✅ Done | 3/3 (100%) | — | [notes.md](notes.md#18-bgp--internet-scale-routing-advanced) |
+| 4 | Load Balancing, Proxies & CDNs (L4 vs L7, Anycast, Edge Caching) | ✅ Done | 2.5/3 (83%) | — | [notes.md](notes.md#19-load-balancing-proxies--cdns-advanced) |
 | 5 | DNS Internals & Security (Recursive vs Auth, DNSSEC, DoH/DoT) | ⬜ Not started | — | — | — |
 | 6 | Wireless & Modern Real-Time Protocols (Wi-Fi CSMA/CA, WebSockets, gRPC) | ⬜ Not started | — | — | — |
 | 7 | Network Performance & Troubleshooting (BDP, Bufferbloat, Debugging) | ⬜ Not started | — | — | — |
@@ -75,6 +75,8 @@
 | 2026-12-11 | Intermediate Exit Quiz (10 Qs) — PASSED | 9.0/10 (90%) | Start Advanced #1: Socket I/O Models |
 | 2026-12-12 | Advanced #1: Socket I/O Models | 2/3 (67%) | Advanced #2: Wire-Level Debugging |
 | 2026-12-12 | Advanced #2: Wire-Level Debugging | 2/3 (67%) | Advanced #3: BGP & Internet-Scale Routing |
+| 2026-12-12 | Advanced #3: BGP & Internet-Scale Routing | 3/3 (100%) | Advanced #4: Load Balancing, Proxies & CDNs |
+| 2026-12-12 | Advanced #4: Load Balancing, Proxies & CDNs | 2.5/3 (83%) | Advanced #5: DNS Internals & Security |
 ---
 
 ## Weak Areas
@@ -86,3 +88,4 @@
 - **TCP 3 Dup ACKs vs. Timeout** (Q22) — 3 Dup ACKs cut `cwnd` in half (`cwnd / 2`); Timeout drops `cwnd` to `1`.
 - **Single-threaded event loop CPU trap** (Q27) — never run heavy CPU tasks inside an `epoll` loop thread; offload to a worker pool.
 - **PMTUD Black Hole fixes** (Q28) — Allow ICMP Type 3 Code 4, lower VPN MTU, or enable TCP MSS Clamping.
+- **L4 vs. L7 URL routing** (Q30) — Routing by URL path, headers, or cookies requires **L7** (and TLS termination).

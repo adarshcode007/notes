@@ -1,6 +1,6 @@
 # Computer Networks — Question Log
 
-Total: 28 | 🔴 28 | 🟡 0 | 🟢 0
+Total: 30 | 🔴 30 | 🟡 0 | 🟢 0
 
 ---
 
@@ -281,5 +281,25 @@ Total: 28 | 🔴 28 | 🟡 0 | 🟢 0
 - **My answer:** Explained MTU/VPN overhead, `DF=1`, and ICMP Fragmentation Needed accurately; didn't know the fixes.
 - **Correct answer:** VPN headers shrink effective MTU (< 1,500B). With `DF=1`, large packets get dropped; if a firewall blocks the **ICMP Fragmentation Needed** reply, it creates a **PMTUD Black Hole**. **3 fixes:** (1) Allow ICMP Type 3 Code 4 in firewalls; (2) Lower the VPN interface MTU (e.g., `1400`); (3) Enable **TCP MSS Clamping** on the VPN router so `SYN` negotiates a smaller MSS (e.g., `1360`).
 - **Why I got it wrong / key insight:** Nailed the root cause; remember the 3 fixes: **Allow ICMP**, **Lower MTU**, or **MSS Clamping**.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q29 — BGP & Internet-Scale Routing — Advanced
+- **Date:** 2026-12-12
+- **Why logged:** flagged by me
+- **Question:** Why doesn't the public Internet just run OSPF across all 70,000 ISPs instead of BGP?
+- **My answer:** OSPF would force routers to remember every network and link across all ASes (unscalable), and OSPF is an interior protocol for one trusted org with no concept of business policy for which traffic to pass.
+- **Correct answer:** (1) **Scale:** Sharing every link across 70,000+ ASes and running Dijkstra globally would melt routers. (2) **Policy & Trust:** Competing ISPs won't expose internal topologies and need **business-policy routing** (Customer > Peering > Transit), not blind fastest-link routing.
+- **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* OSPF = scale of 1 org, speed-based; BGP = Internet-scale, policy-based.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q30 — Load Balancing, Proxies & CDNs — Advanced
+- **Date:** 2026-12-12
+- **Why logged:** partial
+- **Question:** Should you use an L4 or L7 load balancer to route `/api/payments` to Payments servers and `/static/*` to Storage servers, and why?
+- **My answer:** L7 for `/api/payments`, L4 for `/static/*`.
+- **Correct answer:** You **must use L7** for this load balancer! An **L4** load balancer only sees IP + Port (`:443`) and **cannot read the URL path** (`/api/payments` vs `/static/*`), which is encrypted inside HTTPS. *(If you wanted L4/CDN speed for static files, you'd put them on a separate domain like `cdn.myapp.com`.)*
+- **Why I got it wrong / key insight:** Any routing decision based on **URL path, HTTP headers, or cookies** requires **L7** (and TLS termination).
 - **Status:** 🔴 To revise
 - **Revision history:** *(none yet)*

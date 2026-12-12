@@ -338,3 +338,33 @@ HTTP/3:    [1 QUIC/UDP Conn: Stream1 | Stream2 independent] -> 1 lost pkt stalls
 
 - **Common mistakes:** Blaming "the network" when `SYN-ACK` RTT is 20 ms and `200 OK` takes 5s, or blocking *all* ICMP in a firewall (breaks Path MTU Discovery!).
 - **Interview/exam one-liner:** *"Wire traces separate firewall drops (`SYN→nothing`), dead ports (`SYN→RST`), packet loss (`Dup ACKs`), slow backends (fast RTT, slow HTTP), and PMTUD black holes (small packets pass, large ones hang)."*
+
+---
+
+## 18. BGP & Internet-Scale Routing (Advanced)
+
+- **AS & ASN:** An **Autonomous System (AS)** is a network under one org (e.g., Google `AS15169`, Cloudflare `AS13335`). Inside an AS → OSPF; between ASes → **BGP** (over **TCP port 179**).
+- **Why not OSPF globally?** Sharing every link across 70,000+ ASes won't scale, and competing ISPs need **business-policy** routing, not blind fastest-link routing.
+- **Path-Vector (`AS-PATH`):** BGP announces prefixes + the ordered list of ASNs traversed (`[AS_B, AS15169]`). **Loop prevention:** if an AS sees its *own* ASN in `AS-PATH`, it drops the announcement.
+- **Transit vs. Peering:** **Transit** = paying an upstream ISP for global reach; **Peering** = two networks swapping traffic for free directly.
+- **BGP Path Selection:** Business policy first (**Customer > Free Peering > Paid Transit**), then shortest **`AS-PATH`** (fewest AS hops).
+- **BGP Hijacking & RPKI:** Because BGP ran on trust, announcing a more-specific prefix (`/24` over `/16` via **Longest Prefix Match**) hijacks global traffic. **RPKI** uses cryptographic certificates to verify which ASN is authorized to announce a prefix.
+
+- **Common mistakes:** Thinking BGP picks the physically fastest route (it picks **policy/cost** first, then fewest AS hops), or forgetting why a `/24` hijack overrides a legitimate `/16` (**Longest Prefix Match**).
+- **Interview/exam one-liner:** *"BGP glues 70,000+ ASes together using `AS-PATH` announcements (TCP 179), routing by business policy (Customer > Peering > Transit) before hop count, with RPKI preventing prefix hijacks."*
+
+---
+
+## 19. Load Balancing, Proxies & CDNs (Advanced)
+
+- **Forward Proxy vs. Reverse Proxy:**
+  - **Forward Proxy:** Sits in front of **clients** (hides client IP, filters outbound traffic).
+  - **Reverse Proxy:** Sits in front of **servers** (Nginx, Cloudflare); provides 1 public IP, **TLS termination** (decrypts HTTPS once at the edge), caching, rate limiting, and load balancing.
+- **L4 vs. L7 Load Balancing:**
+  - **L4 (Transport):** Inspects only IP + Port (no TLS decryption); ultra-fast, cannot read URLs/headers.
+  - **L7 (Application):** Terminates TLS & parses HTTP; required for routing by **URL path** (`/api` vs `/static`), headers, or cookies.
+- **CDN Edge Caching:** Serves static assets from nearby **Edge PoPs** (~10 ms); only cache misses hit the **Origin** server.
+- **Anycast (BGP):** Announcing the **exact same IP** (e.g., `1.1.1.1`) from 300+ cities via BGP. Each user's ISP routes to the nearest PoP, cutting latency and absorbing DDoS attacks globally.
+
+- **Common mistakes:** Trying to route `/api` vs `/static` on the same domain with an **L4** load balancer (URL paths are inside encrypted TLS/HTTP, so you need **L7**).
+- **Interview/exam one-liner:** *"Reverse proxies terminate TLS and balance load at L4 (IP/Port, fast) or L7 (HTTP/URL-aware), while CDNs use Anycast BGP and edge caching to serve users from the nearest PoP."*
