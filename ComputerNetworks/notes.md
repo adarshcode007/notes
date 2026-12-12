@@ -361,10 +361,56 @@ HTTP/3:    [1 QUIC/UDP Conn: Stream1 | Stream2 independent] -> 1 lost pkt stalls
   - **Forward Proxy:** Sits in front of **clients** (hides client IP, filters outbound traffic).
   - **Reverse Proxy:** Sits in front of **servers** (Nginx, Cloudflare); provides 1 public IP, **TLS termination** (decrypts HTTPS once at the edge), caching, rate limiting, and load balancing.
 - **L4 vs. L7 Load Balancing:**
-  - **L4 (Transport):** Inspects only IP + Port (no TLS decryption); ultra-fast, cannot read URLs/headers.
-  - **L7 (Application):** Terminates TLS & parses HTTP; required for routing by **URL path** (`/api` vs `/static`), headers, or cookies.
+  - **L4 (Transport):** Inspects only IP + Port, never opens the HTTP message (no TLS decryption); ultra-fast, cannot read URLs/headers, Has no idea if the request is /login, /images, or /api/pay. **Where Used:** Databases, gaming/streaming servers, raw TCP/UDP traffic, or as a super-fast front door sitting in front of L7 proxies.
+  - **L7 (Application):** Terminates TLS & parses HTTP; required for routing by **URL path** (`/api` vs `/static`), headers, or cookies. **Where Used:** Websites, REST/GraphQL APIs, and microservices (Nginx, Envoy, AWS ALB, Cloudflare)
 - **CDN Edge Caching:** Serves static assets from nearby **Edge PoPs** (~10 ms); only cache misses hit the **Origin** server.
 - **Anycast (BGP):** Announcing the **exact same IP** (e.g., `1.1.1.1`) from 300+ cities via BGP. Each user's ISP routes to the nearest PoP, cutting latency and absorbing DDoS attacks globally.
 
 - **Common mistakes:** Trying to route `/api` vs `/static` on the same domain with an **L4** load balancer (URL paths are inside encrypted TLS/HTTP, so you need **L7**).
 - **Interview/exam one-liner:** *"Reverse proxies terminate TLS and balance load at L4 (IP/Port, fast) or L7 (HTTP/URL-aware), while CDNs use Anycast BGP and edge caching to serve users from the nearest PoP."*
+
+---
+
+## 20. DNS Internals & Security (Advanced)
+
+- **Recursive vs. Authoritative:** Your laptop asks a **Recursive Resolver** (`8.8.8.8` / `1.1.1.1`), which walks: **Root Server (`.`) → TLD Server (`.com`) → Authoritative Nameserver** (domain owner).
+- **Key Record Types:** `A` (IPv4) | `AAAA` (IPv6) | `CNAME` (alias) | `MX` (mail server) | `NS` (authoritative nameserver).
+- **TTL & Migrations:** TTL (seconds) controls how long resolvers cache a record. Always lower `TTL` (e.g., `86400s → 60s`) at least 24h **before** migrating to a new IP so old caches expire cleanly.
+- **DoT & DoH (Privacy):** **DoT** (`:853`) and **DoH** (`:443`, blends into HTTPS) encrypt DNS queries between your device and the recursive resolver so ISPs/Wi-Fi snoops can't see or spoof them.
+- **DNSSEC (Authenticity):** Cryptographically signs DNS records so resolvers can verify the IP genuinely came from the domain owner (integrity/authenticity, **not** encryption).
+  - *Why needed:* `Resolver ↔ Root → TLD → Authoritative` still uses unencrypted UDP `:53`, so attackers can inject fake IPs (**DNS Cache Poisoning**).
+  - *How it works:* Domain signs a hash of its record with its **Private Key** (digital signature). TLD signs domain's Public Key, Root signs TLD's key (**Chain of Trust**). Resolver verifies with the Public Key—any tampered IP breaks the signature.
+
+- **Common mistakes:** Thinking DNSSEC encrypts your queries (it only **signs** records—use DoH/DoT for encryption), or lowering TTL *at* migration time instead of 24 hours *before*.
+- **Interview/exam one-liner:** *"On a cache miss, a recursive resolver walks Root → TLD → Authoritative NS; DoH/DoT encrypts the query for privacy, while DNSSEC signs records for authenticity."*
+
+---
+
+## 21. Wireless & Modern Real-Time Protocols (Advanced)
+
+- **Wi-Fi CSMA/CA (Collision Avoidance):** Wireless radios can't listen while transmitting (their own signal drowns out others), so Wi-Fi listens first, waits a random backoff, sends, and waits for an explicit L2 **`ACK`**.
+- **Hidden Terminal Problem:** Nodes A and C both reach Router B in the middle, but A and C can't hear each other → both transmit at once and collide at B. Fixed by **RTS/CTS** (reserving the channel via Router B).
+- **WebSockets (`wss://`):** Starts as an HTTP `Upgrade` handshake, then becomes a persistent **full-duplex** TCP pipe (both sides push anytime — chat, live dashboards).
+- **SSE (Server-Sent Events):** **1-way** persistent HTTP stream (Server → Client only — AI token streaming, news feeds).
+- **gRPC:** Built on **HTTP/2** (multiplexing + streaming) and **Protobuf** (compact binary + fast serialization instead of text JSON) — ideal for internal **microservice-to-microservice** calls.
+
+- **Common mistakes:** Using WebSockets for simple 1-way server-to-client streaming where **SSE** is simpler, or forgetting why Wi-Fi can't use wired **CSMA/CD** (can't hear collisions while transmitting).
+- **Interview/exam one-liner:** *"Wi-Fi uses CSMA/CA (+ RTS/CTS for hidden terminals) because radios can't detect collisions while transmitting; apps use SSE for 1-way server streams, WebSockets for 2-way real-time, and gRPC (HTTP/2 + Protobuf) for fast microservice RPCs."*
+
+---
+
+## 22. Network Performance & Troubleshooting (Advanced)
+
+- **Bandwidth vs. Latency:** Bandwidth = pipe width (Gbps); Latency/RTT = travel time (ms, limited by speed of light in fiber).
+- **BDP (Bandwidth–Delay Product):** `BDP = Bandwidth × RTT` = bytes needed in flight to saturate the link (e.g., `100 Mbps × 80 ms = 1 MB`).
+- **TCP Window Scaling:** If `rwnd` is capped at 64 KB on a high-BDP link, the sender pauses waiting for ACKs instead of filling the pipe. Window Scaling allows > 64 KB windows.
+- **Bufferbloat:** Oversized **router** buffers queue packets instead of dropping a few → TCP sees zero packet loss, keeps raising `cwnd`, and traps real-time traffic (Zoom/games) in a 500 ms+ queue. Fixed by Smart Queue Management (`fq_codel` / `CAKE`).
+- **Bottom-Up Debugging (L1 → L7):**
+  1. `ping 127.0.0.1` (local OS stack)
+  2. `ping <router_IP>` (LAN / Wi-Fi / ARP / DHCP)
+  3. `ping 8.8.8.8` + `traceroute` (ISP routing, bypasses DNS)
+  4. `nslookup <domain>` (DNS resolution)
+  5. `curl -v` / `tcpdump` (port `SYN-ACK` vs `RST`, TLS cert, HTTP `2xx`/`4xx`/`5xx`)
+
+- **Common mistakes:** Upgrading bandwidth when the real bottleneck is **high latency + small TCP window (BDP)** or **DNS**, or thinking larger router buffers always improve performance (**Bufferbloat**!).
+- **Interview/exam one-liner:** *"To saturate a link, TCP's window must cover `BDP = Bandwidth × RTT`; oversized router buffers cause Bufferbloat by hiding packet loss from TCP; debug bottom-up from loopback → gateway → raw IP → DNS → app."*

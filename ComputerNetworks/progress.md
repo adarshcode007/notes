@@ -2,9 +2,9 @@
 
 - **Subject:** Computer Networks
 - **Current Level:** Advanced
-- **Current Topic:** 5. DNS Internals & Security
-- **Last Session Date:** 2026-12-12
-- **Overall Completion:** 86% (19 / 22 topics)
+- **Current Topic:** Advanced Exit Check (10 Qs, >= 80%)
+- **Last Session Date:** 2026-12-13
+- **Overall Completion:** 100% (22 / 22 topics)
 
 ---
 
@@ -46,9 +46,9 @@
 | 2 | Wire-Level Debugging (Packet Captures, Retransmissions, MTU) | ✅ Done | 2/3 (67%) | — | [notes.md](notes.md#17-wire-level-debugging-advanced) |
 | 3 | BGP & Internet-Scale Routing (ASNs, Peering, Path Selection) | ✅ Done | 3/3 (100%) | — | [notes.md](notes.md#18-bgp--internet-scale-routing-advanced) |
 | 4 | Load Balancing, Proxies & CDNs (L4 vs L7, Anycast, Edge Caching) | ✅ Done | 2.5/3 (83%) | — | [notes.md](notes.md#19-load-balancing-proxies--cdns-advanced) |
-| 5 | DNS Internals & Security (Recursive vs Auth, DNSSEC, DoH/DoT) | ⬜ Not started | — | — | — |
-| 6 | Wireless & Modern Real-Time Protocols (Wi-Fi CSMA/CA, WebSockets, gRPC) | ⬜ Not started | — | — | — |
-| 7 | Network Performance & Troubleshooting (BDP, Bufferbloat, Debugging) | ⬜ Not started | — | — | — |
+| 5 | DNS Internals & Security (Recursive vs Auth, DNSSEC, DoH/DoT) | ✅ Done | 3/3 (100%) | — | [notes.md](notes.md#20-dns-internals--security-advanced) |
+| 6 | Wireless & Modern Real-Time Protocols (Wi-Fi CSMA/CA, WebSockets, gRPC) | ✅ Done | 2.5/3 (83%) | — | [notes.md](notes.md#21-wireless--modern-real-time-protocols-advanced) |
+| 7 | Network Performance & Troubleshooting (BDP, Bufferbloat, Debugging) | ✅ Done | 3/3 (100%) | — | [notes.md](notes.md#22-network-performance--troubleshooting-advanced) |
 
 ---
 
@@ -77,6 +77,9 @@
 | 2026-12-12 | Advanced #2: Wire-Level Debugging | 2/3 (67%) | Advanced #3: BGP & Internet-Scale Routing |
 | 2026-12-12 | Advanced #3: BGP & Internet-Scale Routing | 3/3 (100%) | Advanced #4: Load Balancing, Proxies & CDNs |
 | 2026-12-12 | Advanced #4: Load Balancing, Proxies & CDNs | 2.5/3 (83%) | Advanced #5: DNS Internals & Security |
+| 2026-12-12 | Advanced #5: DNS Internals & Security | 3/3 (100%) | Advanced #6: Wireless & Modern Real-Time Protocols |
+| 2026-12-12 | Advanced #6: Wireless & Modern Real-Time Protocols | 2.5/3 (83%) | Advanced #7: Network Performance & Troubleshooting (Final Topic!) |
+| 2026-12-13 | Advanced #7: Network Performance & Troubleshooting | 3/3 (100%) | Take Advanced Exit Quiz (10 Qs, >= 80%) |
 ---
 
 ## Weak Areas

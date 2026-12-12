@@ -1,6 +1,6 @@
 # Computer Networks — Question Log
 
-Total: 30 | 🔴 30 | 🟡 0 | 🟢 0
+Total: 34 | 🔴 34 | 🟡 0 | 🟢 0
 
 ---
 
@@ -301,5 +301,45 @@ Total: 30 | 🔴 30 | 🟡 0 | 🟢 0
 - **My answer:** L7 for `/api/payments`, L4 for `/static/*`.
 - **Correct answer:** You **must use L7** for this load balancer! An **L4** load balancer only sees IP + Port (`:443`) and **cannot read the URL path** (`/api/payments` vs `/static/*`), which is encrypted inside HTTPS. *(If you wanted L4/CDN speed for static files, you'd put them on a separate domain like `cdn.myapp.com`.)*
 - **Why I got it wrong / key insight:** Any routing decision based on **URL path, HTTP headers, or cookies** requires **L7** (and TLS termination).
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q31 — DNS Internals & Security — Advanced
+- **Date:** 2026-12-12
+- **Why logged:** flagged by me
+- **Question:** Before migrating `myapp.com` to a new IP when `TTL = 86400` (24h), what happens if you swap the IP directly, and what should you do 24 hours before?
+- **My answer:** Resolvers keep caching the old IP for up to 24 hours so users hit the dead old server and get errors; you should lower TTL to `60s` 24 hours before the migration.
+- **Correct answer:** Without lowering TTL first, cached resolvers keep sending users to the old IP for up to 24 hours. Lowering `TTL` to `60s` at least 24 hours ahead lets old caches expire cleanly so users switch to the new IP within 1 minute.
+- **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* Always lower DNS TTL **before** (not during) an IP migration.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q32 — DNS Internals & Security — Advanced
+- **Date:** 2026-12-12
+- **Why logged:** flagged by me
+- **Question:** What is the difference between DoH/DoT and DNSSEC? Which hides your DNS queries from your ISP/Wi-Fi, and which prevents forged DNS records?
+- **My answer:** DoH/DoT encrypts the query between user and recursive resolver (hides domains from ISP/Wi-Fi); DNSSEC digitally signs records so resolvers verify the IP came from the domain owner (prevents forged IPs).
+- **Correct answer:** **DoH (`:443`) / DoT (`:853`)** = **Privacy/Encryption** between client and recursive resolver (DoH blends into HTTPS `:443`). **DNSSEC** = **Authenticity/Integrity** via cryptographic signatures on DNS records (no encryption).
+- **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* DoH/DoT = encrypted tunnel; DNSSEC = signed records. You need both for full privacy + integrity.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q33 — Wireless & Modern Real-Time Protocols — Advanced
+- **Date:** 2026-12-12
+- **Why logged:** flagged by me
+- **Question:** Pick REST, SSE, or WebSockets for (1) AI token streaming from server to browser, and (2) a live multiplayer whiteboard/chat app.
+- **My answer:** (1) SSE (1-way HTTP stream so tokens appear immediately without waiting for the whole response); (2) WebSockets (persistent full-duplex connection so both sides push tiny updates without reconnecting).
+- **Correct answer:** (1) **SSE** (Server-Sent Events) for 1-way server→client streaming over standard HTTP; (2) **WebSockets** (`wss://`) for persistent, full-duplex two-way messaging.
+- **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* Use SSE when only the server pushes; use WebSockets when both client and server push frequently.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q34 — Wireless & Modern Real-Time Protocols — Advanced
+- **Date:** 2026-12-12
+- **Why logged:** flagged by me
+- **Question:** Why do internal microservices often prefer gRPC over REST + JSON over HTTP/1.1?
+- **My answer:** Microservices send lots of data; gRPC uses Protobuf (compact binary instead of text JSON, faster to parse) and runs on HTTP/2 (multiplexing multiple streams over one connection).
+- **Correct answer:** (1) **Protobuf:** Compact binary format (smaller payload + much faster serialization than text JSON) with strict schemas. (2) **HTTP/2:** Multiplexes many concurrent RPCs over 1 TCP connection with header compression and bi-directional streaming.
+- **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* gRPC = HTTP/2 + Protobuf (fast internal RPCs).
 - **Status:** 🔴 To revise
 - **Revision history:** *(none yet)*

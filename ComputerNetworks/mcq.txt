@@ -1,0 +1,617 @@
+[
+  {
+    "question": "In computer networking, what are the two fundamental components that form a network?",
+    "options": [
+      "Browsers and web servers",
+      "Nodes and links",
+      "Firewalls and antivirus software",
+      "Keyboards and monitors"
+    ],
+    "answer": 1,
+    "description": "A computer network consists of nodes (devices like laptops, phones, servers, and routers) connected by links (physical cables, fiber optics, or wireless radio waves) to share data and resources.",
+    "difficulty": "easy",
+    "tags": [
+      "computer-networks",
+      "fundamentals",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which of the following is an example of a network link rather than a network node?",
+    "options": [
+      "Router",
+      "Smartphone",
+      "Fiber-optic cable",
+      "Database server"
+    ],
+    "answer": 2,
+    "description": "A fiber-optic cable is a transmission medium (link) that carries signals between devices. Routers, smartphones, and servers are all nodes.",
+    "difficulty": "easy",
+    "tags": [
+      "computer-networks",
+      "nodes-and-links",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What primarily distinguishes a LAN (Local Area Network) from a WAN (Wide Area Network)?",
+    "options": [
+      "LAN is only for downloading data, while WAN is for uploading data",
+      "LAN covers a small, locally controlled geographic area, while WAN spans large geographic distances connecting multiple LANs",
+      "LAN only works over Wi-Fi, while WAN only works over Ethernet cables",
+      "LAN does not use packets, while WAN does"
+    ],
+    "answer": 1,
+    "description": "LAN vs. WAN is defined by geographic scope and administrative boundary: a LAN covers a small area like a home or office, whereas a WAN spans cities or countries by interconnecting multiple LANs.",
+    "difficulty": "easy",
+    "tags": [
+      "lan",
+      "wan",
+      "beginner"
+    ]
+  },
+  {
+    "question": "A student thinks: 'When my laptop sends data out to the Internet, it's WAN; when it receives data back, it's LAN.' Why is this incorrect?",
+    "options": [
+      "Because laptops cannot connect to a WAN directly",
+      "Because LAN vs. WAN depends on physical scope and network boundaries, not traffic direction",
+      "Because receiving data always uses circuit switching",
+      "Because LANs only support one-way communication"
+    ],
+    "answer": 1,
+    "description": "A LAN handles both sending and receiving locally (e.g., laptop to home router). Traffic direction (upload vs. download) does not define LAN vs. WAN; physical/geographic scope does.",
+    "difficulty": "medium",
+    "tags": [
+      "lan",
+      "wan",
+      "misconceptions",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which of the following best describes a Wide Area Network (WAN)?",
+    "options": [
+      "A network connecting a mouse and keyboard to a PC",
+      "A network confined to a single office floor",
+      "A network that spans cities or countries to connect multiple LANs together",
+      "A dedicated wire between two telephones in the same house"
+    ],
+    "answer": 2,
+    "description": "A WAN covers a broad geographic area (across cities, countries, or continents) and interconnects multiple LANs, such as your home LAN connecting through an ISP to a remote data center.",
+    "difficulty": "easy",
+    "tags": [
+      "wan",
+      "fundamentals",
+      "beginner"
+    ]
+  },
+  {
+    "question": "How does circuit switching establish communication between two endpoints?",
+    "options": [
+      "It splits data into independent chunks that compete for shared links",
+      "It reserves a dedicated end-to-end communication path before data transfer begins",
+      "It broadcasts every message to all devices on the Internet",
+      "It stores the entire file at every intermediate router before forwarding"
+    ],
+    "answer": 1,
+    "description": "Circuit switching sets up and reserves a dedicated physical or logical path end-to-end for the entire duration of the session before any user data is sent.",
+    "difficulty": "easy",
+    "tags": [
+      "circuit-switching",
+      "fundamentals",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which real-world system is the classic example of circuit switching?",
+    "options": [
+      "Browsing web pages over HTTP",
+      "Traditional landline telephone network (PSTN)",
+      "Sending emails over SMTP",
+      "Streaming a video on YouTube"
+    ],
+    "answer": 1,
+    "description": "Traditional landline telephone networks (PSTN) used circuit switching, reserving a dedicated voice circuit between caller and callee for the entire call.",
+    "difficulty": "easy",
+    "tags": [
+      "circuit-switching",
+      "examples",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Why is circuit switching inefficient for typical web browsing and chat applications?",
+    "options": [
+      "It cannot transmit text characters",
+      "Web and chat traffic is bursty, so a reserved circuit sits idle and wastes capacity most of the time",
+      "It requires every packet to carry a full IP header",
+      "It automatically drops connections every 10 seconds"
+    ],
+    "answer": 1,
+    "description": "Web browsing and messaging are bursty\u2014users spend most of the time reading or typing rather than transmitting. Reserving a dedicated circuit wastes bandwidth during those idle gaps.",
+    "difficulty": "medium",
+    "tags": [
+      "circuit-switching",
+      "bursty-traffic",
+      "beginner"
+    ]
+  },
+  {
+    "question": "In a circuit-switched network, what happens if one of the intermediate links along the reserved path physically breaks during a session?",
+    "options": [
+      "Individual chunks automatically reroute around the break",
+      "The entire connection drops because it depends on that fixed dedicated path",
+      "The network buffers the data for 24 hours without notifying endpoints",
+      "The endpoints switch to LAN mode automatically"
+    ],
+    "answer": 1,
+    "description": "Because circuit switching relies on a single pre-reserved end-to-end path, a failure on any link in that path breaks the entire connection.",
+    "difficulty": "medium",
+    "tags": [
+      "circuit-switching",
+      "fault-tolerance",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What is packet switching?",
+    "options": [
+      "Reserving an exclusive wire for each user for 24 hours",
+      "Breaking data into small labeled packets that share network links dynamically and are reassembled at the destination",
+      "Sending one giant unsplit file across a single dedicated fiber",
+      "Connecting devices in a room without using any addresses"
+    ],
+    "answer": 1,
+    "description": "Packet switching divides data into small, labeled packets that travel independently over shared links and are reassembled in order at the receiving end.",
+    "difficulty": "easy",
+    "tags": [
+      "packet-switching",
+      "fundamentals",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What are the two main reasons the Internet is built on packet switching rather than circuit switching?",
+    "options": [
+      "Zero latency and zero packet loss",
+      "Higher link utilization for bursty traffic and better fault tolerance via dynamic rerouting",
+      "No need for routers or addressing",
+      "Guaranteed constant bandwidth for every website"
+    ],
+    "answer": 1,
+    "description": "Packet switching lets many users share links efficiently when traffic is bursty, and allows routers to route packets around failed links.",
+    "difficulty": "medium",
+    "tags": [
+      "packet-switching",
+      "internet-design",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What is a major trade-off (downside) of packet switching when many users send data at the same time?",
+    "options": [
+      "Links cannot be shared between two users",
+      "Packets may experience queuing delay, jitter, or get dropped at congested routers",
+      "Each user must wait for a dedicated wire to be installed",
+      "Data cannot be reassembled at the destination"
+    ],
+    "answer": 1,
+    "description": "Because links are shared dynamically without fixed reservations, bursts of traffic can fill router queues, causing variable delay (jitter) or packet drops under heavy congestion.",
+    "difficulty": "medium",
+    "tags": [
+      "packet-switching",
+      "congestion",
+      "trade-offs",
+      "beginner"
+    ]
+  },
+  {
+    "question": "In packet switching, what happens if packets from the same message take different paths and arrive out of order?",
+    "options": [
+      "The destination permanently deletes the message",
+      "The destination uses packet labels/sequence information to reassemble them in the correct order",
+      "The sender must restart the entire computer",
+      "Routers refuse to forward out-of-order packets"
+    ],
+    "answer": 1,
+    "description": "Packets carry headers with sequence and addressing information, allowing the receiving host to put them back in the right order even if they arrive out of sequence.",
+    "difficulty": "easy",
+    "tags": [
+      "packet-switching",
+      "reassembly",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Suppose Alice and Bob share the same 10 Mbps link in a packet-switched network. Alice sends a 1-second burst, pauses for 9 seconds, and Bob sends during Alice's pause. How does packet switching handle this?",
+    "options": [
+      "Bob is blocked until Alice logs off completely",
+      "Both share the link dynamically, so Bob uses the full capacity while Alice is idle",
+      "Each is permanently capped at 5 Mbps even when the other is idle",
+      "The link splits into two separate physical cables"
+    ],
+    "answer": 1,
+    "description": "Packet switching multiplexes traffic on demand: when Alice is idle, Bob's packets can utilize the available link capacity rather than leaving half of it wasted.",
+    "difficulty": "medium",
+    "tags": [
+      "packet-switching",
+      "multiplexing",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which switching method incurs an initial call-setup delay before any user data can be sent, but provides predictable, constant delay once established?",
+    "options": [
+      "Packet switching",
+      "Circuit switching",
+      "Broadcast switching",
+      "Wireless switching"
+    ],
+    "answer": 1,
+    "description": "Circuit switching requires a setup phase to reserve the path before transmission starts; once reserved, data flows with steady, predictable latency and no queuing from other users.",
+    "difficulty": "medium",
+    "tags": [
+      "circuit-switching",
+      "latency",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Why does packet switching introduce extra metadata (header) overhead compared to an already-established circuit?",
+    "options": [
+      "Because each packet must carry addressing and control info so routers know where to send it",
+      "Because packets are encrypted twice by every cable",
+      "Because packet switching only works with video files",
+      "Because routers delete half of every packet"
+    ],
+    "answer": 0,
+    "description": "In packet switching, links are not pre-reserved for a single flow, so every packet must carry headers (source/destination addresses, sequence info) for independent forwarding and reassembly.",
+    "difficulty": "medium",
+    "tags": [
+      "packet-switching",
+      "headers",
+      "overhead",
+      "beginner"
+    ]
+  },
+  {
+    "question": "A user at home opens a browser on their laptop, connects over Wi-Fi to their home router, goes through their ISP, and loads a page from a cloud data center in another city. Which statement accurately describes this path?",
+    "options": [
+      "The entire path from laptop to cloud server is a single LAN",
+      "The home network is a LAN, the ISP backbone spanning cities is a WAN, and the cloud data center has its own LAN",
+      "The home network is a WAN and the ISP is a LAN",
+      "No LANs are involved because the traffic goes to the Internet"
+    ],
+    "answer": 1,
+    "description": "Your home network is a LAN, your ISP's wide-area infrastructure forms the WAN connecting networks across cities, and the destination data center operates its own internal LAN.",
+    "difficulty": "easy",
+    "tags": [
+      "lan",
+      "wan",
+      "real-world-scenario",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What does 'jitter' mean in a packet-switched network?",
+    "options": [
+      "The physical vibration of fiber-optic cables",
+      "Variation in packet arrival delay caused by differing queue lengths or paths",
+      "The maximum speed of a Wi-Fi router",
+      "The process of assigning MAC addresses"
+    ],
+    "answer": 1,
+    "description": "Jitter is the variation in latency between packets of the same stream, typically caused by fluctuating queuing delays at busy routers.",
+    "difficulty": "hard",
+    "tags": [
+      "packet-switching",
+      "jitter",
+      "latency",
+      "beginner"
+    ]
+  },
+  {
+    "question": "If 1,000 users are connected to a shared network link, but on average only 10% of them transmit data at any given millisecond, why does packet switching scale much better than circuit switching?",
+    "options": [
+      "Packet switching slows down all 1,000 users equally by a factor of 1,000",
+      "Packet switching only consumes link capacity for the users actively sending packets at that moment",
+      "Circuit switching cannot carry digital data",
+      "Packet switching creates 1,000 separate physical wires automatically"
+    ],
+    "answer": 1,
+    "description": "Through statistical multiplexing, packet switching allocates bandwidth only to active senders at any instant, allowing far more users to share a link than static circuit reservations would allow.",
+    "difficulty": "hard",
+    "tags": [
+      "packet-switching",
+      "scalability",
+      "statistical-multiplexing",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which summary best captures the core trade-off between circuit switching and packet switching?",
+    "options": [
+      "Circuit switching is always faster and cheaper; packet switching is obsolete",
+      "Circuit switching gives dedicated, predictable capacity at the cost of wasted idle bandwidth; packet switching maximizes link efficiency and resilience at the cost of potential queuing and loss",
+      "Packet switching reserves a dedicated path; circuit switching splits data into packets",
+      "Circuit switching is only for LANs; packet switching is only for WANs"
+    ],
+    "answer": 1,
+    "description": "Circuit switching trades efficiency and resilience for dedicated, predictable capacity, while packet switching trades guaranteed isolation for high efficiency, sharing, and fault tolerance.",
+    "difficulty": "easy",
+    "tags": [
+      "circuit-switching",
+      "packet-switching",
+      "comparison",
+      "beginner"
+    ]
+  }
+]
+
+
+---
+# Beginner #2: Network Devices & Topologies (Hub, Switch, Router, NIC)
+---
+
+[
+  {
+    "question": "What is the primary role of a NIC (Network Interface Card)?",
+    "options": [
+      "To assign public IP addresses to websites",
+      "To provide the hardware interface that connects a device to a network link",
+      "To route packets between different countries",
+      "To encrypt all web traffic using TLS"
+    ],
+    "answer": 1,
+    "description": "A NIC (such as an Ethernet port or Wi-Fi chip) is the hardware component that physically connects a device to a transmission medium and carries a burned-in MAC address.",
+    "difficulty": "easy",
+    "tags": ["nic", "network-devices", "beginner"]
+  },
+  {
+    "question": "Which unique hardware identifier is burned into every Network Interface Card (NIC)?",
+    "options": [
+      "URL",
+      "Port number",
+      "MAC address",
+      "Domain name"
+    ],
+    "answer": 2,
+    "description": "Every NIC has a unique, factory-assigned MAC (Media Access Control) address used to identify the device on a local network.",
+    "difficulty": "easy",
+    "tags": ["nic", "mac-address", "beginner"]
+  },
+  {
+    "question": "How does a network Hub handle an incoming frame?",
+    "options": [
+      "It looks up the destination IP address in a routing table",
+      "It repeats and broadcasts the signal out of every other port",
+      "It forwards the frame only to the port matching the destination MAC",
+      "It drops the frame unless it is encrypted"
+    ],
+    "answer": 1,
+    "description": "A Hub is a simple Layer 1 repeater that blindly copies every incoming signal to all other ports, regardless of which device it is meant for.",
+    "difficulty": "easy",
+    "tags": ["hub", "network-devices", "beginner"]
+  },
+  {
+    "question": "Why are Hubs considered obsolete in modern networks?",
+    "options": [
+      "They cannot work with Ethernet cables",
+      "Broadcasting to all ports causes collisions, wastes bandwidth, and lacks privacy",
+      "They only support IPv6 addresses",
+      "They require manual IP configuration for every cable"
+    ],
+    "answer": 1,
+    "description": "Because a Hub sends every transmission to every port, devices share one collision domain, bandwidth is wasted, and any connected device can overhear everyone else's traffic.",
+    "difficulty": "easy",
+    "tags": ["hub", "collisions", "beginner"]
+  },
+  {
+    "question": "How does a Switch improve upon a Hub inside a LAN?",
+    "options": [
+      "It connects the LAN directly to the Internet without a router",
+      "It learns which MAC address lives on each port and forwards frames only to the destination port",
+      "It replaces MAC addresses with domain names",
+      "It broadcasts traffic twice to ensure delivery"
+    ],
+    "answer": 1,
+    "description": "A Switch maintains a MAC address table mapping each port to the MAC addresses of connected devices, allowing unicast frames to be sent only to the intended port.",
+    "difficulty": "easy",
+    "tags": ["switch", "mac-address", "beginner"]
+  },
+  {
+    "question": "How does a Switch learn which device is connected to which port?",
+    "options": [
+      "By inspecting the Source MAC address of incoming frames",
+      "By reading the URL inside HTTP requests",
+      "By asking the ISP over the WAN",
+      "By requiring a network admin to type every MAC address manually"
+    ],
+    "answer": 0,
+    "description": "Whenever a frame arrives on a port, the Switch records the frame's Source MAC address alongside that incoming port number in its MAC table.",
+    "difficulty": "medium",
+    "tags": ["switch", "mac-table", "beginner"]
+  },
+  {
+    "question": "What does a Switch do when it receives a frame whose Destination MAC address is not yet in its MAC table?",
+    "options": [
+      "It immediately drops the frame",
+      "It sends the frame to the default gateway router",
+      "It floods the frame out of all ports except the port it arrived on",
+      "It converts the frame into a circuit-switched call"
+    ],
+    "answer": 2,
+    "description": "When the destination MAC is unknown, the Switch floods the frame to all other ports so the intended recipient can receive it and reply, allowing the Switch to learn its port.",
+    "difficulty": "medium",
+    "tags": ["switch", "flooding", "beginner"]
+  },
+  {
+    "question": "Which statement accurately compares a Hub and a Switch?",
+    "options": [
+      "Both forward traffic based on IP addresses",
+      "A Hub broadcasts every frame to all ports, whereas a Switch forwards known unicast frames only to the target port",
+      "A Hub is used for WANs, whereas a Switch is used for the Internet backbone",
+      "A Switch causes more collisions than a Hub"
+    ],
+    "answer": 1,
+    "description": "A Hub operates as a shared medium broadcasting to all ports, while a Switch isolates ports and forwards frames selectively using MAC addresses.",
+    "difficulty": "easy",
+    "tags": ["hub", "switch", "comparison", "beginner"]
+  },
+  {
+    "question": "What is the primary job of a Router?",
+    "options": [
+      "To connect devices within a single LAN using MAC addresses",
+      "To connect different networks together and choose the best path using IP addresses",
+      "To amplify Wi-Fi signals inside a single room",
+      "To store web pages locally for offline viewing"
+    ],
+    "answer": 1,
+    "description": "Routers sit at network boundaries (such as between your home LAN and your ISP's WAN) and forward packets between separate networks based on IP addresses.",
+    "difficulty": "easy",
+    "tags": ["router", "ip-address", "beginner"]
+  },
+  {
+    "question": "What is the core difference between a Switch and a Router?",
+    "options": [
+      "A Switch connects separate networks using IP addresses; a Router connects devices inside one LAN using MAC addresses",
+      "A Switch connects devices inside one LAN using MAC addresses; a Router connects separate networks using IP addresses",
+      "A Switch only works wirelessly; a Router only works with fiber",
+      "There is no difference; the terms are interchangeable"
+    ],
+    "answer": 1,
+    "description": "Switches operate within a single LAN using Layer 2 MAC addresses, whereas Routers interconnect different networks using Layer 3 IP addresses.",
+    "difficulty": "easy",
+    "tags": ["switch", "router", "comparison", "beginner"]
+  },
+  {
+    "question": "A typical home 'Wi-Fi Router' is actually a 3-in-1 combo device. Which three components does it combine?",
+    "options": [
+      "Hub, Modem, and Firewall",
+      "Router, Switch, and Wireless Access Point (WAP)",
+      "NIC, Repeater, and DNS Server",
+      "Browser, Switch, and Ethernet Cable"
+    ],
+    "answer": 1,
+    "description": "A home Wi-Fi router combines a Router (connects home LAN to ISP), a Switch (the LAN Ethernet ports on the back), and a Wireless Access Point (provides Wi-Fi).",
+    "difficulty": "easy",
+    "tags": ["wifi-router", "wap", "network-devices", "beginner"]
+  },
+  {
+    "question": "What is the role of a Wireless Access Point (WAP)?",
+    "options": [
+      "To assign global IP addresses to websites",
+      "To bridge wireless Wi-Fi devices onto a wired LAN",
+      "To replace the need for an ISP",
+      "To convert circuit switching into packet switching"
+    ],
+    "answer": 1,
+    "description": "A WAP allows Wi-Fi-enabled devices (phones, laptops) to connect wirelessly to the local wired network.",
+    "difficulty": "easy",
+    "tags": ["wap", "wifi", "network-devices", "beginner"]
+  },
+  {
+    "question": "In a Star topology, how are devices in a LAN connected?",
+    "options": [
+      "Every device is directly wired to every other device",
+      "All devices connect individually to a central hub or switch",
+      "Devices are chained in a closed circle",
+      "Devices communicate only through an ISP WAN"
+    ],
+    "answer": 1,
+    "description": "In a Star topology, every host has its own dedicated link to a central device (typically a switch in modern LANs).",
+    "difficulty": "easy",
+    "tags": ["star-topology", "topologies", "beginner"]
+  },
+  {
+    "question": "In a Star topology LAN with 20 computers connected to a central switch, what happens if one computer's Ethernet cable is unplugged or cut?",
+    "options": [
+      "The entire LAN stops working",
+      "Only that single computer loses network access; the other 19 continue working normally",
+      "Half of the computers lose access",
+      "The switch automatically converts to a Mesh topology"
+    ],
+    "answer": 1,
+    "description": "A major advantage of Star topology is fault isolation for individual links: a broken cable only affects the single device attached to that cable.",
+    "difficulty": "easy",
+    "tags": ["star-topology", "fault-tolerance", "beginner"]
+  },
+  {
+    "question": "What is the main single point of failure in a Star topology?",
+    "options": [
+      "An individual laptop's NIC",
+      "One Ethernet cable to a printer",
+      "The central switch (or hub)",
+      "The DNS server on the Internet"
+    ],
+    "answer": 2,
+    "description": "Because all traffic in a Star topology passes through the central switch, if that central switch fails, every connected device loses LAN connectivity.",
+    "difficulty": "easy",
+    "tags": ["star-topology", "single-point-of-failure", "beginner"]
+  },
+  {
+    "question": "What defines a Mesh topology?",
+    "options": [
+      "All devices share one central switch with no backup paths",
+      "Nodes are interconnected with multiple redundant links providing alternate paths",
+      "Only two devices can ever be connected",
+      "Devices are arranged in a straight line with terminators"
+    ],
+    "answer": 1,
+    "description": "A Mesh topology connects nodes with multiple redundant paths, so traffic can take alternate routes if a link or node fails.",
+    "difficulty": "easy",
+    "tags": ["mesh-topology", "topologies", "beginner"]
+  },
+  {
+    "question": "Why do WANs and the Internet backbone rely on a (partial) Mesh topology rather than a Star topology?",
+    "options": [
+      "Mesh requires fewer cables than Star",
+      "Mesh eliminates single points of failure by allowing traffic to reroute around broken links",
+      "Star topology cannot carry IP packets",
+      "Mesh topology does not need routers"
+    ],
+    "answer": 1,
+    "description": "In critical wide-area networks, resilience is essential. Mesh topologies provide redundant paths so a single fiber cut or router outage does not disconnect the whole network.",
+    "difficulty": "medium",
+    "tags": ["mesh-topology", "wan", "resilience", "beginner"]
+  },
+  {
+    "question": "Which pairing of network scale and typical topology is most accurate?",
+    "options": [
+      "Modern office LAN -> Star topology; Internet backbone WAN -> Partial Mesh topology",
+      "Modern office LAN -> Full Mesh topology; Internet backbone WAN -> Hub-based Star topology",
+      "Home LAN -> Bus topology; Office LAN -> Ring topology",
+      "Internet backbone WAN -> Single central switch"
+    ],
+    "answer": 0,
+    "description": "Modern LANs (homes, offices) almost universally use Star topology around switches, while WANs and ISP backbones use Partial Mesh for redundancy without needing every node wired to every other node.",
+    "difficulty": "medium",
+    "tags": ["topologies", "lan", "wan", "beginner"]
+  },
+  {
+    "question": "PC-A and PC-B are plugged into the same office Switch. When PC-A sends a file directly to PC-B, what role does the office Router play in forwarding that local traffic?",
+    "options": [
+      "The Router must inspect every packet before the Switch can forward it",
+      "None—the Switch forwards the frames directly between PC-A's port and PC-B's port using MAC addresses",
+      "The Router converts the file into a WAN broadcast",
+      "The Router assigns new MAC addresses to both PCs"
+    ],
+    "answer": 1,
+    "description": "Communication between two devices on the same LAN stays within the LAN; the Switch handles it directly using MAC addresses without involving the Router.",
+    "difficulty": "medium",
+    "tags": ["switch", "router", "lan", "scenario", "beginner"]
+  },
+  {
+    "question": "Your laptop on your home LAN requests a webpage from a server on the Internet. Which device is responsible for forwarding that traffic out of your home LAN toward your ISP?",
+    "options": [
+      "The laptop's NIC alone",
+      "A Hub",
+      "Your Router",
+      "A Switch's MAC table"
+    ],
+    "answer": 2,
+    "description": "Because the destination server is on a different network outside your home LAN, your Router uses IP routing to forward the packets from your LAN to your ISP's network.",
+    "difficulty": "easy",
+    "tags": ["router", "lan", "wan", "scenario", "beginner"]
+  }
+]
