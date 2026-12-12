@@ -1,6 +1,6 @@
 # Computer Networks — Question Log
 
-Total: 25 | 🔴 25 | 🟡 0 | 🟢 0
+Total: 28 | 🔴 28 | 🟡 0 | 🟢 0
 
 ---
 
@@ -251,5 +251,35 @@ Total: 25 | 🔴 25 | 🟡 0 | 🟢 0
 - **My answer:** After the handshake both sides trust each other, so no need to check every time—just encrypt and send.
 - **Correct answer:** **Performance / CPU speed:** asymmetric math (RSA/ECDHE) is **100×–1,000× slower** than symmetric encryption (AES). TLS uses asymmetric crypto *only* during the handshake to safely agree on a shared **Symmetric Session Key**, then switches to fast AES for bulk data.
 - **Why I got it wrong / key insight:** The key reason for switching from asymmetric to symmetric is **speed/CPU efficiency**, not just skipping repeated trust checks.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q26 — Socket I/O Models — Advanced
+- **Date:** 2026-12-12
+- **Why logged:** flagged by me
+- **Question:** With 50,000 connected chat users where only 5 send a message per ms, why does `epoll` beat 1-thread-per-client (Blocking) and `select`/`poll`?
+- **My answer:** Blocking needs 50k threads (huge CPU/RAM overhead); `select` has a max cap and scans `O(N)`; `poll` removes the cap but still scans `O(N)`; `epoll` returns only the active sockets in `O(1)` per event without rescanning or busy-polling.
+- **Correct answer:** Blocking wastes GBs of RAM + context switches for 50k threads. `select` (1,024 cap) and `poll` both scan all `O(N)` = 50,000 sockets every wakeup. `epoll` tracks ready sockets in the kernel and returns only the 5 active ones (`O(ready)` / `O(1)` per event) with 1 thread.
+- **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* `epoll` scales to 100k+ idle connections because work scales with **active** events, not total connections.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q27 — Socket I/O Models — Advanced
+- **Date:** 2026-12-12
+- **Why logged:** wrong
+- **Question:** In a single-threaded `epoll` event loop (Node.js / `asyncio`) serving 10,000 users, what happens to the other 9,999 users if one request runs a heavy CPU task in the event-loop thread, and how do real systems avoid this?
+- **My answer:** *(Didn't know)*
+- **Correct answer:** All **9,999 other users freeze/stall** because the single thread is stuck doing CPU work instead of looping back to `epoll` to serve sockets. Real systems keep the event loop strictly for fast I/O and offload CPU-heavy tasks to a **worker thread/process pool** (plus run 1 event-loop process per CPU core, like Nginx).
+- **Why I got it wrong / key insight:** Event loops scale **I/O-bound** concurrency, not **CPU-bound** work—never block the event loop thread!
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q28 — Wire-Level Debugging — Advanced
+- **Date:** 2026-12-12
+- **Why logged:** partial, flagged by me
+- **Question:** Over a VPN, `ping` and `ssh` prompt work, but large API responses hang forever. Explain why (MTU, `DF`, ICMP) and list the fixes.
+- **My answer:** Explained MTU/VPN overhead, `DF=1`, and ICMP Fragmentation Needed accurately; didn't know the fixes.
+- **Correct answer:** VPN headers shrink effective MTU (< 1,500B). With `DF=1`, large packets get dropped; if a firewall blocks the **ICMP Fragmentation Needed** reply, it creates a **PMTUD Black Hole**. **3 fixes:** (1) Allow ICMP Type 3 Code 4 in firewalls; (2) Lower the VPN interface MTU (e.g., `1400`); (3) Enable **TCP MSS Clamping** on the VPN router so `SYN` negotiates a smaller MSS (e.g., `1360`).
+- **Why I got it wrong / key insight:** Nailed the root cause; remember the 3 fixes: **Allow ICMP**, **Lower MTU**, or **MSS Clamping**.
 - **Status:** 🔴 To revise
 - **Revision history:** *(none yet)*

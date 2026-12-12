@@ -1,10 +1,10 @@
 # Computer Networks — Progress
 
 - **Subject:** Computer Networks
-- **Current Level:** Intermediate
-- **Current Topic:** Intermediate Exit Check (before Advanced #1)
-- **Last Session Date:** 2026-12-11
-- **Overall Completion:** 68% (15 / 22 topics)
+- **Current Level:** Advanced
+- **Current Topic:** 3. BGP & Internet-Scale Routing
+- **Last Session Date:** 2026-12-12
+- **Overall Completion:** 77% (17 / 22 topics)
 
 ---
 
@@ -42,8 +42,8 @@
 
 | # | Topic | Status | Quiz | Code demo | Notes |
 |---|---|---|---|---|---|
-| 1 | Socket I/O Models (Blocking, Non-blocking, select/poll/epoll) | ⬜ Not started | — | — | — |
-| 2 | Wire-Level Debugging (Packet Captures, Retransmissions, MTU) | ⬜ Not started | — | — | — |
+| 1 | Socket I/O Models (Blocking, Non-blocking, select/poll/epoll) | ✅ Done | 2/3 (67%) | — | [notes.md](notes.md#16-socket-io-models-advanced) |
+| 2 | Wire-Level Debugging (Packet Captures, Retransmissions, MTU) | ✅ Done | 2/3 (67%) | — | [notes.md](notes.md#17-wire-level-debugging-advanced) |
 | 3 | BGP & Internet-Scale Routing (ASNs, Peering, Path Selection) | ⬜ Not started | — | — | — |
 | 4 | Load Balancing, Proxies & CDNs (L4 vs L7, Anycast, Edge Caching) | ⬜ Not started | — | — | — |
 | 5 | DNS Internals & Security (Recursive vs Auth, DNSSEC, DoH/DoT) | ⬜ Not started | — | — | — |
@@ -72,7 +72,9 @@
 | 2026-12-11 | Intermediate #6: HTTP Evolution | 3/3 (100%) | Intermediate #7: DHCP & NAT in Detail |
 | 2026-12-11 | Intermediate #7: DHCP & NAT in Detail | 2.5/3 (83%) | Intermediate #8: Network Security Basics |
 | 2026-12-11 | Intermediate #8: Network Security Basics | 2.5/3 (83%) | Take Intermediate Exit Quiz (10 Qs, >= 75%) |
-
+| 2026-12-11 | Intermediate Exit Quiz (10 Qs) — PASSED | 9.0/10 (90%) | Start Advanced #1: Socket I/O Models |
+| 2026-12-12 | Advanced #1: Socket I/O Models | 2/3 (67%) | Advanced #2: Wire-Level Debugging |
+| 2026-12-12 | Advanced #2: Wire-Level Debugging | 2/3 (67%) | Advanced #3: BGP & Internet-Scale Routing |
 ---
 
 ## Weak Areas
@@ -82,3 +84,5 @@
 - **End-to-end IP vs. hop-by-hop MAC** (Q15) — Both Source & Dest IP stay the same end-to-end; MAC addresses change at every router hop.
 - **DNS (UDP :53) vs. HTTP (TCP :80)** (Q16) — DNS resolves the IP first over UDP 53; HTTP fetches the page over TCP 80.
 - **TCP 3 Dup ACKs vs. Timeout** (Q22) — 3 Dup ACKs cut `cwnd` in half (`cwnd / 2`); Timeout drops `cwnd` to `1`.
+- **Single-threaded event loop CPU trap** (Q27) — never run heavy CPU tasks inside an `epoll` loop thread; offload to a worker pool.
+- **PMTUD Black Hole fixes** (Q28) — Allow ICMP Type 3 Code 4, lower VPN MTU, or enable TCP MSS Clamping.

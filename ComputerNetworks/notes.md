@@ -304,3 +304,37 @@ HTTP/3:    [1 QUIC/UDP Conn: Stream1 | Stream2 independent] -> 1 lost pkt stalls
 
 - **Common mistakes:** Thinking HTTPS uses asymmetric encryption for the whole download (way too slow—it only uses it in the handshake to establish a fast symmetric key).
 - **Interview/exam one-liner:** *"TLS uses slow asymmetric crypto and CA-signed certificates in a 1-RTT handshake to prove identity and agree on a fast symmetric AES session key."*
+
+---
+
+## 16. Socket I/O Models (Advanced)
+
+- **C10K Problem:** Handling 10,000+ concurrent sockets efficiently on one machine without spawning 10,000 threads.
+- **Blocking I/O:** `recv()` freezes the thread until data arrives → 1 thread per client → huge RAM + OS context-switch overhead.
+- **Non-Blocking I/O:** `setblocking(False)` returns immediately (`EWOULDBLOCK`), but looping over 10k sockets wastes **100% CPU** busy-polling idle sockets.
+- **I/O Multiplexing (Event Loop):** Thread sleeps in the kernel until at least one socket is ready:
+  - **`select`:** `O(N)` scan per wakeup, hard cap (~1,024 FDs), copies FD list every call.
+  - **`poll`:** Removes the 1,024 cap, still `O(N)` scan of all sockets per wakeup.
+  - **`epoll` (Linux) / `kqueue` (macOS) / IOCP (Windows):** **`O(ready)`** (`O(1)` per active event) — kernel returns *only* ready sockets; scales to **100k+ connections** (Nginx, Redis, Node.js, Go).
+- **The Event-Loop Trap:** Never run heavy **CPU-bound** work inside a single-threaded event loop—it freezes *all* other connected clients until finished. Offload CPU work to a thread/process pool.
+
+- **Common mistakes:** Thinking `epoll` makes CPU-bound work faster (it only scales **I/O-bound** concurrency), or thinking `poll` is `O(1)` (only `epoll`/`kqueue` are `O(ready)`).
+- **Interview/exam one-liner:** *"Blocking wastes threads, non-blocking busy-polling wastes CPU, `select`/`poll` scan `O(N)` sockets, while `epoll` returns only ready sockets in `O(ready)` to scale 100k+ I/O connections—as long as you never block the loop with CPU work."*
+
+---
+
+## 17. Wire-Level Debugging (Advanced)
+
+- **Reading TCP Traces (`tcpdump` / Wireshark):**
+  - `SYN` → nothing (retries): Firewall silently dropping packets, or host/route down.
+  - `SYN` → `RST` immediately: Server is **alive**, nothing is listening on that port (service crashed).
+  - `3 Dup ACKs` → `Retransmission`: Packet loss / congestion on the path.
+  - Fast `SYN`/`SYN-ACK` (e.g., 20 ms) + fast `ACK` for `GET`, then long pause before `200 OK`: **Network is healthy — backend app/DB is slow**.
+- **MTU vs. MSS:**
+  - **MTU** = max L3 IP packet in one frame (**1,500B** on Ethernet).
+  - **MSS** = max TCP payload (`1,500 - 20 IP - 20 TCP = 1,460B`), negotiated in `SYN`/`SYN-ACK`.
+- **PMTUD Black Hole (VPN Trap):** VPN headers shrink effective MTU (< 1,500B). With `DF=1`, large packets drop; if a firewall blocks **ICMP Fragmentation Needed** (Type 3, Code 4), `ping` & `SYN` work, but large responses hang forever.
+- **3 Fixes for MTU Black Holes:** (1) Allow ICMP Type 3 Code 4 in firewalls; (2) Lower VPN/interface MTU (e.g., `1400`); (3) **TCP MSS Clamping** on the VPN router.
+
+- **Common mistakes:** Blaming "the network" when `SYN-ACK` RTT is 20 ms and `200 OK` takes 5s, or blocking *all* ICMP in a firewall (breaks Path MTU Discovery!).
+- **Interview/exam one-liner:** *"Wire traces separate firewall drops (`SYN→nothing`), dead ports (`SYN→RST`), packet loss (`Dup ACKs`), slow backends (fast RTT, slow HTTP), and PMTUD black holes (small packets pass, large ones hang)."*
