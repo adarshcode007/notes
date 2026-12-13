@@ -615,3 +615,2685 @@
     "tags": ["router", "lan", "wan", "scenario", "beginner"]
   }
 ]
+
+
+---
+# Beginner #3: OSI & TCP/IP Models (Layers & Encapsulation)
+---
+
+[
+  {
+    "question": "What are the two main benefits of using a layered architecture in computer networking?",
+    "options": [
+      "It eliminates the need for IP addresses and MAC addresses",
+      "Separation of concerns (easier design/debugging) and modularity (swapping one layer without rewriting others)",
+      "It guarantees zero packet loss on Wi-Fi",
+      "It forces all applications to use the same single protocol"
+    ],
+    "answer": 1,
+    "description": "Layering breaks networking into independent responsibilities so engineers can build, debug, and swap technologies at one layer (e.g., Ethernet vs. Wi-Fi) without changing other layers.",
+    "difficulty": "easy",
+    "tags": ["osi-model", "layering", "beginner"]
+  },
+  {
+    "question": "You switch your laptop from a wired Ethernet cable to Wi-Fi, and your web browser continues loading pages without any code changes. Which property of layered models makes this possible?",
+    "options": [
+      "Circuit reservation",
+      "Modularity / swappability between layers",
+      "Packet fragmentation",
+      "DNS caching"
+    ],
+    "answer": 1,
+    "description": "Because Application (HTTP) and Transport (TCP) layers are decoupled from the lower Data Link/Physical layers, swapping Ethernet for Wi-Fi requires no changes to the browser.",
+    "difficulty": "easy",
+    "tags": ["layering", "modularity", "beginner"]
+  },
+  {
+    "question": "How many layers are in the OSI reference model versus the classic TCP/IP model used by the Internet?",
+    "options": [
+      "OSI has 4 layers; TCP/IP has 7 layers",
+      "OSI has 7 layers; TCP/IP has 4 layers",
+      "Both models have 7 layers",
+      "OSI has 5 layers; TCP/IP has 6 layers"
+    ],
+    "answer": 1,
+    "description": "The OSI model is a 7-layer conceptual reference model, while the classic TCP/IP model used in real Internet architecture has 4 layers.",
+    "difficulty": "easy",
+    "tags": ["osi-model", "tcp-ip-model", "beginner"]
+  },
+  {
+    "question": "Which sequence correctly lists the 7 OSI layers from bottom (Layer 1) to top (Layer 7)?",
+    "options": [
+      "Physical, Network, Data Link, Transport, Session, Presentation, Application",
+      "Physical, Data Link, Network, Transport, Session, Presentation, Application",
+      "Data Link, Physical, Network, Session, Transport, Presentation, Application",
+      "Application, Presentation, Session, Transport, Network, Data Link, Physical"
+    ],
+    "answer": 1,
+    "description": "From Layer 1 to Layer 7, the OSI layers are: 1. Physical, 2. Data Link, 3. Network, 4. Transport, 5. Session, 6. Presentation, 7. Application.",
+    "difficulty": "easy",
+    "tags": ["osi-model", "layers", "beginner"]
+  },
+  {
+    "question": "Which OSI layer is responsible for transmitting raw bits (electrical voltages, light pulses, or radio waves) over a physical medium?",
+    "options": [
+      "Data Link (Layer 2)",
+      "Network (Layer 3)",
+      "Physical (Layer 1)",
+      "Transport (Layer 4)"
+    ],
+    "answer": 2,
+    "description": "Layer 1 (Physical) deals with raw bits and physical transmission media such as copper cables, fiber optics, radio signals, hubs, and NIC hardware signaling.",
+    "difficulty": "easy",
+    "tags": ["osi-model", "physical-layer", "beginner"]
+  },
+  {
+    "question": "At which OSI layer do Switches and MAC addresses primarily operate?",
+    "options": [
+      "Layer 1 — Physical",
+      "Layer 2 — Data Link",
+      "Layer 3 — Network",
+      "Layer 4 — Transport"
+    ],
+    "answer": 1,
+    "description": "Layer 2 (Data Link) handles local hop-by-hop delivery within a LAN using MAC addresses and Ethernet frames, which is where Switches operate.",
+    "difficulty": "easy",
+    "tags": ["osi-model", "data-link-layer", "switch", "beginner"]
+  },
+  {
+    "question": "At which OSI layer do Routers and IP addresses operate to forward packets across different networks?",
+    "options": [
+      "Layer 2 — Data Link",
+      "Layer 3 — Network",
+      "Layer 4 — Transport",
+      "Layer 5 — Session"
+    ],
+    "answer": 1,
+    "description": "Layer 3 (Network) handles logical addressing (IP) and end-to-end routing across interconnected networks, which is the primary job of Routers.",
+    "difficulty": "easy",
+    "tags": ["osi-model", "network-layer", "router", "beginner"]
+  },
+  {
+    "question": "Which OSI layer introduces TCP, UDP, and port numbers to deliver data to the right application process on a host?",
+    "options": [
+      "Network (Layer 3)",
+      "Transport (Layer 4)",
+      "Session (Layer 5)",
+      "Presentation (Layer 6)"
+    ],
+    "answer": 1,
+    "description": "Layer 4 (Transport) provides end-to-end process communication using protocols like TCP and UDP along with port numbers.",
+    "difficulty": "easy",
+    "tags": ["osi-model", "transport-layer", "ports", "beginner"]
+  },
+  {
+    "question": "Which OSI layer is responsible for establishing, managing, and terminating communication sessions between applications?",
+    "options": [
+      "Transport (Layer 4)",
+      "Session (Layer 5)",
+      "Presentation (Layer 6)",
+      "Application (Layer 7)"
+    ],
+    "answer": 1,
+    "description": "Layer 5 (Session) manages the dialogue/session state—opening, maintaining, and cleanly closing sessions between communicating applications.",
+    "difficulty": "easy",
+    "tags": ["osi-model", "session-layer", "beginner"]
+  },
+  {
+    "question": "In the OSI model, which layer handles data formatting, character encoding, compression, and encryption (such as TLS)?",
+    "options": [
+      "Network (Layer 3)",
+      "Session (Layer 5)",
+      "Presentation (Layer 6)",
+      "Data Link (Layer 2)"
+    ],
+    "answer": 2,
+    "description": "Layer 6 (Presentation) translates data into a format the application or network understands, covering encryption, compression, and encoding.",
+    "difficulty": "easy",
+    "tags": ["osi-model", "presentation-layer", "beginner"]
+  },
+  {
+    "question": "Protocols that user-facing apps interact with directly—such as HTTP, DNS, and SMTP—belong to which OSI layer?",
+    "options": [
+      "Layer 4 — Transport",
+      "Layer 5 — Session",
+      "Layer 6 — Presentation",
+      "Layer 7 — Application"
+    ],
+    "answer": 3,
+    "description": "Layer 7 (Application) contains high-level network protocols like HTTP, DNS, and SMTP that applications use to exchange meaningful data.",
+    "difficulty": "easy",
+    "tags": ["osi-model", "application-layer", "beginner"]
+  },
+  {
+    "question": "How do the 7 OSI layers map onto the 4 layers of the TCP/IP model?",
+    "options": [
+      "Network Access (OSI 1–2), Internet (OSI 3), Transport (OSI 4), Application (OSI 5–7)",
+      "Physical (OSI 1), Network (OSI 2–3), Transport (OSI 4–5), Application (OSI 6–7)",
+      "Data Link (OSI 1–3), Internet (OSI 4), Session (OSI 5–6), Application (OSI 7)",
+      "Network Access (OSI 1), Internet (OSI 2–4), Transport (OSI 5–6), Application (OSI 7)"
+    ],
+    "answer": 0,
+    "description": "In the 4-layer TCP/IP model: Network Access combines OSI 1–2, Internet corresponds to OSI 3, Transport corresponds to OSI 4, and Application combines OSI 5–7.",
+    "difficulty": "medium",
+    "tags": ["tcp-ip-model", "osi-model", "mapping", "beginner"]
+  },
+  {
+    "question": "Why is it a mistake to list 'Physical' as a separate 5th layer in the classic 4-layer TCP/IP model?",
+    "options": [
+      "Because TCP/IP does not use physical cables or Wi-Fi",
+      "Because the 4-layer TCP/IP model merges both Physical (OSI 1) and Data Link (OSI 2) into a single Network Access layer",
+      "Because Physical is merged into the Transport layer in TCP/IP",
+      "Because Physical only exists in circuit-switched networks"
+    ],
+    "answer": 1,
+    "description": "The 4-layer TCP/IP model groups both hardware signaling (OSI 1) and framing/MAC addressing (OSI 2) together under the Network Access (Link) layer.",
+    "difficulty": "medium",
+    "tags": ["tcp-ip-model", "misconceptions", "beginner"]
+  },
+  {
+    "question": "What is the correct name for the Protocol Data Unit (PDU) at Layer 4, Layer 3, Layer 2, and Layer 1 respectively?",
+    "options": [
+      "Packet, Segment, Frame, Bits",
+      "Segment, Packet, Frame, Bits",
+      "Frame, Packet, Segment, Bits",
+      "Segment, Frame, Packet, Bits"
+    ],
+    "answer": 1,
+    "description": "From top to bottom across L4 -> L1, the units are: Segment (Transport/L4), Packet (Network/L3), Frame (Data Link/L2), and Bits (Physical/L1).",
+    "difficulty": "medium",
+    "tags": ["pdu", "encapsulation", "osi-model", "beginner"]
+  },
+  {
+    "question": "Which pairing of OSI layer, device, and data unit is completely accurate?",
+    "options": [
+      "Layer 2 (Data Link) -> Router -> Packet",
+      "Layer 3 (Network) -> Switch -> Frame",
+      "Layer 2 (Data Link) -> Switch -> Frame",
+      "Layer 3 (Network) -> Hub -> Segment"
+    ],
+    "answer": 2,
+    "description": "A Switch operates at Layer 2 (Data Link) forwarding Frames; a Router operates at Layer 3 (Network) forwarding Packets.",
+    "difficulty": "medium",
+    "tags": ["osi-model", "pdu", "switch", "router", "beginner"]
+  },
+  {
+    "question": "What happens during 'encapsulation' on the sending host?",
+    "options": [
+      "Each layer strips off a header before passing data downward",
+      "Each layer wraps its own header around the data received from the layer above it",
+      "The application encrypts the Ethernet cable",
+      "Routers combine multiple users' packets into one large file"
+    ],
+    "answer": 1,
+    "description": "As data moves top-down (L7 -> L1), each layer adds its own header (e.g., Data -> [TCP | Data] -> [IP | TCP | Data] -> [MAC | IP | TCP | Data]) before transmitting bits.",
+    "difficulty": "easy",
+    "tags": ["encapsulation", "headers", "beginner"]
+  },
+  {
+    "question": "In what order does 'de-encapsulation' occur when a frame arrives at the destination host?",
+    "options": [
+      "Top-down: L7 -> L4 -> L3 -> L2",
+      "Bottom-up: L2 (MAC) -> L3 (IP) -> L4 (TCP) -> L7 (App data)",
+      "Randomly depending on packet size",
+      "All headers are stripped at the router before reaching the host"
+    ],
+    "answer": 1,
+    "description": "The receiving host processes headers in reverse order from bottom to top: stripping the Link/MAC header, then Network/IP, then Transport/TCP, and delivering the payload to the Application.",
+    "difficulty": "easy",
+    "tags": ["de-encapsulation", "osi-model", "beginner"]
+  },
+  {
+    "question": "Why does a single outgoing web request carry MAC, IP, AND TCP headers all at once?",
+    "options": [
+      "Each serves a distinct scope: MAC for the local hop, IP for the end-to-end host, and TCP for the app port and reassembly",
+      "Because Ethernet cables require three copies of the same address",
+      "Because IP addresses cannot hold numbers larger than 255",
+      "Only for debugging; routers ignore two of them"
+    ],
+    "answer": 0,
+    "description": "Each layer's header solves a different problem: MAC delivers the frame to the next physical hop, IP routes the packet to the destination host, and TCP delivers segments to the right app port in order.",
+    "difficulty": "medium",
+    "tags": ["encapsulation", "headers", "mac-address", "ip-address", "tcp", "beginner"]
+  },
+  {
+    "question": "Roughly how much header overhead do standard Ethernet (18B), IPv4 (20B), and TCP (20B) headers add to a full 1,500-byte MTU packet?",
+    "options": [
+      "About 50% (750 bytes)",
+      "About 3.8% (58 bytes)",
+      "About 25% (375 bytes)",
+      "0% (headers do not count toward packet bytes)"
+    ],
+    "answer": 1,
+    "description": "58 bytes of combined L2+L3+L4 headers out of a 1,500-byte frame is roughly 3.8% overhead, making layered encapsulation very efficient for normal payloads.",
+    "difficulty": "hard",
+    "tags": ["encapsulation", "overhead", "mtu", "beginner"]
+  },
+  {
+    "question": "When an intermediate Router receives an Ethernet frame on its way to another network, up to which OSI layer does it normally de-encapsulate before forwarding?",
+    "options": [
+      "Layer 1 (Physical) only",
+      "Layer 3 (Network) to read the destination IP, then it re-encapsulates with a new Layer 2 header for the next hop",
+      "Layer 7 (Application) to read the HTTP URL",
+      "Layer 6 (Presentation) to decrypt the payload"
+    ],
+    "answer": 1,
+    "description": "A standard router strips Layer 1 and Layer 2 to inspect the Layer 3 IP header and look up the next hop, then wraps the IP packet in a fresh Layer 2 frame for the outgoing link.",
+    "difficulty": "hard",
+    "tags": ["router", "encapsulation", "osi-model", "scenario", "beginner"]
+  }
+]
+
+
+---
+# Beginner #4: Data Link Basics (Frames, Ethernet, MAC Addresses, ARP)
+---
+
+[
+  {
+    "question": "How long is a standard MAC address, and how is it typically written?",
+    "options": [
+      "32 bits (4 bytes), written in dotted decimal like 192.168.1.1",
+      "48 bits (6 bytes), written in hexadecimal like 3C:22:FB:A1:09:4E",
+      "64 bits (8 bytes), written in binary",
+      "128 bits (16 bytes), written in colon-separated hex groups"
+    ],
+    "answer": 1,
+    "description": "A standard Ethernet/Wi-Fi MAC address is 48 bits (6 bytes) long, commonly displayed as six pairs of hexadecimal digits separated by colons or hyphens.",
+    "difficulty": "easy",
+    "tags": ["mac-address", "data-link", "beginner"]
+  },
+  {
+    "question": "What do the first 3 bytes and the last 3 bytes of a 6-byte MAC address represent?",
+    "options": [
+      "First 3 bytes = IP network; last 3 bytes = host ID",
+      "First 3 bytes = manufacturer (OUI); last 3 bytes = unique device serial assigned by that manufacturer",
+      "First 3 bytes = country code; last 3 bytes = ISP ID",
+      "First 3 bytes = port number; last 3 bytes = checksum"
+    ],
+    "answer": 1,
+    "description": "The first 24 bits (3 bytes) form the Organizationally Unique Identifier (OUI) identifying the NIC vendor, and the remaining 24 bits are a unique serial assigned by that vendor.",
+    "difficulty": "easy",
+    "tags": ["mac-address", "oui", "beginner"]
+  },
+  {
+    "question": "Where is a MAC address valid and used for forwarding?",
+    "options": [
+      "End-to-end across the entire global Internet",
+      "Only inside a single local network (LAN), hop-by-hop",
+      "Only inside web browsers at Layer 7",
+      "Only on wireless connections, never on Ethernet"
+    ],
+    "answer": 1,
+    "description": "MAC addresses are Layer 2 local identifiers used for hop-by-hop delivery within a single LAN segment; routers do not forward frames globally by MAC.",
+    "difficulty": "easy",
+    "tags": ["mac-address", "lan", "beginner"]
+  },
+  {
+    "question": "Which sequence shows the standard fields of an Ethernet frame in order?",
+    "options": [
+      "[Src IP | Dest IP | Port | Data | Checksum]",
+      "[Dest MAC (6B) | Src MAC (6B) | EtherType (2B) | Payload (e.g., IP Packet) | FCS (4B)]",
+      "[EtherType | FCS | Src MAC | Dest MAC | Payload]",
+      "[Payload | Dest MAC | Src MAC | FCS]"
+    ],
+    "answer": 1,
+    "description": "An Ethernet frame places the 6-byte Destination MAC first, followed by 6-byte Source MAC, 2-byte EtherType, the encapsulated payload (such as an IP packet), and a 4-byte FCS trailer.",
+    "difficulty": "medium",
+    "tags": ["ethernet-frame", "data-link", "beginner"]
+  },
+  {
+    "question": "Why does the Destination MAC address appear at the very start of an Ethernet frame, before the Source MAC?",
+    "options": [
+      "So a switch or NIC can immediately check if the frame is meant for it while the rest of the frame is still arriving",
+      "Because Ethernet cables transmit bytes backwards",
+      "To hide the sender's identity from routers",
+      "Because Source MAC is optional in Ethernet"
+    ],
+    "answer": 0,
+    "description": "Putting Destination MAC first lets receiving NICs and cut-through switches decide right away whether to accept, forward, or ignore the frame without waiting for the whole frame.",
+    "difficulty": "medium",
+    "tags": ["ethernet-frame", "hardware", "beginner"]
+  },
+  {
+    "question": "What is the purpose of the 2-byte EtherType field in an Ethernet frame?",
+    "options": [
+      "To specify the Wi-Fi password",
+      "To indicate which Layer 3 protocol (such as IPv4 or ARP) is carried inside the frame's payload",
+      "To measure cable length in meters",
+      "To store the TCP port number"
+    ],
+    "answer": 1,
+    "description": "EtherType tells the receiving OS/NIC how to interpret the payload (for example, 0x0800 for IPv4, 0x0806 for ARP, or 0x86DD for IPv6).",
+    "difficulty": "medium",
+    "tags": ["ethernet-frame", "ethertype", "beginner"]
+  },
+  {
+    "question": "What is the purpose of the FCS (Frame Check Sequence) / CRC at the end of an Ethernet frame?",
+    "options": [
+      "To encrypt the frame so switches cannot read it",
+      "To detect bit errors that occurred during physical transmission",
+      "To automatically repair corrupted bits and retransmit the frame",
+      "To look up the destination IP address"
+    ],
+    "answer": 1,
+    "description": "The sender appends a CRC-based FCS value; the receiver recomputes the CRC and compares it to detect whether electrical or radio interference flipped any bits.",
+    "difficulty": "easy",
+    "tags": ["fcs", "crc", "error-detection", "beginner"]
+  },
+  {
+    "question": "When a receiving NIC computes the CRC for an incoming Ethernet frame and it does NOT match the frame's FCS, what does the NIC do?",
+    "options": [
+      "It sends a Layer 2 retransmission request back to the sender",
+      "It silently drops the corrupted frame (leaving retransmission to higher layers like TCP)",
+      "It forwards the corrupted frame to the browser anyway",
+      "It broadcasts an ARP Request"
+    ],
+    "answer": 1,
+    "description": "Ethernet detects errors at Layer 2 and silently drops bad frames; it does not retransmit. Upper-layer protocols like TCP notice the missing data and retransmit.",
+    "difficulty": "medium",
+    "tags": ["fcs", "crc", "ethernet", "beginner"]
+  },
+  {
+    "question": "What problem does ARP (Address Resolution Protocol) solve?",
+    "options": [
+      "Translating a website domain name like google.com into an IP address",
+      "Resolving a known IP address to its corresponding MAC address inside a LAN",
+      "Encrypting HTTP traffic over port 443",
+      "Assigning public IP addresses to ISPs"
+    ],
+    "answer": 1,
+    "description": "To build an Ethernet frame for a local hop, a device knows the next-hop IP address and uses ARP to discover that device's Layer 2 MAC address.",
+    "difficulty": "easy",
+    "tags": ["arp", "mac-address", "ip-address", "beginner"]
+  },
+  {
+    "question": "How is an ARP Request sent across a LAN?",
+    "options": [
+      "As a Unicast frame sent only to the router",
+      "As a Broadcast frame to FF:FF:FF:FF:FF:FF asking 'Who has IP X? Tell my MAC'",
+      "As a Multicast frame to all web servers on the Internet",
+      "Over TCP port 80"
+    ],
+    "answer": 1,
+    "description": "Because the sender does not yet know the target's MAC address, it sends an ARP Request as a Layer 2 broadcast (FF:FF:FF:FF:FF:FF) to every host on the LAN.",
+    "difficulty": "easy",
+    "tags": ["arp", "broadcast", "beginner"]
+  },
+  {
+    "question": "How does the target device send back an ARP Reply?",
+    "options": [
+      "As a Broadcast to the entire LAN",
+      "As a Unicast frame directly to the requester's MAC address",
+      "Through a remote DNS server",
+      "By changing its own IP address"
+    ],
+    "answer": 1,
+    "description": "Since the ARP Request included the requester's MAC address, the target replies directly with a Unicast ARP Reply containing its own MAC address.",
+    "difficulty": "easy",
+    "tags": ["arp", "unicast", "beginner"]
+  },
+  {
+    "question": "Why do operating systems maintain an ARP Cache?",
+    "options": [
+      "To permanently store every MAC address on the Internet",
+      "To save recent IP-to-MAC mappings for a few minutes and avoid constant ARP broadcasts",
+      "To store browser cookies and passwords",
+      "To replace the router's routing table"
+    ],
+    "answer": 1,
+    "description": "Caching IP-to-MAC mappings for a short TTL (typically a few minutes) prevents a host from flooding the LAN with ARP broadcasts before every single packet.",
+    "difficulty": "easy",
+    "tags": ["arp", "arp-cache", "beginner"]
+  },
+  {
+    "question": "Why can't your laptop use ARP to directly find the MAC address of a remote Google server?",
+    "options": [
+      "Google servers do not have MAC addresses",
+      "ARP broadcasts are confined to your local LAN and are never forwarded across routers; your laptop ARPs for its gateway router's MAC instead",
+      "ARP only works for IPv6",
+      "MAC addresses are secret and encrypted on the Internet"
+    ],
+    "answer": 1,
+    "description": "Layer 2 broadcasts stop at router boundaries. For any remote IP outside your LAN, your laptop sends the frame to your default gateway router's MAC address.",
+    "difficulty": "medium",
+    "tags": ["arp", "default-gateway", "routing", "beginner"]
+  },
+  {
+    "question": "As an IP packet travels from your laptop through 5 routers to a remote server (assuming no NAT), what happens to the Source IP and Destination IP addresses?",
+    "options": [
+      "Both Source IP and Destination IP are rewritten at every router hop",
+      "Both Source IP and Destination IP remain the same end-to-end",
+      "Only the Destination IP stays the same; Source IP changes at each hop",
+      "Both are stripped off after the first switch"
+    ],
+    "answer": 1,
+    "description": "IP addresses identify the original sender and final destination end-to-end across the entire path, so routers preserve them while forwarding.",
+    "difficulty": "medium",
+    "tags": ["ip-address", "end-to-end", "routing", "beginner"]
+  },
+  {
+    "question": "As that same packet travels through 5 routers to a remote server, what happens to the Source MAC and Destination MAC addresses at each router hop?",
+    "options": [
+      "They remain your laptop's MAC and the remote server's MAC the whole way",
+      "They are rewritten at every router hop to match the current link's outgoing interface and next-hop device",
+      "Only the Destination MAC changes; Source MAC never changes",
+      "MAC addresses are only used on the last hop"
+    ],
+    "answer": 1,
+    "description": "MAC addresses are strictly hop-by-hop: each router strips the incoming Ethernet frame and builds a new frame with its own outgoing MAC as Source and the next hop's MAC as Destination.",
+    "difficulty": "medium",
+    "tags": ["mac-address", "hop-by-hop", "routing", "beginner"]
+  },
+  {
+    "question": "Which statement accurately describes how a Layer 2 Switch handles an incoming frame?",
+    "options": [
+      "It reads the Destination IP address and consults a routing table",
+      "It reads the Destination MAC address and forwards using its MAC table (never reading IP)",
+      "It strips the IP header and runs ARP for every packet",
+      "It rewrites the Source MAC to its own MAC"
+    ],
+    "answer": 1,
+    "description": "A standard Layer 2 Switch operates purely on Layer 2 headers—it inspects the Destination MAC address, looks up the outgoing port in its MAC table, and leaves IP headers untouched.",
+    "difficulty": "easy",
+    "tags": ["switch", "mac-table", "data-link", "beginner"]
+  },
+  {
+    "question": "How does a Router use its Routing Table and its ARP Table together when forwarding a packet onto a connected LAN?",
+    "options": [
+      "ARP Table picks the next-hop IP, then Routing Table maps it to a MAC",
+      "Routing Table (L3) picks the next-hop IP and outgoing interface, then ARP Table (L2) maps that next-hop IP to a MAC address",
+      "It only uses the ARP Table and ignores the Routing Table",
+      "Both tables store identical domain-name-to-IP mappings"
+    ],
+    "answer": 1,
+    "description": "First, the router checks its Layer 3 Routing Table to decide which next-hop IP (and interface) to use. Then it checks its Layer 2 ARP Table to get the next-hop MAC address for the frame.",
+    "difficulty": "hard",
+    "tags": ["router", "routing-table", "arp-table", "beginner"]
+  },
+  {
+    "question": "Host A (192.168.1.10) wants to send a packet to 8.8.8.8 (outside its LAN). Whose MAC address does Host A put in the Destination MAC field of the Ethernet frame?",
+    "options": [
+      "8.8.8.8's server MAC address",
+      "FF:FF:FF:FF:FF:FF",
+      "Host A's default gateway (router) MAC address",
+      "Host A's own MAC address"
+    ],
+    "answer": 2,
+    "description": "Since 8.8.8.8 is on a remote network, Host A sends the Ethernet frame to its local default gateway router's MAC address so the router can forward the IP packet onward.",
+    "difficulty": "medium",
+    "tags": ["arp", "default-gateway", "scenario", "beginner"]
+  },
+  {
+    "question": "Host A wants to send data to Host B on the same LAN, and Host A's ARP cache is currently empty. What is the very first frame Host A transmits?",
+    "options": [
+      "The data frame addressed to Host B's IP with a blank MAC",
+      "An ARP Request broadcast to FF:FF:FF:FF:FF:FF asking for Host B's MAC address",
+      "A TCP SYN packet directly to the ISP",
+      "An ARP Reply to the switch"
+    ],
+    "answer": 1,
+    "description": "Host A cannot construct the Ethernet frame for Host B without Host B's MAC address, so it first sends a broadcast ARP Request to learn Host B's MAC.",
+    "difficulty": "medium",
+    "tags": ["arp", "scenario", "lan", "beginner"]
+  },
+  {
+    "question": "What does the special MAC address FF:FF:FF:FF:FF:FF represent?",
+    "options": [
+      "An invalid/corrupted MAC address that switches drop",
+      "The Layer 2 broadcast address, delivered to every device on the local LAN",
+      "The default MAC address of all routers",
+      "The loopback MAC address for testing localhost"
+    ],
+    "answer": 1,
+    "description": "FF:FF:FF:FF:FF:FF (all 48 bits set to 1) is the Ethernet broadcast address; switches flood it to all ports in the LAN so every local host receives it.",
+    "difficulty": "easy",
+    "tags": ["mac-address", "broadcast", "ethernet", "beginner"]
+  }
+]
+
+
+---
+# Beginner #5: IP Addressing Basics (IPv4, Public vs Private, Loopback, NAT)
+---
+
+[
+  {
+    "question": "How many bits long is an IPv4 address, and how is it structured?",
+    "options": [
+      "48 bits divided into 6 hexadecimal pairs",
+      "32 bits divided into 4 octets of 8 bits each (written as A.B.C.D)",
+      "64 bits divided into 4 groups of 16 bits",
+      "128 bits divided into 8 groups of 16 bits"
+    ],
+    "answer": 1,
+    "description": "An IPv4 address is 32 bits long, split into four 8-bit octets (e.g., 192.168.1.10) written in dotted-decimal notation.",
+    "difficulty": "easy",
+    "tags": ["ipv4", "ip-address", "beginner"]
+  },
+  {
+    "question": "Which of the following is NOT a valid IPv4 address?",
+    "options": [
+      "10.0.0.1",
+      "192.168.256.1",
+      "172.16.0.254",
+      "8.8.8.8"
+    ],
+    "answer": 1,
+    "description": "Each 8-bit octet in an IPv4 address can only range from 0 to 255. Because 256 exceeds 255, 192.168.256.1 is invalid.",
+    "difficulty": "easy",
+    "tags": ["ipv4", "octets", "beginner"]
+  },
+  {
+    "question": "Approximately how many total unique IPv4 addresses exist (2^32)?",
+    "options": [
+      "About 65,536",
+      "About 16 million",
+      "About 4.3 billion",
+      "About 340 undecillion"
+    ],
+    "answer": 2,
+    "description": "With 32 bits, there are 2^32 = 4,294,967,296 (~4.3 billion) possible IPv4 addresses—fewer than the number of connected devices on Earth today.",
+    "difficulty": "easy",
+    "tags": ["ipv4", "address-space", "beginner"]
+  },
+  {
+    "question": "What are the two logical parts of an IPv4 address?",
+    "options": [
+      "Manufacturer ID and Serial Number",
+      "Network ID and Host ID",
+      "Domain Name and Port Number",
+      "Source MAC and Destination MAC"
+    ],
+    "answer": 1,
+    "description": "Every IPv4 address is split into a Network ID (identifying which network/LAN) and a Host ID (identifying the specific device inside that network).",
+    "difficulty": "easy",
+    "tags": ["ipv4", "network-id", "host-id", "beginner"]
+  },
+  {
+    "question": "Why are IP addresses designed hierarchically (Network ID + Host ID) instead of being flat random numbers like MAC addresses?",
+    "options": [
+      "So Internet routers only need to store routes to network prefixes rather than every single device on Earth",
+      "So every device can share the exact same IP address on the public Internet",
+      "Because Ethernet cables only support hierarchical numbers",
+      "To eliminate the need for DNS"
+    ],
+    "answer": 0,
+    "description": "Hierarchical addressing allows routers to aggregate millions of devices under a single network prefix, keeping global routing tables manageable.",
+    "difficulty": "medium",
+    "tags": ["ip-address", "hierarchy", "routing", "beginner"]
+  },
+  {
+    "question": "What is true about Public IPv4 addresses (such as 8.8.8.8)?",
+    "options": [
+      "They can be reused freely in every home LAN",
+      "They are globally unique and routable across the public Internet",
+      "They only work inside a single computer's loopback interface",
+      "They are never used by web servers"
+    ],
+    "answer": 1,
+    "description": "Public IP addresses must be globally unique so Internet routers can unambiguously deliver packets to them from anywhere in the world.",
+    "difficulty": "easy",
+    "tags": ["public-ip", "ipv4", "beginner"]
+  },
+  {
+    "question": "Which three IPv4 ranges are reserved as Private IP addresses (RFC 1918)?",
+    "options": [
+      "1.0.0.0–1.255.255.255, 8.8.0.0–8.8.255.255, 127.0.0.0–127.255.255.255",
+      "10.0.0.0–10.255.255.255, 172.16.0.0–172.31.255.255, and 192.168.0.0–192.168.255.255",
+      "100.0.0.0–100.255.255.255, 172.0.0.0–172.255.255.255, and 192.0.0.0–192.255.255.255",
+      "192.168.0.0–192.168.1.255 only"
+    ],
+    "answer": 1,
+    "description": "RFC 1918 defines three private ranges: 10.0.0.0/8, 172.16.0.0/12 (172.16.x.x through 172.31.x.x), and 192.168.0.0/16.",
+    "difficulty": "medium",
+    "tags": ["private-ip", "rfc1918", "ipv4", "beginner"]
+  },
+  {
+    "question": "Which of the following IPv4 addresses is a PUBLIC IP address (not in an RFC 1918 private range)?",
+    "options": [
+      "10.24.5.8",
+      "172.20.14.2",
+      "172.32.14.2",
+      "192.168.100.50"
+    ],
+    "answer": 2,
+    "description": "The 172.16.x.x private block ends at 172.31.255.255. Therefore, 172.32.14.2 falls outside the private range and is a public IP address.",
+    "difficulty": "hard",
+    "tags": ["private-ip", "public-ip", "rfc1918", "beginner"]
+  },
+  {
+    "question": "Why can millions of homes all assign the exact same IP (192.168.1.10) to a laptop at the same time without causing an Internet conflict?",
+    "options": [
+      "Because each home router has its own separate LAN, and private IPs are never routed on the public Internet",
+      "Because Wi-Fi automatically converts 192.168.1.10 into a MAC address",
+      "Because ISPs allow duplicate public IPs",
+      "Because 192.168.1.10 is a loopback address"
+    ],
+    "answer": 0,
+    "description": "Private IPs are only local to each isolated LAN. Before traffic leaves for the Internet, the router uses NAT to translate it to the router's unique public IP.",
+    "difficulty": "easy",
+    "tags": ["private-ip", "lan", "beginner"]
+  },
+  {
+    "question": "What happens if a packet with a private destination IP (like 192.168.1.50) is sent onto the public Internet?",
+    "options": [
+      "ISP routers broadcast it to every home in the world",
+      "Public Internet routers drop it because RFC 1918 private IPs are not globally routable",
+      "It automatically reaches the nearest laptop with that IP",
+      "DNS converts it into a public IP"
+    ],
+    "answer": 1,
+    "description": "Private IPs have no global route on the public Internet; ISP backbone routers filter and drop packets destined to RFC 1918 addresses.",
+    "difficulty": "medium",
+    "tags": ["private-ip", "routing", "beginner"]
+  },
+  {
+    "question": "What does the loopback address 127.0.0.1 (commonly mapped to 'localhost') always refer to?",
+    "options": [
+      "Your home Wi-Fi router",
+      "Your ISP's DNS server",
+      "The exact local machine sending the traffic",
+      "The broadcast address for your LAN"
+    ],
+    "answer": 2,
+    "description": "127.0.0.1 is the IPv4 loopback address—it always points back to the same device you are currently running on.",
+    "difficulty": "easy",
+    "tags": ["loopback", "localhost", "ipv4", "beginner"]
+  },
+  {
+    "question": "When your browser connects to http://127.0.0.1:3000, how does the traffic travel?",
+    "options": [
+      "Out through your Wi-Fi router and back from your ISP",
+      "Across the local Ethernet switch and back to your NIC",
+      "Internally inside your OS networking stack without ever leaving the machine or touching physical NIC hardware",
+      "Through a NAT table on your default gateway"
+    ],
+    "answer": 2,
+    "description": "Loopback traffic is short-circuited inside the operating system's kernel network stack and never hits the physical Ethernet or Wi-Fi hardware.",
+    "difficulty": "medium",
+    "tags": ["loopback", "localhost", "os-stack", "beginner"]
+  },
+  {
+    "question": "Why can you test a web server at 127.0.0.1 even when your laptop's Wi-Fi and Ethernet are completely disconnected?",
+    "options": [
+      "Because 127.0.0.1 uses cellular data automatically",
+      "Because loopback traffic stays entirely inside the OS kernel and needs no physical network link",
+      "Because browsers cache all 127.0.0.1 responses permanently",
+      "Because 127.0.0.1 is stored inside the CPU cache"
+    ],
+    "answer": 1,
+    "description": "Since loopback is a virtual software interface handled inside the OS, it works normally even with no active network cables or Wi-Fi connection.",
+    "difficulty": "easy",
+    "tags": ["loopback", "localhost", "beginner"]
+  },
+  {
+    "question": "What is the primary job of NAT (Network Address Translation) on a home router?",
+    "options": [
+      "To convert domain names into IP addresses",
+      "To swap private LAN source IPs for the router's public IP when sending traffic to the Internet (and swap back for replies)",
+      "To assign MAC addresses to new devices",
+      "To encrypt all outgoing packets"
+    ],
+    "answer": 1,
+    "description": "NAT translates private LAN addresses (e.g., 192.168.1.5) to the router's public IP address on outbound traffic and reverses the translation for returning replies.",
+    "difficulty": "easy",
+    "tags": ["nat", "router", "private-ip", "beginner"]
+  },
+  {
+    "question": "If three devices in your home (192.168.1.5, 192.168.1.6, 192.168.1.7) all browse websites at the same time through one public IP, how does the NAT router know which device should receive each incoming reply?",
+    "options": [
+      "It broadcasts every reply to all three devices",
+      "It tracks each active translation (private IP:port <-> public IP:port) in a NAT table",
+      "It asks the remote web server to include the device's MAC address",
+      "Only one device can access the Internet at a time"
+    ],
+    "answer": 1,
+    "description": "The router records every outbound connection in its NAT translation table (often using distinct source ports) so it can match incoming replies back to the exact internal device.",
+    "difficulty": "medium",
+    "tags": ["nat", "nat-table", "router", "beginner"]
+  },
+  {
+    "question": "How did Private IPs + NAT help delay the exhaustion of IPv4 addresses?",
+    "options": [
+      "They doubled the size of IPv4 addresses from 32 bits to 64 bits",
+      "They allowed billions of devices inside private LANs to share a much smaller pool of public IPv4 addresses",
+      "They removed the need for IP addresses on mobile phones",
+      "They forced all websites to shut down overnight"
+    ],
+    "answer": 1,
+    "description": "Instead of giving every phone, laptop, and smart bulb a unique public IPv4 address, entire homes and offices share one or a few public IPs via NAT.",
+    "difficulty": "easy",
+    "tags": ["nat", "ipv4-exhaustion", "private-ip", "beginner"]
+  },
+  {
+    "question": "Your laptop (192.168.1.5) sends a request to Google DNS (8.8.8.8) through your home NAT router whose public IP is 203.0.113.10. What Source IP does Google's server see on the arriving packet?",
+    "options": [
+      "192.168.1.5",
+      "127.0.0.1",
+      "203.0.113.10",
+      "8.8.8.8"
+    ],
+    "answer": 2,
+    "description": "Your NAT router replaces the private source IP (192.168.1.5) with its own public IP (203.0.113.10) before forwarding the packet onto the Internet.",
+    "difficulty": "medium",
+    "tags": ["nat", "scenario", "public-ip", "beginner"]
+  },
+  {
+    "question": "You are at a coffee shop and try to connect directly to your friend's home PC by typing their local IP (192.168.1.12). Why does this fail?",
+    "options": [
+      "192.168.1.12 is a private IP that is not routable across the public Internet",
+      "Coffee shop Wi-Fi blocks all IP addresses",
+      "192.168.1.12 is reserved for loopback",
+      "Home PCs do not have IP addresses"
+    ],
+    "answer": 0,
+    "description": "Private IPs like 192.168.1.12 only have meaning inside a local LAN; you cannot reach a remote LAN's private IP directly over the Internet without NAT port forwarding or a VPN.",
+    "difficulty": "medium",
+    "tags": ["private-ip", "nat", "scenario", "beginner"]
+  },
+  {
+    "question": "You run a local web app on your laptop. If a friend on the same home Wi-Fi tries to open http://127.0.0.1:8000 on their phone, what happens?",
+    "options": [
+      "Their phone loads the web app from your laptop",
+      "Their phone tries to connect to itself (its own loopback), not your laptop; they must use your laptop's LAN IP (e.g., 192.168.1.5)",
+      "The home router forwards 127.0.0.1 to your laptop automatically",
+      "The connection goes out to the ISP and back"
+    ],
+    "answer": 1,
+    "description": "127.0.0.1 always means 'this device itself.' To connect from another device on the same LAN, your friend must use your laptop's LAN IP address.",
+    "difficulty": "medium",
+    "tags": ["loopback", "lan", "scenario", "beginner"]
+  },
+  {
+    "question": "Which comparison between a MAC address and an IPv4 address is accurate?",
+    "options": [
+      "MAC is 32-bit and changes at every hop; IP is 48-bit and burned into hardware",
+      "MAC is a 48-bit hardware ID used for local LAN hops; IPv4 is a 32-bit hierarchical logical address used for end-to-end network routing",
+      "Both MAC and IPv4 are 32-bit addresses assigned by your ISP",
+      "IPv4 addresses are only used by Switches; MAC addresses are only used by Routers"
+    ],
+    "answer": 1,
+    "description": "MAC addresses (48-bit) identify NIC hardware locally hop-by-hop, whereas IPv4 addresses (32-bit) provide hierarchical logical addressing across networks.",
+    "difficulty": "easy",
+    "tags": ["mac-address", "ipv4", "comparison", "beginner"]
+  }
+]
+
+
+
+---
+# Beginner #6: Ports, Sockets & Transport Overview (TCP vs UDP, Client-Server)
+---
+
+[
+  {
+    "question": "If an IP address is like a building's street address, what does a Port number represent?",
+    "options": [
+      "The physical Ethernet cable plugged into the router",
+      "The specific apartment number—identifying a particular application or service running on that machine",
+      "The country where the ISP is located",
+      "The MAC address of the Wi-Fi chip"
+    ],
+    "answer": 1,
+    "description": "An IP address gets packets to the right host machine, while a port number directs the data to the specific application or process on that host.",
+    "difficulty": "easy",
+    "tags": ["ports", "transport-layer", "beginner"]
+  },
+  {
+    "question": "How many bits long is a TCP/UDP port number, and what is its valid numeric range?",
+    "options": [
+      "8 bits (0–255)",
+      "16 bits (0–65535)",
+      "32 bits (0–4,294,967,295)",
+      "12 bits (0–4095)"
+    ],
+    "answer": 1,
+    "description": "Port numbers are 16-bit unsigned integers, giving a total range from 0 to 65535.",
+    "difficulty": "easy",
+    "tags": ["ports", "beginner"]
+  },
+  {
+    "question": "Which range is reserved for 'well-known' ports assigned to standard server services?",
+    "options": [
+      "0–1023",
+      "1024–49151",
+      "49152–65535",
+      "0–255"
+    ],
+    "answer": 0,
+    "description": "Ports 0 through 1023 are the well-known ports reserved for standard services like SSH (22), DNS (53), HTTP (80), and HTTPS (443).",
+    "difficulty": "easy",
+    "tags": ["ports", "well-known-ports", "beginner"]
+  },
+  {
+    "question": "Which pair of well-known port numbers corresponds to HTTP and HTTPS respectively?",
+    "options": [
+      "22 and 53",
+      "80 and 443",
+      "443 and 80",
+      "21 and 25"
+    ],
+    "answer": 1,
+    "description": "Unencrypted HTTP uses port 80 by default, while encrypted HTTPS uses port 443.",
+    "difficulty": "easy",
+    "tags": ["ports", "http", "https", "beginner"]
+  },
+  {
+    "question": "Which services are typically associated with well-known ports 22 and 53?",
+    "options": [
+      "22 = HTTPS, 53 = HTTP",
+      "22 = SSH, 53 = DNS",
+      "22 = DNS, 53 = SSH",
+      "22 = SMTP, 53 = FTP"
+    ],
+    "answer": 1,
+    "description": "Port 22 is the default port for SSH (secure remote shell), and port 53 is the standard port for DNS (domain name resolution).",
+    "difficulty": "easy",
+    "tags": ["ports", "ssh", "dns", "beginner"]
+  },
+  {
+    "question": "What is an 'ephemeral port'?",
+    "options": [
+      "A port that is permanently broken on a NIC",
+      "A temporary high-numbered port automatically assigned by the OS for an outgoing client connection",
+      "Port 80, used only by web servers",
+      "A port that only works over loopback"
+    ],
+    "answer": 1,
+    "description": "When a client app opens an outgoing connection, the OS automatically picks a temporary high-numbered ephemeral port so returning replies can be routed back to that exact connection.",
+    "difficulty": "easy",
+    "tags": ["ephemeral-ports", "ports", "client-server", "beginner"]
+  },
+  {
+    "question": "You open two browser tabs at the same time, both loading pages from the same server IP on port 443. How does your OS keep the two tabs' responses separate?",
+    "options": [
+      "The server assigns each tab a different public IP address",
+      "The OS assigns each tab's connection a different ephemeral source port",
+      "The browser closes Tab 1 before loading Tab 2",
+      "The home router changes the MAC address for each tab"
+    ],
+    "answer": 1,
+    "description": "Each tab gets its own unique ephemeral source port (e.g., 55534 and 55535), so incoming packets destined to port 55534 go to Tab 1 and port 55535 go to Tab 2.",
+    "difficulty": "medium",
+    "tags": ["ephemeral-ports", "multiplexing", "scenario", "beginner"]
+  },
+  {
+    "question": "In networking, what is a 'Socket'?",
+    "options": [
+      "A physical RJ-45 wall jack only",
+      "An IP:Port pair (e.g., 192.168.1.5:55534) representing one endpoint of a communication channel",
+      "A type of Ethernet cable",
+      "A DNS record stored on a router"
+    ],
+    "answer": 1,
+    "description": "A socket combines an IP address and a port number (IP:Port) to uniquely identify a communication endpoint on a network.",
+    "difficulty": "easy",
+    "tags": ["sockets", "ports", "beginner"]
+  },
+  {
+    "question": "In the Client–Server model, how do the client and server typically behave at the start of communication?",
+    "options": [
+      "Both sides listen passively on random ports",
+      "The server listens passively on a well-known port, while the client initiates the connection from an ephemeral port",
+      "The client listens on port 80 and the server connects to it",
+      "Neither side uses ports"
+    ],
+    "answer": 1,
+    "description": "Servers bind to a fixed, well-known port and wait for incoming requests; clients initiate connections using OS-assigned ephemeral ports.",
+    "difficulty": "easy",
+    "tags": ["client-server", "ports", "beginner"]
+  },
+  {
+    "question": "Can a single server with one IP address run both an HTTPS web server and an SSH server at the exact same time?",
+    "options": [
+      "No, one IP address can only run one application at a time",
+      "Yes, because HTTPS listens on port 443 and SSH listens on port 22, allowing the OS to demultiplex traffic by port",
+      "Only if it uses UDP for both",
+      "Only if it has two separate physical Ethernet cables"
+    ],
+    "answer": 1,
+    "description": "Ports allow a single IP address to host many services simultaneously—the OS looks at the destination port number to hand each packet to the right process.",
+    "difficulty": "easy",
+    "tags": ["ports", "multiplexing", "beginner"]
+  },
+  {
+    "question": "Which set of characteristics accurately describes TCP (Transmission Control Protocol)?",
+    "options": [
+      "Connectionless, fire-and-forget, no ordering guarantee",
+      "Connection-oriented (handshake first), reliable, retransmits lost packets, and preserves byte order",
+      "Only works inside a single LAN",
+      "Uses an 8-byte header with no acknowledgments"
+    ],
+    "answer": 1,
+    "description": "TCP establishes a connection via a handshake, tracks sequence numbers, acknowledges received data, retransmits lost segments, and delivers bytes in order.",
+    "difficulty": "easy",
+    "tags": ["tcp", "transport-layer", "beginner"]
+  },
+  {
+    "question": "Which group of applications relies on TCP because every byte must arrive intact and in order?",
+    "options": [
+      "Live voice calls and multiplayer shooters",
+      "Web browsing (HTTP/HTTPS), file downloads, email, and SSH",
+      "ARP requests and Ethernet broadcasts",
+      "Live radio streaming only"
+    ],
+    "answer": 1,
+    "description": "Web pages, file transfers, emails, and SSH sessions break if even a single byte is missing or out of order, making TCP's reliability essential.",
+    "difficulty": "easy",
+    "tags": ["tcp", "use-cases", "beginner"]
+  },
+  {
+    "question": "Which set of characteristics accurately describes UDP (User Datagram Protocol)?",
+    "options": [
+      "Connection-oriented with automatic retransmissions and strict ordering",
+      "Connectionless ('fire and forget'), no delivery or ordering guarantee, and a tiny 8-byte header",
+      "Requires a 3-way handshake before every packet",
+      "Only used for file downloads and SSH"
+    ],
+    "answer": 1,
+    "description": "UDP sends independent datagrams with minimal overhead (8-byte header) and no handshake, acknowledgments, or retransmissions.",
+    "difficulty": "easy",
+    "tags": ["udp", "transport-layer", "beginner"]
+  },
+  {
+    "question": "Which applications commonly use UDP?",
+    "options": [
+      "SSH and secure file transfers",
+      "Live video/voice calls, fast-paced online gaming, and standard DNS queries",
+      "Bank transfers and HTML page downloads",
+      "Email attachments"
+    ],
+    "answer": 1,
+    "description": "Real-time audio/video, online gaming, and quick request/response protocols like DNS favor UDP for its low latency and lack of handshake delay.",
+    "difficulty": "easy",
+    "tags": ["udp", "use-cases", "beginner"]
+  },
+  {
+    "question": "Why do live video calls (like Zoom or Discord voice) generally prefer UDP over TCP?",
+    "options": [
+      "UDP automatically encrypts video frames",
+      "Waiting to retransmit a lost packet in TCP stalls newer live frames and adds lag; in live media it is better to skip a glitch and keep playing in real time",
+      "TCP cannot carry audio or video data",
+      "UDP has a larger header that holds video resolution"
+    ],
+    "answer": 1,
+    "description": "In real-time media, late data is useless. TCP's head-of-line blocking while waiting for retransmissions causes freezes, whereas UDP lets the stream move on immediately.",
+    "difficulty": "medium",
+    "tags": ["udp", "tcp", "real-time", "beginner"]
+  },
+  {
+    "question": "Why would using UDP without extra application-layer checks be a poor choice for downloading a software installer (.zip or .exe)?",
+    "options": [
+      "UDP is too slow for large files",
+      "Dropped or out-of-order packets would leave the downloaded file corrupted and unusable",
+      "UDP cannot cross routers on the Internet",
+      "UDP only works on port 53"
+    ],
+    "answer": 1,
+    "description": "A software installer requires 100% intact, properly ordered bytes. Since UDP does not retransmit lost packets or reorder them, the file would corrupt unless rebuilt by the app.",
+    "difficulty": "easy",
+    "tags": ["udp", "tcp", "reliability", "beginner"]
+  },
+  {
+    "question": "How does UDP's transport header size compare to a standard TCP header size?",
+    "options": [
+      "UDP is 8 bytes; standard TCP is 20 bytes (minimum)",
+      "UDP is 20 bytes; TCP is 8 bytes",
+      "Both are exactly 8 bytes",
+      "Both are 64 bytes"
+    ],
+    "answer": 0,
+    "description": "UDP's header is only 8 bytes (source port, dest port, length, checksum), whereas TCP's minimum header is 20 bytes to support sequence numbers, ACKs, flags, and window size.",
+    "difficulty": "medium",
+    "tags": ["udp", "tcp", "headers", "beginner"]
+  },
+  {
+    "question": "You type https://example.com into your browser. Which transport protocol and destination port are typically used to fetch the webpage?",
+    "options": [
+      "UDP on port 80",
+      "TCP on port 443",
+      "UDP on port 53",
+      "TCP on port 22"
+    ],
+    "answer": 1,
+    "description": "HTTPS runs over reliable TCP on default port 443 (after DNS resolves example.com's IP address).",
+    "difficulty": "easy",
+    "tags": ["https", "tcp", "ports", "scenario", "beginner"]
+  },
+  {
+    "question": "A packet log shows communication between 192.168.1.5:55534 and 93.184.216.34:443. Which endpoint is the server and which is the client?",
+    "options": [
+      "192.168.1.5:55534 is the server; 93.184.216.34:443 is the client",
+      "93.184.216.34:443 is the server (public IP + well-known port 443); 192.168.1.5:55534 is the client (private IP + ephemeral port)",
+      "Both are servers communicating peer-to-peer",
+      "Port 55534 is a well-known HTTPS port"
+    ],
+    "answer": 1,
+    "description": "93.184.216.34:443 uses well-known HTTPS port 443 (the server), while 192.168.1.5:55534 uses a private LAN IP and high ephemeral port (the client).",
+    "difficulty": "medium",
+    "tags": ["sockets", "client-server", "ports", "scenario", "beginner"]
+  },
+  {
+    "question": "Which summary best captures the core trade-off between TCP and UDP?",
+    "options": [
+      "TCP is for LANs and UDP is for WANs",
+      "TCP trades extra handshake/header overhead and potential retransmission delay for reliability and ordering; UDP trades reliability for minimal overhead and low latency",
+      "UDP is always more secure than TCP",
+      "TCP does not use port numbers"
+    ],
+    "answer": 1,
+    "description": "TCP guarantees complete, ordered delivery at the cost of connection setup and retransmission delays; UDP prioritizes speed and simplicity by skipping those guarantees.",
+    "difficulty": "easy",
+    "tags": ["tcp", "udp", "comparison", "beginner"]
+  }
+]
+
+
+---
+# Beginner #7: DNS & How the Web Works (URLs, DNS Lookup, HTTP/HTTPS)
+---
+
+[
+  {
+    "question": "What is the primary purpose of DNS (Domain Name System)?",
+    "options": [
+      "To encrypt web traffic between a browser and a server",
+      "To translate human-readable domain names (like google.com) into IP addresses",
+      "To assign private MAC addresses to laptops on a LAN",
+      "To compress HTML and image files for faster downloads"
+    ],
+    "answer": 1,
+    "description": "DNS acts like the Internet's phonebook, resolving domain names that humans remember into numeric IP addresses that routers use to forward packets.",
+    "difficulty": "easy",
+    "tags": ["dns", "web", "beginner"]
+  },
+  {
+    "question": "In the URL https://api.shop.com:8443/v1/orders?status=open, what are '8443', '/v1/orders', and 'status=open' respectively?",
+    "options": [
+      "Domain, Query string, Path",
+      "Port, Path, Query string",
+      "Protocol, Port, Hostname",
+      "Path, Port, Protocol"
+    ],
+    "answer": 1,
+    "description": "In URL anatomy: https is the protocol, api.shop.com is the hostname/domain, 8443 is the port, /v1/orders is the path, and status=open is the query string.",
+    "difficulty": "easy",
+    "tags": ["url", "http", "beginner"]
+  },
+  {
+    "question": "If you visit http://example.com or https://example.com without typing a port number, which destination ports do browsers use by default?",
+    "options": [
+      "53 for HTTP, 22 for HTTPS",
+      "80 for HTTP, 443 for HTTPS",
+      "443 for HTTP, 80 for HTTPS",
+      "8080 for HTTP, 8443 for HTTPS"
+    ],
+    "answer": 1,
+    "description": "Standard unencrypted HTTP defaults to port 80, while encrypted HTTPS defaults to port 443.",
+    "difficulty": "easy",
+    "tags": ["url", "ports", "http", "https", "beginner"]
+  },
+  {
+    "question": "Why do standard DNS lookups typically use UDP on port 53 instead of TCP?",
+    "options": [
+      "TCP cannot carry domain names",
+      "DNS queries are tiny (one request, one reply), so UDP avoids the extra round-trip latency of TCP's 3-way handshake",
+      "UDP automatically encrypts DNS queries",
+      "Port 53 only exists in UDP"
+    ],
+    "answer": 1,
+    "description": "Most DNS queries fit in a single small packet and get a single small reply. Using UDP avoids TCP connection setup overhead, making lookups much faster.",
+    "difficulty": "medium",
+    "tags": ["dns", "udp", "ports", "beginner"]
+  },
+  {
+    "question": "Before sending a DNS query out to the public Internet, in what order does your system typically check local caches?",
+    "options": [
+      "Authoritative Server -> Root Server -> Browser Cache",
+      "Browser Cache -> OS Cache -> Router / ISP Recursive Resolver Cache",
+      "ISP Cache -> Browser Cache -> OS Cache",
+      "OS Cache -> Root Server -> Browser Cache"
+    ],
+    "answer": 1,
+    "description": "Your device checks closest-first: Browser cache, then Operating System DNS cache, then your Router or ISP recursive resolver cache.",
+    "difficulty": "medium",
+    "tags": ["dns", "caching", "beginner"]
+  },
+  {
+    "question": "When a recursive DNS resolver has a cache miss for 'example.com', in what order does it query the global DNS hierarchy?",
+    "options": [
+      "Authoritative Server -> TLD (.com) -> Root (.)",
+      "Root (.) -> TLD (.com) -> Authoritative Server for example.com",
+      "TLD (.com) -> Root (.) -> Browser",
+      "DHCP Server -> ARP Cache -> Root (.)"
+    ],
+    "answer": 1,
+    "description": "On a cache miss, the resolver starts at a Root server (which points to .com TLD servers), then queries the .com TLD server (which points to example.com's authoritative nameserver), and finally gets the IP.",
+    "difficulty": "medium",
+    "tags": ["dns", "hierarchy", "root-server", "tld", "beginner"]
+  },
+  {
+    "question": "What is the role of a Recursive DNS Resolver (such as your ISP's DNS or 8.8.8.8)?",
+    "options": [
+      "It hosts the HTML files of every website",
+      "It accepts your DNS query, walks the DNS hierarchy (Root -> TLD -> Authoritative) if not cached, and returns the final IP to you",
+      "It assigns private IP addresses to your home Wi-Fi devices",
+      "It replaces HTTPS with HTTP"
+    ],
+    "answer": 1,
+    "description": "A recursive resolver does the legwork on the client's behalf—checking its cache or querying Root, TLD, and Authoritative servers—until it has the final answer.",
+    "difficulty": "easy",
+    "tags": ["dns", "recursive-resolver", "beginner"]
+  },
+  {
+    "question": "Which sequence shows the correct order of steps when your browser loads https://example.com (assuming no cached DNS)?",
+    "options": [
+      "HTTP Request -> TCP Handshake -> TLS Handshake -> DNS Lookup",
+      "DNS Lookup -> TCP Handshake -> TLS Handshake -> HTTP Request/Response",
+      "TLS Handshake -> DNS Lookup -> HTTP Request -> TCP Handshake",
+      "TCP Handshake -> DNS Lookup -> HTTP Request -> TLS Handshake"
+    ],
+    "answer": 1,
+    "description": "First DNS resolves the IP (UDP 53), then TCP establishes a reliable connection (port 443), then TLS verifies the server and negotiates encryption keys, and finally HTTP sends the GET request.",
+    "difficulty": "easy",
+    "tags": ["web-flow", "dns", "tcp", "tls", "http", "beginner"]
+  },
+  {
+    "question": "You type 'https://wikipedia.org' into a fresh browser and press Enter. What is the very first network protocol request your computer needs to make (assuming empty caches)?",
+    "options": [
+      "An HTTP GET request to port 80",
+      "A DNS lookup over UDP port 53 to find wikipedia.org's IP address",
+      "A TLS ClientHello to port 443",
+      "An ARP Request for Wikipedia's server MAC"
+    ],
+    "answer": 1,
+    "description": "Your computer cannot open a TCP connection to Wikipedia without knowing Wikipedia's IP address first, so DNS resolution happens before TCP, TLS, or HTTP.",
+    "difficulty": "easy",
+    "tags": ["dns", "web-flow", "beginner"]
+  },
+  {
+    "question": "Why must the TCP 3-way handshake complete BEFORE the browser sends an HTTP GET request?",
+    "options": [
+      "Because HTTP runs on top of TCP and needs an established, reliable connection first",
+      "Because TCP is used to find the server's domain name",
+      "Because routers drop HTTP unless it is sent inside UDP",
+      "Because the browser needs the HTML body to start TCP"
+    ],
+    "answer": 0,
+    "description": "HTTP (1.1 and 2) relies on TCP's reliable, ordered byte stream, so the TCP connection must be established before HTTP data can flow.",
+    "difficulty": "easy",
+    "tags": ["tcp", "http", "web-flow", "beginner"]
+  },
+  {
+    "question": "In HTTPS, why does the TLS handshake happen BEFORE the HTTP request is sent?",
+    "options": [
+      "So the server's identity is verified and encryption keys are agreed upon before the URL path, headers, or cookies are transmitted",
+      "Because TLS is used to look up the IP address in DNS",
+      "Because HTTP cannot carry text without first compressing it in TLS",
+      "To convert port 443 into port 80"
+    ],
+    "answer": 0,
+    "description": "TLS wraps HTTP inside an encrypted tunnel. Completing the TLS handshake first ensures the HTTP request (including paths, cookies, and form data) is encrypted in transit.",
+    "difficulty": "medium",
+    "tags": ["https", "tls", "web-flow", "beginner"]
+  },
+  {
+    "question": "What is the key security difference between HTTP and HTTPS?",
+    "options": [
+      "HTTP uses IP addresses while HTTPS uses MAC addresses",
+      "HTTP sends data in plaintext, whereas HTTPS wraps HTTP in TLS encryption to protect against eavesdropping and tampering",
+      "HTTP only works on LANs while HTTPS only works on WANs",
+      "HTTPS does not use DNS"
+    ],
+    "answer": 1,
+    "description": "Plain HTTP can be read or modified by anyone on the network path (like public Wi-Fi snoops). HTTPS uses TLS to encrypt and authenticate the traffic.",
+    "difficulty": "easy",
+    "tags": ["http", "https", "tls", "security", "beginner"]
+  },
+  {
+    "question": "When you browse https://bank.example.com/transfer?amount=500 on public Wi-Fi, what can a passive eavesdropper on the same Wi-Fi still observe?",
+    "options": [
+      "The full URL path '/transfer?amount=500' and your session cookie",
+      "The destination IP address and domain name (via DNS/SNI), but NOT the URL path, query string, cookies, or page content",
+      "Your password in plaintext",
+      "Nothing at all—even the destination IP is hidden from routers"
+    ],
+    "answer": 1,
+    "description": "HTTPS encrypts the HTTP layer (paths, query params, headers, cookies, and body), though lower-layer metadata like destination IP and DNS/SNI domain remain visible unless encrypted DNS/ECH is used.",
+    "difficulty": "hard",
+    "tags": ["https", "privacy", "security", "beginner"]
+  },
+  {
+    "question": "In an HTTP exchange, what do 'GET /' from the browser and '200 OK' from the server mean?",
+    "options": [
+      "'GET /' is a request to fetch the root webpage; '200 OK' is the response status meaning the request succeeded",
+      "'GET /' closes the connection; '200 OK' means 200 packets were dropped",
+      "'GET /' asks DNS for an IP; '200 OK' is the IP address",
+      "'GET /' encrypts the page; '200 OK' is the encryption key"
+    ],
+    "answer": 0,
+    "description": "GET / is an HTTP method requesting the root resource ('/'), and 200 OK is the standard HTTP status code indicating the server successfully fulfilled the request.",
+    "difficulty": "easy",
+    "tags": ["http", "status-codes", "beginner"]
+  },
+  {
+    "question": "If a browser receives an HTTP status code of 404 Not Found versus 500 Internal Server Error, what do they indicate?",
+    "options": [
+      "404 = DNS failed; 500 = Wi-Fi disconnected",
+      "404 = the requested resource/path does not exist on the server; 500 = the server encountered an unexpected error while processing",
+      "404 = success; 500 = redirect",
+      "Both mean the server's IP address changed"
+    ],
+    "answer": 1,
+    "description": "4xx codes indicate client-side issues (404 = URL path not found), while 5xx codes indicate server-side failures (500 = internal server error).",
+    "difficulty": "easy",
+    "tags": ["http", "status-codes", "beginner"]
+  },
+  {
+    "question": "Your browser shows ERR_NAME_NOT_RESOLVED when visiting https://example.com, yet pinging 8.8.8.8 succeeds with 15 ms latency. What is most likely broken?",
+    "options": [
+      "Your Ethernet cable is unplugged",
+      "DNS resolution is failing, while your underlying Internet/IP connectivity is working",
+      "TCP port 443 is blocked globally",
+      "Your NIC has no MAC address"
+    ],
+    "answer": 1,
+    "description": "Pinging 8.8.8.8 proves IP routing to the Internet works. ERR_NAME_NOT_RESOLVED specifically means the domain name could not be translated to an IP via DNS.",
+    "difficulty": "medium",
+    "tags": ["dns", "troubleshooting", "scenario", "beginner"]
+  },
+  {
+    "question": "If you type http://142.250.190.46 directly into your browser's address bar instead of http://google.com, which step of the normal web request flow is skipped?",
+    "options": [
+      "TCP Handshake",
+      "DNS Lookup",
+      "HTTP GET Request",
+      "ARP for the default gateway"
+    ],
+    "answer": 1,
+    "description": "Because you already supplied a raw IP address instead of a domain name, the browser has no name to resolve and skips the DNS lookup.",
+    "difficulty": "easy",
+    "tags": ["dns", "web-flow", "scenario", "beginner"]
+  },
+  {
+    "question": "Why does every cached DNS record include a TTL (Time To Live) value?",
+    "options": [
+      "To limit how many routers a packet can cross",
+      "To specify how long caches can reuse the IP mapping before re-querying for updates",
+      "To measure the speed of the user's Wi-Fi",
+      "To encrypt the DNS response"
+    ],
+    "answer": 1,
+    "description": "A DNS record's TTL tells caches how many seconds to keep the answer before expiring it, balancing fast cached lookups with the ability to update IP addresses.",
+    "difficulty": "medium",
+    "tags": ["dns", "ttl", "caching", "beginner"]
+  },
+  {
+    "question": "What does a DNS 'A' record store?",
+    "options": [
+      "The MAC address of a web server",
+      "The mapping from a domain name to an IPv4 address",
+      "The TLS certificate of a website",
+      "The HTTP status code of a webpage"
+    ],
+    "answer": 1,
+    "description": "An A (Address) record maps a hostname to a 32-bit IPv4 address (while an AAAA record maps a hostname to a 128-bit IPv6 address).",
+    "difficulty": "medium",
+    "tags": ["dns", "a-record", "ipv4", "beginner"]
+  },
+  {
+    "question": "Which statement accurately pairs the protocols and ports involved in loading an unencrypted webpage at http://example.com?",
+    "options": [
+      "DNS uses TCP port 80; HTTP uses UDP port 53",
+      "DNS resolves example.com over UDP port 53; then HTTP fetches the page over TCP port 80",
+      "Both DNS and HTTP run over UDP port 443",
+      "DNS runs over HTTP port 80"
+    ],
+    "answer": 1,
+    "description": "DNS first resolves the domain name to an IP over UDP port 53, and then the browser opens a TCP connection to port 80 to send the HTTP request.",
+    "difficulty": "easy",
+    "tags": ["dns", "http", "ports", "beginner"]
+  }
+]
+
+
+---
+# Intermediate #1: Subnetting & CIDR (Masks, Network/Broadcast, Host Ranges)
+---
+
+[
+  {
+    "question": "In CIDR notation such as 192.168.1.0/26, what does the '/26' represent?",
+    "options": [
+      "There are 26 usable host IP addresses in the subnet",
+      "The first 26 bits (from the left) are the Network ID, leaving 6 bits for the Host ID",
+      "The last 26 bits are the Network ID",
+      "The subnet contains 26 routers"
+    ],
+    "answer": 1,
+    "description": "In CIDR /N notation, N specifies how many leading bits form the Network ID. The remaining h = 32 - N bits form the Host ID (here, 32 - 26 = 6 host bits).",
+    "difficulty": "easy",
+    "tags": ["cidr", "subnetting", "intermediate"]
+  },
+  {
+    "question": "Why do IPv4 hosts and routers need a subnet mask alongside an IP address like 192.168.1.70?",
+    "options": [
+      "To encrypt the IP header before sending",
+      "Because an IP alone is ambiguous—the mask defines where the Network ID ends and the Host ID begins",
+      "To convert IPv4 addresses into MAC addresses",
+      "To assign a port number to the web browser"
+    ],
+    "answer": 1,
+    "description": "Without a subnet mask, a device cannot tell which part of 192.168.1.70 identifies the network vs. the host, nor whether another IP is on the same LAN or needs a router.",
+    "difficulty": "easy",
+    "tags": ["subnet-mask", "cidr", "intermediate"]
+  },
+  {
+    "question": "What is the dotted-decimal subnet mask for a /26 prefix?",
+    "options": [
+      "255.255.255.0",
+      "255.255.255.128",
+      "255.255.255.192",
+      "255.255.255.224"
+    ],
+    "answer": 2,
+    "description": "/26 has 26 ones followed by 6 zeros: 255.255.255.11000000 in binary. Since 128 + 64 = 192, the mask is 255.255.255.192.",
+    "difficulty": "medium",
+    "tags": ["subnet-mask", "cidr", "binary", "intermediate"]
+  },
+  {
+    "question": "Which CIDR prefix corresponds to the subnet mask 255.255.255.224?",
+    "options": [
+      "/25",
+      "/26",
+      "/27",
+      "/28"
+    ],
+    "answer": 2,
+    "description": "224 in binary is 11100000 (3 network bits in the last octet). Adding the first 24 bits gives 24 + 3 = /27.",
+    "difficulty": "medium",
+    "tags": ["subnet-mask", "cidr", "binary", "intermediate"]
+  },
+  {
+    "question": "If a subnet has h host bits (where h = 32 - N), how many total IPs and how many usable host IPs does it contain?",
+    "options": [
+      "Total = 2^h; Usable = 2^h",
+      "Total = 2^h; Usable = 2^h - 2",
+      "Total = 2^h - 2; Usable = 2^h - 4",
+      "Total = 32 - h; Usable = 30 - h"
+    ],
+    "answer": 1,
+    "description": "A subnet of h host bits has 2^h total addresses, and 2^h - 2 usable host addresses because the first and last addresses are reserved.",
+    "difficulty": "easy",
+    "tags": ["subnetting", "host-count", "intermediate"]
+  },
+  {
+    "question": "Why do we subtract 2 from 2^h when calculating usable host IP addresses in a standard IPv4 subnet?",
+    "options": [
+      "Because two IPs are reserved for DNS and DHCP by law",
+      "Because the first IP is reserved as the Network Address and the last IP is reserved as the Broadcast Address",
+      "Because routers always steal two random IPs",
+      "Because .0 and .1 are never allowed in any subnet"
+    ],
+    "answer": 1,
+    "description": "In every standard subnet, the all-zeros host ID is the Network Address (identifies the subnet itself) and the all-ones host ID is the Broadcast Address.",
+    "difficulty": "easy",
+    "tags": ["subnetting", "network-address", "broadcast-address", "intermediate"]
+  },
+  {
+    "question": "How many usable host IP addresses are available in a /26 subnet?",
+    "options": [
+      "30",
+      "62",
+      "64",
+      "126"
+    ],
+    "answer": 1,
+    "description": "A /26 subnet has h = 32 - 26 = 6 host bits. Total IPs = 2^6 = 64, and usable hosts = 64 - 2 = 62.",
+    "difficulty": "easy",
+    "tags": ["subnetting", "cidr", "host-count", "intermediate"]
+  },
+  {
+    "question": "How many usable host IP addresses are available in a /28 subnet?",
+    "options": [
+      "6",
+      "14",
+      "16",
+      "30"
+    ],
+    "answer": 1,
+    "description": "A /28 subnet has h = 32 - 28 = 4 host bits. Total IPs = 2^4 = 16, and usable hosts = 16 - 2 = 14.",
+    "difficulty": "easy",
+    "tags": ["subnetting", "cidr", "host-count", "intermediate"]
+  },
+  {
+    "question": "You are configuring a point-to-point link between two routers that requires exactly 2 usable IP addresses. Which CIDR prefix is the most IP-efficient standard choice?",
+    "options": [
+      "/28",
+      "/29",
+      "/30",
+      "/24"
+    ],
+    "answer": 2,
+    "description": "A /30 subnet has h = 2 host bits, giving 2^2 = 4 total IPs and 4 - 2 = 2 usable host IPs—the exact fit for a two-router link.",
+    "difficulty": "medium",
+    "tags": ["subnetting", "cidr", "point-to-point", "intermediate"]
+  },
+  {
+    "question": "If you split 192.168.1.0/24 into /26 subnets, what is the block size and what are the four subnet network addresses?",
+    "options": [
+      "Block size 32: .0, .32, .64, .96",
+      "Block size 64: .0, .64, .128, .192",
+      "Block size 128: .0, .128, .256, .384",
+      "Block size 16: .0, .16, .32, .48"
+    ],
+    "answer": 1,
+    "description": "For /26, h = 6, so block size = 2^6 = 64. Stepping by 64 from 0 yields four subnets starting at .0, .64, .128, and .192.",
+    "difficulty": "medium",
+    "tags": ["subnetting", "block-size", "cidr", "intermediate"]
+  },
+  {
+    "question": "For the subnet 192.168.1.64/26, what are the Network Address, usable host range, and Broadcast Address?",
+    "options": [
+      "Network: .64, Usable: .65–.127, Broadcast: .128",
+      "Network: .64, Usable: .65–.126, Broadcast: .127",
+      "Network: .65, Usable: .66–.126, Broadcast: .127",
+      "Network: .0, Usable: .1–.126, Broadcast: .127"
+    ],
+    "answer": 1,
+    "description": "With block size 64, the subnet spans .64 to .127. The first IP (.64) is the Network Address, .65–.126 are usable hosts, and the last IP (.127) is the Broadcast Address.",
+    "difficulty": "medium",
+    "tags": ["subnetting", "host-range", "intermediate"]
+  },
+  {
+    "question": "Host A has IP 192.168.1.70/26 and Host B has IP 192.168.1.100/26. How does Host A send a packet to Host B?",
+    "options": [
+      "Via the default gateway router, because .70 and .100 are in different /26 subnets",
+      "Directly on the local LAN using ARP, because both .70 and .100 belong to the 192.168.1.64/26 subnet (.64–.127)",
+      "By broadcasting to 255.255.255.255",
+      "They cannot communicate because .100 is a broadcast address"
+    ],
+    "answer": 1,
+    "description": "A /26 subnet has a block size of 64, so .64–.127 is one subnet. Both .70 and .100 share the network address 192.168.1.64, meaning they are on the same LAN.",
+    "difficulty": "medium",
+    "tags": ["subnetting", "same-subnet-check", "scenario", "intermediate"]
+  },
+  {
+    "question": "Host A (192.168.1.62/26) wants to send a packet to Host B (192.168.1.65/26). Why must Host A send the frame to its default gateway router instead of ARPing directly for Host B?",
+    "options": [
+      "Because .62 is a broadcast address",
+      "Because .62 falls in 192.168.1.0/26 (.0–.63) while .65 falls in 192.168.1.64/26 (.64–.127), so they are in different subnets",
+      "Because /26 subnets cannot use ARP",
+      "Because 192.168.1.65 is a public IP"
+    ],
+    "answer": 1,
+    "description": "Even though .62 and .65 are numerically close, the /26 boundary falls between .63 and .64. Their (IP AND Mask) results differ, so traffic must go through a router.",
+    "difficulty": "hard",
+    "tags": ["subnetting", "same-subnet-check", "scenario", "intermediate"]
+  },
+  {
+    "question": "What mathematical operation does a host perform to decide whether a destination IP is on the same local subnet or must be sent to the default gateway?",
+    "options": [
+      "Adds Source IP + Destination IP",
+      "Computes bitwise (IP AND Subnet Mask) for both itself and the destination and compares the resulting network prefixes",
+      "Divides both IPs by 255",
+      "Compares only the last octet of both IPs"
+    ],
+    "answer": 1,
+    "description": "Bitwise ANDing an IP with its subnet mask zeroes out the Host ID, leaving only the Network ID. If both Network IDs match, the target is local; otherwise it goes to the gateway.",
+    "difficulty": "medium",
+    "tags": ["subnet-mask", "bitwise-and", "intermediate"]
+  },
+  {
+    "question": "Given the host IP 10.0.5.130/25, what are its Network Address and Broadcast Address?",
+    "options": [
+      "Network: 10.0.5.0, Broadcast: 10.0.5.255",
+      "Network: 10.0.5.128, Broadcast: 10.0.5.255",
+      "Network: 10.0.5.128, Broadcast: 10.0.5.191",
+      "Network: 10.0.5.1, Broadcast: 10.0.5.130"
+    ],
+    "answer": 1,
+    "description": "A /25 has h = 7 host bits, so block size = 128. The two /25 subnets in 10.0.5.0/24 are .0–.127 and .128–.255. Since 130 is in the second block, Network = .128 and Broadcast = .255.",
+    "difficulty": "medium",
+    "tags": ["subnetting", "cidr", "calculation", "intermediate"]
+  },
+  {
+    "question": "An office department needs 26 usable IP addresses (25 workstations + 1 router gateway). What is the smallest CIDR subnet that can accommodate all 26?",
+    "options": [
+      "/28",
+      "/27",
+      "/26",
+      "/25"
+    ],
+    "answer": 1,
+    "description": "/28 only gives 2^4 - 2 = 14 usable IPs (too small). /27 gives 2^5 - 2 = 30 usable IPs, which fits 26 devices with minimal waste.",
+    "difficulty": "medium",
+    "tags": ["subnetting", "capacity-planning", "scenario", "intermediate"]
+  },
+  {
+    "question": "What does a /32 CIDR prefix (such as 8.8.8.8/32) represent?",
+    "options": [
+      "The entire IPv4 Internet",
+      "A single exact host IP address (0 host bits, 2^0 = 1 address), commonly used in firewall rules and host routes",
+      "A subnet with 32 usable hosts",
+      "An invalid CIDR notation"
+    ],
+    "answer": 1,
+    "description": "With all 32 bits fixed as the network prefix (h = 0), /32 matches one exact IP address—useful for host-specific routing entries and ACL/firewall rules.",
+    "difficulty": "medium",
+    "tags": ["cidr", "slash-32", "intermediate"]
+  },
+  {
+    "question": "Why did CIDR (Classless Inter-Domain Routing) replace the older Classful IP addressing system (Class A /8, Class B /16, Class C /24)?",
+    "options": [
+      "Classful addressing did not support private IPs",
+      "Fixed class boundaries wasted massive numbers of IP addresses (e.g., an org needing 500 IPs had to take a 65,534-IP Class B); CIDR allows flexible prefix lengths",
+      "Classful addressing only worked on Wi-Fi",
+      "CIDR doubled IPv4 addresses to 64 bits"
+    ],
+    "answer": 1,
+    "description": "Classful addressing forced organizations into rigid /8, /16, or /24 sizes, wasting IPv4 space. CIDR allows variable-length prefixes (like /23 or /26) and route aggregation.",
+    "difficulty": "medium",
+    "tags": ["cidr", "classful", "intermediate"]
+  },
+  {
+    "question": "How many contiguous /24 networks are aggregated (supernetted) inside the single CIDR block 172.16.0.0/22?",
+    "options": [
+      "2",
+      "4",
+      "8",
+      "16"
+    ],
+    "answer": 1,
+    "description": "Moving from /24 to /22 frees 24 - 22 = 2 bits, combining 2^2 = 4 contiguous /24 networks (172.16.0.0/24 through 172.16.3.0/24).",
+    "difficulty": "hard",
+    "tags": ["cidr", "supernetting", "aggregation", "intermediate"]
+  },
+  {
+    "question": "Why will an operating system reject assigning 192.168.1.128 with subnet mask 255.255.255.128 (/25) to a laptop's NIC?",
+    "options": [
+      "128 is outside the valid 0–255 octet range",
+      "In 192.168.1.128/25, .128 has all-zero host bits, making it the Network Address rather than a usable host IP",
+      "192.168.x.x cannot use /25",
+      "Only routers can have even-numbered IP addresses"
+    ],
+    "answer": 1,
+    "description": "Under a /25 mask, .128–.255 is a subnet whose first address (.128) is reserved as the Network Address; valid host IPs in that block are .129–.254.",
+    "difficulty": "hard",
+    "tags": ["subnetting", "network-address", "troubleshooting", "intermediate"]
+  }
+]
+
+
+---
+# Intermediate #2: Routing & Forwarding (Routing Tables, OSPF/BGP Intro, ICMP)
+---
+
+[
+  {
+    "question": "What is the key difference between Forwarding (Data Plane) and Routing (Control Plane) in a router?",
+    "options": [
+      "Forwarding runs in the background every few minutes; Routing runs on every single packet",
+      "Forwarding is the fast, per-packet lookup of a Destination IP in the routing table; Routing is the background process that computes best paths and builds the table",
+      "Forwarding uses MAC addresses; Routing uses port numbers",
+      "There is no difference; both terms mean the exact same thing"
+    ],
+    "answer": 1,
+    "description": "Routing (Control Plane) builds and updates the routing table across the network, while Forwarding (Data Plane) uses that pre-built table to move each arriving packet out the right interface.",
+    "difficulty": "easy",
+    "tags": ["routing", "forwarding", "control-plane", "data-plane", "intermediate"]
+  },
+  {
+    "question": "Which plane operates at line rate on every individual packet entering a router?",
+    "options": [
+      "Control Plane (Routing)",
+      "Data Plane (Forwarding)",
+      "Management Plane",
+      "DNS Plane"
+    ],
+    "answer": 1,
+    "description": "The Data Plane (Forwarding) inspects each packet's Destination IP, performs a fast table lookup, decrements TTL, and sends it out the outgoing port.",
+    "difficulty": "easy",
+    "tags": ["forwarding", "data-plane", "intermediate"]
+  },
+  {
+    "question": "When multiple entries in a router's routing table match a packet's Destination IP, how does the router choose which route to use?",
+    "options": [
+      "It picks the first matching row from the top of the table",
+      "It picks the route with the Longest Prefix Match (most specific /N)",
+      "It picks the default route 0.0.0.0/0 first",
+      "It sends copies of the packet out of all matching interfaces"
+    ],
+    "answer": 1,
+    "description": "Routers always use Longest Prefix Match (LPM)—choosing the matching route with the largest prefix length (/N), because a larger /N is more specific.",
+    "difficulty": "easy",
+    "tags": ["longest-prefix-match", "routing-table", "intermediate"]
+  },
+  {
+    "question": "A routing table contains: (A) 0.0.0.0/0 -> Eth0, (B) 10.20.0.0/16 -> Eth1, and (C) 10.20.30.0/24 -> Eth2. Out which interface will a packet destined for 10.20.30.45 be forwarded?",
+    "options": [
+      "Eth0",
+      "Eth1",
+      "Eth2",
+      "The packet is dropped because three routes conflict"
+    ],
+    "answer": 2,
+    "description": "All three prefixes match 10.20.30.45, but 10.20.30.0/24 has the longest prefix (/24 > /16 > /0), so Longest Prefix Match selects Eth2.",
+    "difficulty": "medium",
+    "tags": ["longest-prefix-match", "routing-table", "scenario", "intermediate"]
+  },
+  {
+    "question": "What is the purpose of the default route 0.0.0.0/0 in a routing table?",
+    "options": [
+      "To drop all packets from unknown senders",
+      "To act as a catch-all route when no more-specific prefix matches the destination IP (e.g., home router sending Internet traffic to the ISP)",
+      "To route traffic only to 127.0.0.1",
+      "To broadcast ARP requests across the Internet"
+    ],
+    "answer": 1,
+    "description": "0.0.0.0/0 matches every IPv4 address with a prefix length of 0, so by Longest Prefix Match it is used only as a fallback when no more-specific route matches.",
+    "difficulty": "easy",
+    "tags": ["default-route", "routing-table", "intermediate"]
+  },
+  {
+    "question": "What is the main limitation of Static Routing compared to Dynamic Routing?",
+    "options": [
+      "Static routing consumes huge amounts of CPU and bandwidth on hello packets",
+      "Static routes are manually configured and cannot automatically reroute around broken links without admin intervention",
+      "Static routing cannot forward packets across Ethernet",
+      "Static routing only works with IPv6"
+    ],
+    "answer": 1,
+    "description": "Static routes have zero protocol overhead and are predictable, but if a link goes down, a static route won't adapt unless a human updates it (or a backup static route is configured).",
+    "difficulty": "easy",
+    "tags": ["static-routing", "dynamic-routing", "intermediate"]
+  },
+  {
+    "question": "How do OSPF and BGP differ in their scope on the Internet?",
+    "options": [
+      "OSPF is an EGP used between ISPs; BGP is an IGP used inside one company",
+      "OSPF is an IGP used inside a single organization/Autonomous System; BGP is an EGP used between different organizations/ISPs",
+      "Both OSPF and BGP are only used inside home Wi-Fi routers",
+      "OSPF routes by MAC address; BGP routes by port number"
+    ],
+    "answer": 1,
+    "description": "OSPF (Open Shortest Path First) is an Interior Gateway Protocol (IGP) for internal networks, whereas BGP (Border Gateway Protocol) is the Exterior Gateway Protocol (EGP) connecting Autonomous Systems globally.",
+    "difficulty": "medium",
+    "tags": ["ospf", "bgp", "igp", "egp", "intermediate"]
+  },
+  {
+    "question": "What metric does OSPF primarily use to decide the 'best' path inside an organization's network?",
+    "options": [
+      "Alphabetical order of router hostnames",
+      "Link cost derived from link bandwidth/speed",
+      "Only the number of switches in a LAN",
+      "Random selection per packet"
+    ],
+    "answer": 1,
+    "description": "OSPF assigns lower cost to faster links (high bandwidth) and picks the path with the lowest total cost, avoiding slow bottlenecks even if they have fewer hops.",
+    "difficulty": "medium",
+    "tags": ["ospf", "routing-metrics", "intermediate"]
+  },
+  {
+    "question": "Which graph algorithm do OSPF routers run on their shared network topology map to compute shortest paths?",
+    "options": [
+      "Binary Search",
+      "Dijkstra's Shortest Path First (SPF) algorithm",
+      "QuickSort",
+      "CRC-32"
+    ],
+    "answer": 1,
+    "description": "Each OSPF router builds an identical link-state map of the area and runs Dijkstra's SPF algorithm to compute the lowest-cost tree to every destination.",
+    "difficulty": "medium",
+    "tags": ["ospf", "dijkstra", "algorithms", "intermediate"]
+  },
+  {
+    "question": "How does OSPF detect a broken link and recover routes automatically?",
+    "options": [
+      "It waits for a human administrator to reboot the router",
+      "Neighbors stop receiving periodic 'Hello' heartbeats, flood a link-down update (LSA), and all routers recompute backup paths via Dijkstra",
+      "It switches all traffic to UDP broadcasts",
+      "It resets every host's IP address via DHCP"
+    ],
+    "answer": 1,
+    "description": "OSPF routers exchange periodic Hello packets; when a neighbor stops responding, the router floods a Link State Advertisement (LSA) so peers update their map and recalculate routes.",
+    "difficulty": "medium",
+    "tags": ["ospf", "convergence", "fault-tolerance", "intermediate"]
+  },
+  {
+    "question": "True or false: An OSPF router runs Dijkstra's algorithm on every single incoming packet to decide where to send it.",
+    "options": [
+      "True, that's why routers need fast CPUs",
+      "False—Dijkstra runs in the background only when topology changes, saving the best next-hop in the routing table for fast per-packet lookup",
+      "True, but only for TCP packets",
+      "False—OSPF routers don't use routing tables"
+    ],
+    "answer": 1,
+    "description": "Running Dijkstra per packet would be far too slow. Control-plane protocols like OSPF pre-compute the best next-hop and install it into the routing table for fast data-plane forwarding.",
+    "difficulty": "medium",
+    "tags": ["ospf", "control-plane", "data-plane", "intermediate"]
+  },
+  {
+    "question": "What is the role of BGP (Border Gateway Protocol) on the global Internet?",
+    "options": [
+      "Resolving domain names to IP addresses",
+      "Exchanging reachability and path information between separate Autonomous Systems (ISPs, cloud providers, large orgs)",
+      "Assigning MAC addresses to Ethernet cards",
+      "Managing TCP sliding windows"
+    ],
+    "answer": 1,
+    "description": "BGP is the routing glue of the Internet, allowing independent networks (Autonomous Systems) to advertise which IP prefixes they can reach and select policy-compliant paths.",
+    "difficulty": "easy",
+    "tags": ["bgp", "autonomous-system", "intermediate"]
+  },
+  {
+    "question": "What is the purpose of the TTL (Time To Live) field in an IPv4 packet header?",
+    "options": [
+      "To measure how many milliseconds a webpage takes to load",
+      "To act as a hop counter (decremented by 1 at each router) so packets caught in a routing loop don't circulate forever",
+      "To encrypt the packet payload",
+      "To specify how long DNS caches keep a record"
+    ],
+    "answer": 1,
+    "description": "Each router decrements the IP TTL by 1 before forwarding. If TTL reaches 0, the packet is discarded—preventing infinite loops from saturating the network.",
+    "difficulty": "easy",
+    "tags": ["ttl", "ipv4", "routing-loops", "intermediate"]
+  },
+  {
+    "question": "What happens when a router decrements a packet's TTL and it hits 0?",
+    "options": [
+      "The router resets TTL back to 64 and keeps forwarding",
+      "The router drops the packet and sends an ICMP Time Exceeded message back to the source IP",
+      "The router broadcasts the packet to all ports",
+      "The router converts the packet into an ARP request"
+    ],
+    "answer": 1,
+    "description": "Dropping packets at TTL=0 stops routing loops, and returning an ICMP Time Exceeded error notifies the sender (which tools like traceroute deliberately exploit).",
+    "difficulty": "medium",
+    "tags": ["ttl", "icmp", "intermediate"]
+  },
+  {
+    "question": "Which ICMP message types does the 'ping' utility use to test reachability and round-trip latency?",
+    "options": [
+      "ICMP Time Exceeded and ICMP Redirect",
+      "ICMP Echo Request and ICMP Echo Reply",
+      "ICMP Destination Unreachable and ARP Reply",
+      "TCP SYN and TCP ACK"
+    ],
+    "answer": 1,
+    "description": "ping sends an ICMP Echo Request to the target IP and measures the time until an ICMP Echo Reply comes back.",
+    "difficulty": "easy",
+    "tags": ["icmp", "ping", "intermediate"]
+  },
+  {
+    "question": "How does 'traceroute' discover the IP address of every router hop between your machine and a destination server?",
+    "options": [
+      "It asks DNS for a list of all routers in the world",
+      "It sends probe packets with TTL = 1, 2, 3... so each successive router drops a probe at TTL=0 and replies with ICMP Time Exceeded",
+      "It logs into every router over SSH",
+      "It sends an ARP broadcast across the Internet"
+    ],
+    "answer": 1,
+    "description": "By starting with TTL=1 (expires at hop 1), then TTL=2 (expires at hop 2), etc., traceroute collects ICMP Time Exceeded responses revealing each hop along the path.",
+    "difficulty": "medium",
+    "tags": ["traceroute", "ttl", "icmp", "intermediate"]
+  },
+  {
+    "question": "While running traceroute to a server, hop 4 prints '* * *' (timed out), yet hops 5, 6, and the final destination respond normally. What is the most likely reason?",
+    "options": [
+      "The entire Internet connection is down at hop 4",
+      "Router 4 forwarded your traffic fine, but is configured to ignore or rate-limit sending ICMP Time Exceeded replies",
+      "Your laptop's NIC failed on hop 4",
+      "DNS failed at hop 4"
+    ],
+    "answer": 1,
+    "description": "Many ISP and backbone routers deprioritize or filter generating ICMP Time Exceeded messages while still forwarding normal transit traffic without issue.",
+    "difficulty": "hard",
+    "tags": ["traceroute", "icmp", "troubleshooting", "intermediate"]
+  },
+  {
+    "question": "If a router receives a packet whose Destination IP matches NO entry in its routing table (and no 0.0.0.0/0 default route exists), what does the router do?",
+    "options": [
+      "It floods the packet out of all interfaces like a switch",
+      "It drops the packet and typically sends an ICMP Destination Unreachable message back to the sender",
+      "It holds the packet in memory until a route appears next week",
+      "It rewrites the Destination IP to 127.0.0.1"
+    ],
+    "answer": 1,
+    "description": "Unlike switches, routers never flood unknown unicast destinations; with no matching route, the packet is dropped and ICMP Destination Unreachable is returned.",
+    "difficulty": "medium",
+    "tags": ["routing-table", "icmp", "intermediate"]
+  },
+  {
+    "question": "Why does ICMP run directly on top of IP without using TCP or UDP ports?",
+    "options": [
+      "Because ICMP is a Layer 3 control/diagnostic protocol for reporting network errors and reachability between hosts/routers, not an application-to-application stream",
+      "Because ICMP is a Layer 1 physical cable standard",
+      "Because routers cannot read IP headers",
+      "Because ICMP is only used on localhost"
+    ],
+    "answer": 0,
+    "description": "ICMP (Internet Control Message Protocol) lives at the Network layer (encapsulated directly inside IP with protocol number 1) to report errors and diagnostics like ping/traceroute.",
+    "difficulty": "hard",
+    "tags": ["icmp", "network-layer", "intermediate"]
+  },
+  {
+    "question": "Which statement best summarizes how Routing, Forwarding, and ICMP work together?",
+    "options": [
+      "ICMP builds the routing table, OSPF forwards packets, and TTL encrypts data",
+      "OSPF/BGP build the routing table (Control Plane), routers forward packets via Longest Prefix Match (Data Plane), and TTL + ICMP prevent loops and power diagnostics",
+      "Forwarding runs Dijkstra per packet while BGP runs ping",
+      "Static routes use ICMP Echo to learn MAC addresses"
+    ],
+    "answer": 1,
+    "description": "Routing protocols (OSPF/BGP) populate the routing table, forwarding uses Longest Prefix Match per packet, and TTL + ICMP handle loop prevention and diagnostics.",
+    "difficulty": "easy",
+    "tags": ["routing", "forwarding", "icmp", "summary", "intermediate"]
+  }
+]
+
+
+---
+# Intermediate #3: UDP in Depth (Header, Checksum, Use Cases)
+---
+
+[
+  {
+    "question": "How large is the UDP header, and what are its four fields?",
+    "options": [
+      "20 bytes: Source Port, Dest Port, Sequence Number, Ack Number",
+      "8 bytes: Source Port (2B), Dest Port (2B), Length (2B), Checksum (2B)",
+      "12 bytes: Source IP, Dest IP, Length, Checksum",
+      "8 bytes: Source MAC, Dest MAC, Port, TTL"
+    ],
+    "answer": 1,
+    "description": "The UDP header is fixed at just 8 bytes (four 2-byte fields): Source Port, Destination Port, Length, and Checksum.",
+    "difficulty": "easy",
+    "tags": ["udp", "header", "intermediate"]
+  },
+  {
+    "question": "Which of the following fields is present in a TCP header but completely ABSENT from a UDP header?",
+    "options": [
+      "Destination Port",
+      "Checksum",
+      "Sequence Number and Window Size",
+      "Source Port"
+    ],
+    "answer": 2,
+    "description": "UDP is connectionless and stateless, so it has no Sequence Numbers, Acknowledgment Numbers, Window Size, or connection flags (SYN/ACK/FIN).",
+    "difficulty": "easy",
+    "tags": ["udp", "tcp", "header", "intermediate"]
+  },
+  {
+    "question": "What does the 2-byte 'Length' field in a UDP header represent?",
+    "options": [
+      "The length of the payload only (excluding the 8-byte UDP header)",
+      "The total length of the UDP header plus payload in bytes (minimum value = 8)",
+      "The maximum MTU of the Ethernet link",
+      "The number of hops the datagram can travel"
+    ],
+    "answer": 1,
+    "description": "The UDP Length field measures the combined size of the 8-byte UDP header and the data payload, so an empty UDP datagram has Length = 8.",
+    "difficulty": "medium",
+    "tags": ["udp", "header", "length", "intermediate"]
+  },
+  {
+    "question": "Why does UDP include a Checksum field even though it does NOT retransmit lost or corrupted packets?",
+    "options": [
+      "To encrypt the payload against eavesdroppers",
+      "To detect bit corruption (such as a flipped port or DNS IP) so the receiver can drop garbage instead of handing corrupted data to the app",
+      "To track packet ordering across routers",
+      "To reserve bandwidth on switches"
+    ],
+    "answer": 1,
+    "description": "Silently delivering corrupted bytes (e.g., a wrong IP from DNS) to an application is dangerous. The checksum lets the OS detect bit errors and discard damaged datagrams.",
+    "difficulty": "medium",
+    "tags": ["udp", "checksum", "error-detection", "intermediate"]
+  },
+  {
+    "question": "Besides the UDP header and payload, what additional data does the UDP checksum calculation include?",
+    "options": [
+      "The Ethernet MAC addresses",
+      "An IP pseudo-header (Source IP, Destination IP, Protocol, and UDP Length)",
+      "The TLS certificate",
+      "The previous datagram's payload"
+    ],
+    "answer": 1,
+    "description": "UDP computes its checksum over a pseudo-header (Src IP, Dest IP, Protocol=17, UDP Length) plus the UDP header and payload, catching misrouted packets too.",
+    "difficulty": "hard",
+    "tags": ["udp", "checksum", "pseudo-header", "intermediate"]
+  },
+  {
+    "question": "What happens when a receiving host's OS detects that an incoming UDP datagram's checksum does not match?",
+    "options": [
+      "It sends a UDP NACK asking the sender to retransmit",
+      "It silently drops the corrupted datagram without notifying the sender",
+      "It repairs the flipped bit automatically",
+      "It switches the socket to TCP mode"
+    ],
+    "answer": 1,
+    "description": "UDP performs error detection only, not error recovery. Corrupted datagrams are silently discarded at the receiver.",
+    "difficulty": "easy",
+    "tags": ["udp", "checksum", "intermediate"]
+  },
+  {
+    "question": "How does UDP checksum enforcement differ between IPv4 and IPv6?",
+    "options": [
+      "It is mandatory in IPv4 and optional in IPv6",
+      "It is optional in IPv4 (0x0000 means disabled) but mandatory in IPv6 because IPv6 has no IP-level header checksum",
+      "It is disabled in both IPv4 and IPv6",
+      "IPv6 uses a 64-byte UDP header instead"
+    ],
+    "answer": 1,
+    "description": "In IPv4, setting the UDP checksum to 0 skips verification. IPv6 removed the IP header checksum for router speed, making the UDP checksum mandatory.",
+    "difficulty": "hard",
+    "tags": ["udp", "checksum", "ipv4", "ipv6", "intermediate"]
+  },
+  {
+    "question": "On a standard 1,500-byte Ethernet MTU with a 20-byte IPv4 header and 8-byte UDP header, what is the maximum UDP payload size that avoids IP fragmentation?",
+    "options": [
+      "1,500 bytes",
+      "1,480 bytes",
+      "1,472 bytes",
+      "1,460 bytes"
+    ],
+    "answer": 2,
+    "description": "1,500 (MTU) - 20 (IPv4 header) - 8 (UDP header) = 1,472 bytes of UDP payload. (1,460 bytes is for TCP, which has a 20B header).",
+    "difficulty": "medium",
+    "tags": ["udp", "mtu", "fragmentation", "intermediate"]
+  },
+  {
+    "question": "Why do UDP applications (like DNS or QUIC) carefully keep datagrams within the path MTU to avoid IP fragmentation?",
+    "options": [
+      "Because routers drop all packets larger than 500 bytes",
+      "Because if a single IP fragment of a fragmented UDP datagram is lost, the entire UDP datagram must be discarded",
+      "Because IP fragmentation encrypts the UDP port",
+      "Because UDP headers double in size when fragmented"
+    ],
+    "answer": 1,
+    "description": "IP fragmentation splits one UDP datagram into multiple IP packets without per-fragment retransmission. Losing just one fragment ruins the whole datagram.",
+    "difficulty": "medium",
+    "tags": ["udp", "fragmentation", "mtu", "intermediate"]
+  },
+  {
+    "question": "A sender calls send('PING') followed immediately by send('PONG'). How does UDP differ from TCP in how the receiver reads these messages?",
+    "options": [
+      "UDP merges them into 'PINGPONG'; TCP keeps them strictly separate",
+      "UDP preserves message boundaries (two distinct datagram reads: 'PING' and 'PONG'); TCP is a byte stream that may merge or split them",
+      "Both UDP and TCP always deliver one byte per read",
+      "UDP deletes the second message if sent too fast"
+    ],
+    "answer": 1,
+    "description": "UDP is datagram-oriented and preserves message boundaries. TCP is an unstructured byte stream, so consecutive writes can coalesce into 'PINGPONG' or split as 'PINGP' + 'ONG'.",
+    "difficulty": "medium",
+    "tags": ["udp", "tcp", "message-boundaries", "intermediate"]
+  },
+  {
+    "question": "Why does a UDP server socket NOT call listen() or accept() like a TCP server?",
+    "options": [
+      "Because UDP servers cannot accept data from clients",
+      "Because UDP is connectionless—one bound socket can immediately recvfrom() datagrams from any client",
+      "Because UDP only supports one client per computer",
+      "Because UDP runs inside the web browser only"
+    ],
+    "answer": 1,
+    "description": "TCP creates a new connected socket per client via listen()/accept(). UDP has no connections, so a single socket receives datagrams from many clients with their source IP:port attached.",
+    "difficulty": "medium",
+    "tags": ["udp", "sockets", "intermediate"]
+  },
+  {
+    "question": "Why do small request–reply protocols like DNS, DHCP, and NTP traditionally use UDP?",
+    "options": [
+      "Because they require guaranteed in-order multi-megabyte transfers",
+      "Because a 1-packet request and 1-packet reply over UDP avoids the extra round-trip latency and state of TCP's 3-way handshake",
+      "Because DHCP and NTP cannot use port numbers in TCP",
+      "Because UDP guarantees zero packet loss"
+    ],
+    "answer": 1,
+    "description": "For single-packet queries, TCP's 3-way handshake would double or triple the total latency. UDP sends the request immediately and lets the app simply retry if no reply arrives.",
+    "difficulty": "easy",
+    "tags": ["udp", "dns", "dhcp", "ntp", "intermediate"]
+  },
+  {
+    "question": "Why is UDP preferred over TCP for live VoIP calls, WebRTC video, and fast-paced multiplayer games?",
+    "options": [
+      "UDP has built-in video compression",
+      "Retransmitting a lost packet in TCP stalls newer packets (head-of-line blocking), whereas live apps prefer fresh state over stale retransmissions",
+      "TCP cannot run over Wi-Fi",
+      "UDP automatically increases internet bandwidth"
+    ],
+    "answer": 1,
+    "description": "In real-time media or gaming, a packet from 200 ms ago is obsolete. UDP avoids head-of-line blocking so new audio/video frames or player positions arrive without stalling.",
+    "difficulty": "easy",
+    "tags": ["udp", "real-time", "webrtc", "gaming", "intermediate"]
+  },
+  {
+    "question": "Why can 1-to-many Broadcast and Multicast delivery use UDP, while TCP cannot?",
+    "options": [
+      "TCP ports cannot exceed 1023",
+      "TCP requires a stateful 1-to-1 handshake, sequence tracking, and ACKs with a single peer, whereas UDP can send independent datagrams to a broadcast/multicast address",
+      "UDP packets are larger than TCP segments",
+      "Switches block TCP frames"
+    ],
+    "answer": 1,
+    "description": "TCP is strictly point-to-point (one sender, one receiver) because it maintains per-connection state. UDP's stateless datagrams work naturally with broadcast and multicast.",
+    "difficulty": "medium",
+    "tags": ["udp", "broadcast", "multicast", "intermediate"]
+  },
+  {
+    "question": "Why did Google and the IETF build QUIC (and HTTP/3) on top of UDP rather than modifying TCP?",
+    "options": [
+      "Because HTTP/3 does not need encryption or reliability",
+      "Because TCP is baked into OS kernels and middleboxes, making it slow to evolve; building QUIC in user space over UDP lets apps ship custom reliability, independent streams, and TLS quickly",
+      "Because UDP is faster than light in fiber cables",
+      "Because routers drop all TCP traffic on port 443"
+    ],
+    "answer": 1,
+    "description": "OS kernel TCP updates take years to roll out and middleboxes often block new TCP extensions. Running QUIC in user space over UDP enables rapid iteration, built-in TLS 1.3, and stream multiplexing without TCP head-of-line blocking.",
+    "difficulty": "hard",
+    "tags": ["udp", "quic", "http3", "intermediate"]
+  },
+  {
+    "question": "A client sends a UDP datagram to port 9999 on a server where no application is listening. What does the server's OS normally send back?",
+    "options": [
+      "A TCP RST packet",
+      "An ICMP Port Unreachable message",
+      "An ARP Reply",
+      "A UDP SYN-ACK"
+    ],
+    "answer": 1,
+    "description": "Since UDP has no RST flag, a host receiving a UDP datagram for an unclosed/unbound port typically replies with an ICMP Destination Unreachable (Port Unreachable) message.",
+    "difficulty": "hard",
+    "tags": ["udp", "icmp", "troubleshooting", "intermediate"]
+  },
+  {
+    "question": "A sender transmits UDP datagram A, then UDP datagram B 1 ms later. Due to network routing, B arrives at the receiver before A. How does UDP behave?",
+    "options": [
+      "UDP buffers B until A arrives so the app receives A then B",
+      "UDP delivers B to the application immediately as it arrives, without reordering",
+      "UDP drops both A and B",
+      "UDP asks the router to re-send A"
+    ],
+    "answer": 1,
+    "description": "UDP has no sequence numbers and provides no ordering guarantee; datagrams are handed to the receiving application in whatever order they arrive.",
+    "difficulty": "easy",
+    "tags": ["udp", "ordering", "intermediate"]
+  },
+  {
+    "question": "A UDP sender transmits a 100-byte datagram, and the receiver calls recvfrom(32) with a 32-byte buffer. What happens to the remaining 68 bytes?",
+    "options": [
+      "They stay queued in the socket buffer for the next recvfrom() call",
+      "They are truncated/discarded because each recvfrom() consumes one entire UDP datagram",
+      "The OS automatically switches the socket to TCP",
+      "The sender automatically retransmits the 68 bytes"
+    ],
+    "answer": 1,
+    "description": "Unlike TCP's byte stream where leftover bytes remain in the receive buffer, UDP delivers one whole datagram per read—any bytes exceeding the read buffer are discarded.",
+    "difficulty": "hard",
+    "tags": ["udp", "sockets", "message-boundaries", "intermediate"]
+  },
+  {
+    "question": "Why are UDP-based services (like open DNS or NTP servers) commonly abused in DDoS amplification attacks?",
+    "options": [
+      "Because UDP packets carry larger headers than TCP",
+      "Because UDP has no 3-way handshake to verify the sender's IP, allowing attackers to spoof a victim's Source IP and trigger huge replies sent to the victim",
+      "Because UDP encrypts the attacker's MAC address",
+      "Because switches multiply every UDP packet by 100"
+    ],
+    "answer": 1,
+    "description": "Without a handshake verifying return reachability (like TCP's SYN-ACK), an attacker can forge the victim's IP as the Source IP in small UDP requests and flood the victim with large responses.",
+    "difficulty": "hard",
+    "tags": ["udp", "security", "ddos", "spoofing", "intermediate"]
+  },
+  {
+    "question": "Which summary best captures UDP's design and modern role?",
+    "options": [
+      "UDP is an obsolete protocol replaced completely by TCP",
+      "UDP provides a minimal 8-byte, connectionless datagram service with a checksum, enabling low-latency apps, 1-to-many broadcast/multicast, and modern user-space protocols like QUIC",
+      "UDP guarantees ordered, lossless delivery without headers",
+      "UDP is only used inside 127.0.0.1"
+    ],
+    "answer": 1,
+    "description": "UDP's simplicity—8B header, checksum, message boundaries, no connection state—makes it ideal for DNS, real-time media, multicast, and as the substrate for QUIC/HTTP3.",
+    "difficulty": "easy",
+    "tags": ["udp", "summary", "intermediate"]
+  }
+]
+
+
+---
+# Intermediate #4: TCP Mechanics (3-Way Handshake, Teardown, Seq/Ack, States)
+---
+
+[
+  {
+    "question": "What are the two main purposes of the TCP 3-Way Handshake?",
+    "options": [
+      "To resolve the domain name and encrypt the payload",
+      "To verify two-way reachability (both sides can send and receive) and synchronize starting Sequence Numbers",
+      "To determine the Ethernet MAC address and MTU",
+      "To compress HTTP headers before transmission"
+    ],
+    "answer": 1,
+    "description": "The 3-way handshake confirms both endpoints can send and receive packets and agrees on each side's Initial Sequence Number (ISN) before application data flows.",
+    "difficulty": "easy",
+    "tags": ["tcp", "3-way-handshake", "intermediate"]
+  },
+  {
+    "question": "Which sequence accurately represents the TCP 3-Way Handshake when Client starts with seq=100 and Server starts with seq=300?",
+    "options": [
+      "Client: SYN(seq=100) -> Server: SYN-ACK(seq=300, ack=100) -> Client: ACK(ack=300)",
+      "Client: SYN(seq=100) -> Server: SYN-ACK(seq=300, ack=101) -> Client: ACK(ack=301)",
+      "Client: SYN(seq=100) -> Server: ACK(seq=300, ack=101) -> Client: SYN(ack=301)",
+      "Server: SYN(seq=300) -> Client: SYN-ACK(seq=100, ack=301) -> Server: ACK(ack=101)"
+    ],
+    "answer": 1,
+    "description": "SYN consumes 1 sequence number, so the Server acknowledges 100 + 1 = 101 in its SYN-ACK(seq=300, ack=101), and the Client acknowledges 300 + 1 = 301 in the final ACK.",
+    "difficulty": "medium",
+    "tags": ["tcp", "3-way-handshake", "seq-ack", "intermediate"]
+  },
+  {
+    "question": "Why does TCP need a 3-way handshake instead of stopping after 2 messages (SYN and SYN-ACK)?",
+    "options": [
+      "Because Ethernet cables require three packets to warm up",
+      "Without the 3rd ACK, the server would not know whether the client actually received its SYN-ACK and starting sequence number",
+      "Because the 3rd packet carries the DNS lookup",
+      "Because TCP ports only open on odd-numbered packets"
+    ],
+    "answer": 1,
+    "description": "After SYN and SYN-ACK, the client knows both directions work, but the server has no confirmation that its SYN-ACK reached the client until the client sends the 3rd ACK.",
+    "difficulty": "easy",
+    "tags": ["tcp", "3-way-handshake", "intermediate"]
+  },
+  {
+    "question": "Why do TCP implementations choose a pseudo-random Initial Sequence Number (ISN) instead of always starting at 0?",
+    "options": [
+      "To save bandwidth in the TCP header",
+      "To prevent delayed packets from an old connection from being accepted, and to defend against sequence-number spoofing attacks",
+      "Because sequence numbers cannot be even",
+      "So routers can sort packets alphabetically"
+    ],
+    "answer": 1,
+    "description": "Randomizing the ISN prevents stray packets from a previous connection on the same IP:port from colliding and makes it hard for off-path attackers to forge injected segments.",
+    "difficulty": "hard",
+    "tags": ["tcp", "isn", "security", "intermediate"]
+  },
+  {
+    "question": "What do TCP Sequence (Seq) and Acknowledgment (Ack) numbers count?",
+    "options": [
+      "Individual packets/segments",
+      "Bytes in the data stream (plus 1 virtual byte each for SYN and FIN)",
+      "Milliseconds of round-trip time",
+      "Number of router hops"
+    ],
+    "answer": 1,
+    "description": "TCP tracks a byte stream: Seq is the byte offset of the first payload byte in the segment, and Ack is the next byte offset expected.",
+    "difficulty": "easy",
+    "tags": ["tcp", "seq-ack", "intermediate"]
+  },
+  {
+    "question": "After the handshake, a client sends 1,200 bytes of HTTP data with Seq = 101. Assuming all 1,200 bytes arrive intact, what Ack number does the server send back?",
+    "options": [
+      "102",
+      "1200",
+      "1301",
+      "1302"
+    ],
+    "answer": 2,
+    "description": "Ack = Seq + payload_bytes = 101 + 1200 = 1301 (the next byte expected). You do NOT add an extra +1 for normal data segments.",
+    "difficulty": "medium",
+    "tags": ["tcp", "seq-ack", "calculation", "intermediate"]
+  },
+  {
+    "question": "Why do SYN and FIN segments advance the Sequence/Ack number by +1 even though they carry 0 bytes of application payload?",
+    "options": [
+      "It is a bug in early TCP implementations",
+      "SYN and FIN each consume 1 logical sequence number so they can be reliably acknowledged just like data bytes",
+      "Because the TCP header is 1 byte long",
+      "To double the speed of the handshake"
+    ],
+    "answer": 1,
+    "description": "Giving SYN and FIN a 1-byte sequence space guarantees that connection setup and teardown flags are explicitly ACKed and retransmitted if lost.",
+    "difficulty": "medium",
+    "tags": ["tcp", "syn", "fin", "seq-ack", "intermediate"]
+  },
+  {
+    "question": "A server receives byte ranges 101–200 and 301–400, but segment 201–300 was dropped in transit. What cumulative Ack number does the server send?",
+    "options": [
+      "Ack = 401",
+      "Ack = 201",
+      "Ack = 301",
+      "Ack = 101"
+    ],
+    "answer": 1,
+    "description": "Standard TCP ACKs are cumulative—the server acknowledges the highest contiguous byte received + 1, so it keeps sending Ack = 201 to signal that bytes starting at 201 are missing.",
+    "difficulty": "medium",
+    "tags": ["tcp", "cumulative-ack", "seq-ack", "intermediate"]
+  },
+  {
+    "question": "During a normal TCP connection setup, what sequence of states does the SERVER pass through?",
+    "options": [
+      "SYN_SENT -> ESTABLISHED -> LISTEN",
+      "LISTEN -> SYN_RCVD -> ESTABLISHED",
+      "CLOSED -> TIME_WAIT -> ESTABLISHED",
+      "ESTABLISHED -> SYN_RCVD -> LISTEN"
+    ],
+    "answer": 1,
+    "description": "A passive server starts in LISTEN, moves to SYN_RCVD upon receiving the client's SYN and sending SYN-ACK, and enters ESTABLISHED once the client's final ACK arrives.",
+    "difficulty": "medium",
+    "tags": ["tcp", "tcp-states", "3-way-handshake", "intermediate"]
+  },
+  {
+    "question": "What TCP state does a SYN flood DDoS attack exploit on a server?",
+    "options": [
+      "TIME_WAIT, by never sending FIN",
+      "SYN_RCVD, by sending thousands of spoofed SYNs and never sending the 3rd ACK, filling the server's half-open connection queue",
+      "LISTEN, by deleting the server's IP address",
+      "CLOSED, by sending UDP packets"
+    ],
+    "answer": 1,
+    "description": "Each unanswered SYN leaves a half-open entry in SYN_RCVD consuming queue/memory. Modern servers mitigate this with SYN cookies (computing state cryptographically without allocating memory until the 3rd ACK).",
+    "difficulty": "hard",
+    "tags": ["tcp", "syn-flood", "security", "tcp-states", "intermediate"]
+  },
+  {
+    "question": "Why does graceful TCP connection closing typically take a 4-way teardown (FIN -> ACK, FIN -> ACK)?",
+    "options": [
+      "Because routers require four packets to delete an IP",
+      "Because TCP is full-duplex (two independent byte streams), so each side must close its own sending direction separately",
+      "Because TCP always sends every FIN twice",
+      "To clear the browser's DNS cache"
+    ],
+    "answer": 1,
+    "description": "When the client sends FIN, it only means the client is done sending data; the server may still have response bytes to finish sending before sending its own FIN.",
+    "difficulty": "easy",
+    "tags": ["tcp", "teardown", "full-duplex", "intermediate"]
+  },
+  {
+    "question": "When Client sends FIN and Server replies with ACK (before Server sends its own FIN), what is true about the connection?",
+    "options": [
+      "Both sides are completely forbidden from sending any bytes",
+      "The connection is half-closed: Client cannot send more data, but Server can still finish sending data to Client",
+      "The connection immediately resets with RST",
+      "Server cannot send data anymore, only Client can"
+    ],
+    "answer": 1,
+    "description": "In a half-closed TCP state (FIN_WAIT_2 on client, CLOSE_WAIT on server), the client has closed its write stream, while the server's write stream remains open until it sends FIN.",
+    "difficulty": "medium",
+    "tags": ["tcp", "half-closed", "teardown", "intermediate"]
+  },
+  {
+    "question": "What are the TWO reasons the active closer enters TIME_WAIT (~60s / 2×MSL) after sending the final ACK of a teardown?",
+    "options": [
+      "To wait for DNS TTL to expire and to clear ARP cache",
+      "To re-ACK a resent FIN if the final ACK was lost, and to let stray delayed packets on the wire expire before reusing the port",
+      "To encrypt the next connection and save battery",
+      "To let the switch rebuild its MAC table"
+    ],
+    "answer": 1,
+    "description": "TIME_WAIT ensures the peer isn't stuck waiting if the final ACK dropped (it can resend FIN and get a fresh ACK), and prevents old delayed segments from corrupting a new connection on the same 4-tuple.",
+    "difficulty": "medium",
+    "tags": ["tcp", "time-wait", "teardown", "intermediate"]
+  },
+  {
+    "question": "How does a TCP FIN differ from a TCP RST (Reset)?",
+    "options": [
+      "FIN is an abrupt error abort; RST is a graceful 4-way close",
+      "FIN initiates a graceful close of one direction while allowing buffered data to drain; RST immediately aborts the connection without teardown",
+      "FIN is only used in UDP; RST is only used in TCP",
+      "Both mean the exact same thing"
+    ],
+    "answer": 1,
+    "description": "FIN cleanly signals end-of-stream so pending data is delivered and ACKed; RST tears down the connection immediately (for example, on crash or port closed).",
+    "difficulty": "easy",
+    "tags": ["tcp", "fin", "rst", "intermediate"]
+  },
+  {
+    "question": "A client sends a TCP SYN to port 8080 on a server, but no process is listening on port 8080. How does the server's OS respond?",
+    "options": [
+      "It sends a TCP RST (Reset) segment back",
+      "It completes the 3-way handshake and then drops the data",
+      "It sends an ICMP Echo Reply",
+      "It forwards the SYN to port 80 instead"
+    ],
+    "answer": 0,
+    "description": "When a SYN arrives at a closed TCP port, the OS immediately replies with a RST/ACK segment, causing the client's connect() call to fail with 'Connection refused'.",
+    "difficulty": "medium",
+    "tags": ["tcp", "rst", "troubleshooting", "intermediate"]
+  },
+  {
+    "question": "In production debugging, you run 'ss' or 'netstat' on a backend server and see thousands of sockets stuck in the CLOSE_WAIT state. What is the usual root cause?",
+    "options": [
+      "The client's Wi-Fi is too slow",
+      "A bug in the server application—it received the peer's FIN (entering CLOSE_WAIT) but forgot to call close() on its own socket",
+      "DNS records expired",
+      "The server's Ethernet cable is unplugged"
+    ],
+    "answer": 1,
+    "description": "CLOSE_WAIT means the remote side closed, and the OS is waiting for the local application to call close() and send its own FIN. Piling up CLOSE_WAIT sockets almost always points to a socket leak in app code.",
+    "difficulty": "hard",
+    "tags": ["tcp", "close-wait", "debugging", "tcp-states", "intermediate"]
+  },
+  {
+    "question": "What is the minimum size of a standard TCP header (without optional fields)?",
+    "options": [
+      "8 bytes",
+      "20 bytes",
+      "40 bytes",
+      "64 bytes"
+    ],
+    "answer": 1,
+    "description": "A standard TCP header is 20 bytes minimum (to hold ports, 32-bit Seq, 32-bit Ack, flags, window size, and checksum), compared to UDP's 8 bytes.",
+    "difficulty": "easy",
+    "tags": ["tcp", "header", "intermediate"]
+  },
+  {
+    "question": "What happens if an attacker or middlebox injects a forged TCP RST packet matching an active connection's 4-tuple and valid sequence window?",
+    "options": [
+      "Nothing—TCP ignores RST packets",
+      "The receiving endpoint immediately tears down the TCP connection",
+      "The connection switches from TCP to UDP",
+      "The OS doubles the sliding window"
+    ],
+    "answer": 1,
+    "description": "Because RST immediately aborts a TCP connection, middleboxes (like firewalls) or attackers who guess/sniff the sequence number can forcibly terminate connections with a forged RST.",
+    "difficulty": "hard",
+    "tags": ["tcp", "rst", "security", "intermediate"]
+  },
+  {
+    "question": "Which set of 4 values uniquely identifies a single active TCP connection on a host?",
+    "options": [
+      "(Source MAC, Dest MAC, EtherType, VLAN)",
+      "(Source IP, Source Port, Destination IP, Destination Port)",
+      "(Domain Name, URL Path, HTTP Method, Status Code)",
+      "(Subnet Mask, Default Gateway, DNS IP, TTL)"
+    ],
+    "answer": 1,
+    "description": "Every TCP connection is uniquely identified by its 4-tuple: (Source IP, Source Port, Destination IP, Destination Port), allowing a server on port 443 to handle thousands of clients simultaneously.",
+    "difficulty": "medium",
+    "tags": ["tcp", "4-tuple", "sockets", "intermediate"]
+  },
+  {
+    "question": "Which statement best summarizes TCP's core connection lifecycle?",
+    "options": [
+      "2-way handshake -> packet-counted ACKs -> instant delete",
+      "3-way handshake to confirm two-way reachability -> byte-level Seq/Ack for ordered reliability -> 4-way full-duplex teardown with TIME_WAIT",
+      "Broadcast ARP -> UDP checksum -> 4-way handshake",
+      "3-way teardown -> 4-way handshake -> TIME_WAIT"
+    ],
+    "answer": 1,
+    "description": "TCP opens with a 3-way handshake, tracks every byte via Seq/Ack numbers, and closes each direction independently via a 4-way teardown ending in TIME_WAIT.",
+    "difficulty": "easy",
+    "tags": ["tcp", "summary", "intermediate"]
+  }
+]
+
+
+---
+# Intermediate #5: TCP Flow & Congestion Control (Sliding Window, Slow Start, AIMD)
+---
+
+[
+  {
+    "question": "What does TCP Flow Control (using rwnd) protect, and how does it work?",
+    "options": [
+      "It protects intermediate ISP routers by counting hops",
+      "It protects the Receiver from buffer overflow by having the receiver advertise its free buffer space (rwnd) in every ACK",
+      "It protects DNS servers from DDoS floods",
+      "It limits how many browser tabs can open at once"
+    ],
+    "answer": 1,
+    "description": "Flow Control ensures a fast sender doesn't overwhelm a slow receiver. The receiver writes its remaining receive buffer space (rwnd) into the Window field of each TCP ACK.",
+    "difficulty": "easy",
+    "tags": ["tcp", "flow-control", "rwnd", "intermediate"]
+  },
+  {
+    "question": "What does TCP Congestion Control (using cwnd) protect?",
+    "options": [
+      "Only the sender's CPU",
+      "The Network (intermediate routers and links) from queue overflow and congestion collapse",
+      "Only the receiver's hard drive",
+      "The Ethernet MAC table"
+    ],
+    "answer": 1,
+    "description": "Congestion Control (cwnd) is maintained by the sender based on network feedback (ACKs and packet loss) to avoid flooding shared routers along the path.",
+    "difficulty": "easy",
+    "tags": ["tcp", "congestion-control", "cwnd", "intermediate"]
+  },
+  {
+    "question": "In TCP's Sliding Window, what is the maximum amount of unacknowledged data a sender is allowed to have in flight at any moment?",
+    "options": [
+      "rwnd + cwnd",
+      "max(rwnd, cwnd)",
+      "min(rwnd, cwnd)",
+      "cwnd / rwnd"
+    ],
+    "answer": 2,
+    "description": "The sender must respect both limits simultaneously—never exceeding the receiver's free buffer (rwnd) or the network's estimated capacity (cwnd)—so the effective window is min(rwnd, cwnd).",
+    "difficulty": "easy",
+    "tags": ["tcp", "sliding-window", "rwnd", "cwnd", "intermediate"]
+  },
+  {
+    "question": "A receiver advertises rwnd = 64 KB, while the sender's congestion window is cwnd = 16 KB. How much unacknowledged data can the sender keep in flight?",
+    "options": [
+      "80 KB",
+      "64 KB",
+      "16 KB",
+      "48 KB"
+    ],
+    "answer": 2,
+    "description": "Effective sending window = min(rwnd, cwnd) = min(64 KB, 16 KB) = 16 KB. Even though the receiver has plenty of buffer, the network congestion window caps the rate.",
+    "difficulty": "easy",
+    "tags": ["tcp", "sliding-window", "calculation", "intermediate"]
+  },
+  {
+    "question": "What happens if a slow receiver's application stops reading from its socket and its receive buffer fills up, causing it to advertise rwnd = 0?",
+    "options": [
+      "The sender ignores rwnd and keeps transmitting at full speed",
+      "The sender pauses sending new data and periodically sends tiny Zero Window Probes until rwnd becomes > 0",
+      "The sender immediately drops the connection with RST",
+      "The sender switches to UDP"
+    ],
+    "answer": 1,
+    "description": "When rwnd = 0, the sender stops transmitting data to prevent overflow and sends periodic Zero Window Probes so it won't deadlock if the receiver's later window-update ACK is lost.",
+    "difficulty": "hard",
+    "tags": ["tcp", "flow-control", "zero-window", "intermediate"]
+  },
+  {
+    "question": "Why does TCP use a Sliding Window instead of Stop-and-Wait (sending 1 segment and waiting for its ACK before sending the next)?",
+    "options": [
+      "Stop-and-Wait is only supported in IPv6",
+      "A Sliding Window allows pipelining multiple segments in flight simultaneously, keeping high-speed/high-latency links utilized",
+      "Stop-and-Wait cannot detect packet loss",
+      "Sliding Window removes the need for sequence numbers"
+    ],
+    "answer": 1,
+    "description": "Stop-and-Wait wastes almost an entire RTT idle between every single packet. Pipelining multiple segments up to min(rwnd, cwnd) dramatically boosts throughput.",
+    "difficulty": "easy",
+    "tags": ["tcp", "sliding-window", "throughput", "intermediate"]
+  },
+  {
+    "question": "During TCP Slow Start, how does cwnd grow each Round-Trip Time (RTT) while ACKs arrive without loss?",
+    "options": [
+      "Linearly by +1 segment per RTT",
+      "Exponentially—doubling every RTT (e.g., 1 -> 2 -> 4 -> 8...)",
+      "It stays constant at 1 segment",
+      "It jumps immediately to 65,535 segments"
+    ],
+    "answer": 1,
+    "description": "In Slow Start, each ACK increases cwnd by 1 MSS, which doubles cwnd every full RTT until it hits ssthresh (or packet loss occurs).",
+    "difficulty": "easy",
+    "tags": ["tcp", "slow-start", "cwnd", "intermediate"]
+  },
+  {
+    "question": "Why is TCP's initial phase called 'Slow Start' even though cwnd doubles exponentially every RTT?",
+    "options": [
+      "Because it only sends 1 byte per second",
+      "Because it begins cautiously with a small initial window rather than blasting at full link capacity from packet one",
+      "Because routers artificially delay Slow Start packets",
+      "Because it uses UDP for the first 10 packets"
+    ],
+    "answer": 1,
+    "description": "Starting at a small initial cwnd avoids immediately flooding an unknown network path, then doubles rapidly to probe available bandwidth.",
+    "difficulty": "medium",
+    "tags": ["tcp", "slow-start", "intermediate"]
+  },
+  {
+    "question": "What happens when cwnd reaches ssthresh (Slow Start Threshold) without any packet loss?",
+    "options": [
+      "The connection closes",
+      "TCP transitions from exponential Slow Start to linear Congestion Avoidance (AIMD), growing cwnd by +1 segment per RTT",
+      "cwnd resets back to 1",
+      "TCP disables acknowledgments"
+    ],
+    "answer": 1,
+    "description": "Once cwnd >= ssthresh, TCP enters Congestion Avoidance and switches from doubling every RTT to cautious linear growth (+1 MSS per RTT).",
+    "difficulty": "easy",
+    "tags": ["tcp", "ssthresh", "aimd", "congestion-avoidance", "intermediate"]
+  },
+  {
+    "question": "What does AIMD stand for in TCP Congestion Control?",
+    "options": [
+      "Automatic IP Mask Discovery",
+      "Additive Increase, Multiplicative Decrease",
+      "Asynchronous Input, Multiple Delivery",
+      "Active Internet Multiplexing Design"
+    ],
+    "answer": 1,
+    "description": "In Congestion Avoidance, TCP probes gently upward (+1 MSS per RTT = Additive Increase) and backs off sharply on loss (halving cwnd = Multiplicative Decrease).",
+    "difficulty": "easy",
+    "tags": ["tcp", "aimd", "congestion-control", "intermediate"]
+  },
+  {
+    "question": "Why is AIMD valued when multiple independent TCP connections share a congested bottleneck link?",
+    "options": [
+      "It gives 100% of the link to the newest connection",
+      "Cutting proportionally (multiplicative) and growing equally (additive) naturally converges competing flows toward a fair, equal share of bandwidth",
+      "It shuts down all but one connection",
+      "It forces routers to use static routing"
+    ],
+    "answer": 1,
+    "description": "Because a flow with a larger window loses more in absolute terms when halving while both grow by +1 per RTT, AIMD converges toward fairness without central coordination.",
+    "difficulty": "hard",
+    "tags": ["tcp", "aimd", "fairness", "intermediate"]
+  },
+  {
+    "question": "What are the TWO main signals TCP uses to infer that a packet was lost?",
+    "options": [
+      "ARP Timeout and DNS NXDOMAIN",
+      "3 Duplicate ACKs (mild loss) and Retransmission Timeout / RTO (severe loss)",
+      "TCP FIN and TCP SYN",
+      "ICMP Echo Reply and TTL=64"
+    ],
+    "answer": 1,
+    "description": "TCP infers packet loss either early via 3 Duplicate ACKs (later segments are still arriving) or late via a Retransmission Timeout (no ACKs returning).",
+    "difficulty": "easy",
+    "tags": ["tcp", "packet-loss", "fast-retransmit", "rto", "intermediate"]
+  },
+  {
+    "question": "Why does receiving 3 Duplicate ACKs indicate MILD congestion compared to a Timeout?",
+    "options": [
+      "Because duplicate ACKs mean no packets were actually lost",
+      "Because later packets are still successfully reaching the receiver and triggering those duplicate ACKs, proving the path is still flowing",
+      "Because 3 Duplicate ACKs only happen on localhost",
+      "Because routers send duplicate ACKs when idle"
+    ],
+    "answer": 1,
+    "description": "A receiver only sends a duplicate ACK when a *subsequent* out-of-order segment arrives. That proves packets are still crossing the network, so it's not a total blackout.",
+    "difficulty": "medium",
+    "tags": ["tcp", "duplicate-acks", "fast-retransmit", "intermediate"]
+  },
+  {
+    "question": "How does classic TCP (TCP Reno) respond when it receives 3 Duplicate ACKs?",
+    "options": [
+      "Drops cwnd all the way to 1 and restarts Slow Start",
+      "Fast-retransmits the missing segment immediately and cuts cwnd in half (cwnd / 2)",
+      "Doubles cwnd to push through the congestion",
+      "Ignores it until the 60-second timer expires"
+    ],
+    "answer": 1,
+    "description": "Fast Retransmit resends the missing packet without waiting for a timeout, and Fast Recovery halves cwnd (setting ssthresh = cwnd / 2) and continues with linear AIMD.",
+    "difficulty": "medium",
+    "tags": ["tcp", "3-dup-acks", "fast-retransmit", "cwnd", "intermediate"]
+  },
+  {
+    "question": "How does TCP respond when a Retransmission Timeout (RTO) expires with no ACKs returning?",
+    "options": [
+      "Cuts cwnd in half and continues linear AIMD",
+      "Sets ssthresh = cwnd / 2, drops cwnd all the way down to 1 segment, and restarts Slow Start",
+      "Increases cwnd by +1",
+      "Closes the connection with FIN"
+    ],
+    "answer": 1,
+    "description": "A timeout signals severe congestion or path disruption, so TCP reacts conservatively: ssthresh = cwnd / 2, cwnd = 1, and it restarts Slow Start from scratch.",
+    "difficulty": "medium",
+    "tags": ["tcp", "timeout", "rto", "slow-start", "intermediate"]
+  },
+  {
+    "question": "A TCP flow currently has cwnd = 16 segments. If it experiences 3 Duplicate ACKs vs. a Timeout, what does cwnd immediately become in each case?",
+    "options": [
+      "3 Dup ACKs -> cwnd = 1; Timeout -> cwnd = 8",
+      "3 Dup ACKs -> cwnd = 8; Timeout -> cwnd = 1",
+      "Both drop cwnd to 1",
+      "Both cut cwnd to 8"
+    ],
+    "answer": 1,
+    "description": "3 Duplicate ACKs halve cwnd (16 -> 8) via Fast Recovery, whereas a Timeout resets cwnd all the way to 1 (with ssthresh = 8).",
+    "difficulty": "medium",
+    "tags": ["tcp", "cwnd", "3-dup-acks", "timeout", "intermediate"]
+  },
+  {
+    "question": "Why does the TCP header's 16-bit Window Size field (max 65,535 bytes) become a bottleneck on modern high-speed, high-latency links unless TCP Window Scaling is enabled?",
+    "options": [
+      "Because 65,535 bytes is larger than an Ethernet frame",
+      "Because on a high-bandwidth, high-RTT path, capping in-flight data at 64 KB leaves the pipe mostly empty waiting for ACKs",
+      "Because 16 bits can only hold port numbers",
+      "Because Window Scaling compresses the payload"
+    ],
+    "answer": 1,
+    "description": "On a 1 Gbps link with 100 ms RTT, the pipe holds 12.5 MB of data in flight. Without the TCP Window Scale option (negotiated in SYN), rwnd is capped at ~64 KB, severely throttling speed.",
+    "difficulty": "hard",
+    "tags": ["tcp", "window-scaling", "bdp", "intermediate"]
+  },
+  {
+    "question": "If a TCP sender has cwnd = 10 segments, ssthresh = 8 segments, and no packet loss occurs for the next 2 RTTs, what will cwnd be after 2 RTTs?",
+    "options": [
+      "40 segments",
+      "12 segments",
+      "20 segments",
+      "11 segments"
+    ],
+    "answer": 1,
+    "description": "Because cwnd (10) is already above ssthresh (8), TCP is in Congestion Avoidance (AIMD), adding +1 segment per RTT: 10 -> 11 -> 12 segments.",
+    "difficulty": "medium",
+    "tags": ["tcp", "aimd", "calculation", "intermediate"]
+  },
+  {
+    "question": "Which scenario is caused by Flow Control (rwnd) rather than network Congestion Control (cwnd)?",
+    "options": [
+      "An intermediate ISP router drops packets because its queue is full",
+      "A client app freezes on disk I/O and stops reading from its TCP socket, so its OS advertises shrinking rwnd values",
+      "Two downloads compete on a shared Wi-Fi link",
+      "A packet's TTL reaches 0"
+    ],
+    "answer": 1,
+    "description": "When the receiving application stops draining its socket buffer, the receiver's OS shrinks rwnd (Flow Control). Router queue drops affect cwnd (Congestion Control).",
+    "difficulty": "medium",
+    "tags": ["tcp", "flow-control", "congestion-control", "scenario", "intermediate"]
+  },
+  {
+    "question": "Which statement accurately summarizes TCP Flow and Congestion Control?",
+    "options": [
+      "rwnd protects the network, cwnd protects the receiver, and timeouts halve cwnd",
+      "In-flight data is capped at min(rwnd, cwnd); Slow Start doubles cwnd to ssthresh, AIMD adds +1/RTT, 3 Dup ACKs halve cwnd, and Timeouts reset cwnd to 1",
+      "Slow Start adds +1/RTT while AIMD doubles cwnd",
+      "TCP ignores packet loss until the user refreshes the page"
+    ],
+    "answer": 1,
+    "description": "min(rwnd, cwnd) bounds unacknowledged bytes; Slow Start probes exponentially up to ssthresh, AIMD grows linearly, 3 Dup ACKs halve cwnd, and Timeouts reset cwnd to 1.",
+    "difficulty": "easy",
+    "tags": ["tcp", "summary", "intermediate"]
+  }
+]
+
