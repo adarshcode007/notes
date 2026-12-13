@@ -1,10 +1,10 @@
 # Operating Systems — Progress
 
 - **Subject:** Operating Systems (OS)
-- **Current Level:** Beginner
-- **Current Topic:** 4. Threads & Concurrency Basics
-- **Last Session Date:** 2026-12-13
-- **Overall Completion:** 14% (3 / 21 topics)
+- **Current Level:** Intermediate
+- **Current Topic:** 1. Process Creation & IPC
+- **Last Session Date:** 2026-12-14
+- **Overall Completion:** 33% (7 / 21 topics)
 
 ---
 
@@ -18,10 +18,10 @@
 | 1 | What is an Operating System? (Resource Manager, Kernel vs. User Space) | ✅ Done | 3/3 (100%) | — *(theory)* | [notes.md](notes.md#1-what-is-an-operating-system-beginner) |
 | 2 | System Calls & Traps (User/Kernel Mode, Interrupts) | ✅ Done | 4/4 (100% retry) | — | [notes.md](notes.md#2-system-calls--traps-beginner) |
 | 3 | Processes & PCB (Memory Layout, Process States) | ✅ Done | 2.5/3 (83%) | — | [notes.md](notes.md#3-processes--pcb-beginner) |
-| 4 | Threads & Concurrency Basics (Process vs. Thread, Context Switch) | ⬜ Not started | — | — | — |
-| 5 | CPU Scheduling Basics (FCFS, SJF, Round Robin, Metrics) | ⬜ Not started | — | — | — |
-| 6 | Memory Basics (RAM vs. Disk, Contiguous Allocation, Fragmentation) | ⬜ Not started | — | — | — |
-| 7 | File Systems & I/O Basics (Files, Directories, Inodes, Blocking I/O) | ⬜ Not started | — | — | — |
+| 4 | Threads & Concurrency Basics (Process vs. Thread, Context Switch) | ✅ Done | 2/3 (67%) | — | [notes.md](notes.md#4-threads--concurrency-basics-beginner) |
+| 5 | CPU Scheduling Basics (FCFS, SJF, Round Robin, Metrics) | ✅ Done | 3/3 (100%) | — | [notes.md](notes.md#5-cpu-scheduling-basics-beginner) |
+| 6 | Memory Basics (RAM vs. Disk, Contiguous Allocation, Fragmentation) | ✅ Done | 3/3 (100%) | — | [notes.md](notes.md#6-memory-basics-beginner) |
+| 7 | File Systems & I/O Basics (Files, Directories, Inodes, Blocking I/O) | ✅ Done | 2/3 (67%) | — | [notes.md](notes.md#7-file-systems--io-basics-beginner) |
 
 ### Intermediate — "How" it works, trade-offs, standard problems
 > **Exit check:** Can solve typical interview/exam problems; quiz score >= 75%
@@ -58,9 +58,16 @@
 | 2026-12-13 | Beginner #1: What is an Operating System? | 3/3 (100%) | Beginner #2: System Calls & Traps |
 | 2026-12-13 | Beginner #2: System Calls & Traps | 1.5/3 (50%) | Beginner #3: Processes & PCB (revise Q1–Q2 soon) |
 | 2026-12-13 | Beginner #3: Processes & PCB | 2.5/3 (83%) | Beginner #4: Threads & Concurrency Basics |
+| 2026-12-13 | Beginner #4: Threads & Concurrency Basics | 2/3 (67%) | Beginner #5: CPU Scheduling Basics |
+| 2026-12-14 | Beginner #5: CPU Scheduling Basics | 3/3 (100%) | Beginner #6: Memory Basics |
+| 2026-12-14 | Beginner #6: Memory Basics | 3/3 (100%) | Beginner #7: File Systems & I/O Basics |
+| 2026-12-14 | Beginner #7: File Systems & I/O Basics | 2/3 (67%) | Take OS Beginner Exit Quiz (10 Qs, >= 70%) |
+| 2026-12-14 | OS Beginner Exit Quiz (10 Qs) — PASSED | 10/10 (100%) | Start Intermediate #1: Process Creation & IPC |
 
 ---
 
 ## Weak Areas
 - **Syscall mode-switch overhead & Timer Interrupt** (Q1–Q2) — crossing User↔Kernel mode is expensive (why buffering helps), and Timer Interrupts preempt infinite loops.
 - **Process memory layout: Stack vs. Text** (Q4) — Stack = local vars/function calls; Text = compiled code.
+- **Thread private state** (Q5) — Threads share Text/Data/Heap/memory mappings, but each thread keeps its own private **Stack, Registers, and PC**.
+- **Hard links & inode link count** (Q7) — Deleting one hard link decrements the link count; data stays until `link count == 0`.

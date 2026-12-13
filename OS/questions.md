@@ -1,6 +1,6 @@
 # Operating Systems — Question Log
 
-Total: 4 | 🔴 4 | 🟡 0 | 🟢 0
+Total: 7 | 🔴 6 | 🟡 1 | 🟢 0
 
 ---
 
@@ -41,5 +41,35 @@ Total: 4 | 🔴 4 | 🟡 0 | 🟢 0
 - **My answer:** (1) Text, (2) Heap, (3) Stack.
 - **Correct answer:** (1) **Stack** (function frames & local vars — grows down), (2) **Heap** (dynamic `malloc`/`new` — grows up), (3) **Text** (compiled code instructions, read-only).
 - **Why I got it wrong / key insight:** Swapped Stack and Text. Memory trick: **Stack** = call stack / local vars ("Stack Overflow" from recursion); **Text** = the program's code text.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q5 — Threads & Concurrency Basics — Beginner
+- **Date:** 2026-12-13
+- **Why logged:** partial
+- **Question:** In the same process, (1) can Thread 2 see changes Thread 1 makes to a global/Heap variable, and (2) can Thread 2 overwrite Thread 1's local variable `x = 5` inside a function?
+- **My answer:** (1) Yes (shared memory); (2) Yes, because sibling threads share memory and variables.
+- **Correct answer:** (1) **Yes** — Data (globals) and Heap are shared across all threads in the process. (2) **No** (normally) — local variables live on the **Stack**, and **each thread has its own private Stack** (along with its own Registers and Program Counter).
+- **Why I got it wrong / key insight:** Threads share **Text, Data, Heap, Open Files**, NOT the **Stack**! Each thread needs its own Stack so its function calls and local variables don't collide.
+- **Status:** 🟡 Revised once
+- **Revision history:** 2026-12-14 — Correct in Beginner Exit Quiz (shared Text/Data/Heap vs private Stack/Registers/PC)
+
+### Q6 — File Systems & I/O Basics — Beginner
+- **Date:** 2026-12-14
+- **Why logged:** flagged by me
+- **Question:** Why does renaming a 10 GB movie take < 1 ms? Where is the filename stored, and where are file size & permissions stored?
+- **My answer:** Renaming only changes the name in the directory lookup table, not the actual data; filename is in the directory table, while size & permissions are in the inode.
+- **Correct answer:** Renaming only updates the **Directory** (`Filename → Inode #`) entry; the 10 GB of disk blocks don't move. **Filename** lives in the **Directory**; **metadata** (size, permissions, owner, block pointers) lives in the **Inode**.
+- **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* Inodes do NOT store filenames—directories map names to inode numbers.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q7 — File Systems & I/O Basics — Beginner
+- **Date:** 2026-12-14
+- **Why logged:** wrong
+- **Question:** If `notes.txt` and `backup.txt` are hard links pointing to Inode #4821, what happens when you delete `notes.txt`? Can you still read via `backup.txt`?
+- **My answer:** Deleting one file deletes the pointers so we can't read from the other file.
+- **Correct answer:** **No — the data is NOT erased!** Deleting `notes.txt` only removes its directory entry and decrements the inode's **link count** (`2 → 1`). The OS only frees the inode and disk blocks when the **link count reaches `0`**, so `backup.txt` still reads the file normally.
+- **Why I got it wrong / key insight:** Hard links are reference-counted; deleting one name just unlinks that name (`unlink()`), leaving the inode alive until all links are gone.
 - **Status:** 🔴 To revise
 - **Revision history:** *(none yet)*

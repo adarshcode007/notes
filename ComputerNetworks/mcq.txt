@@ -3297,3 +3297,2683 @@
   }
 ]
 
+
+
+---
+# Intermediate #6: HTTP Evolution (HTTP/1.1, HTTP/2, HTTP/3 & QUIC)
+---
+
+[
+  {
+    "question": "HTTP is described as a 'stateless' protocol. How do websites remember that you are logged in across multiple page clicks?",
+    "options": [
+      "HTTP keeps a permanent CPU thread open for every user forever",
+      "The client sends session identifiers (cookies or auth tokens) in HTTP headers with each new request",
+      "The router stores your username in its ARP table",
+      "TCP Sequence Numbers store your login password"
+    ],
+    "answer": 1,
+    "description": "Each HTTP request is independent by design, so applications carry state across requests using Cookies or Authorization headers (like JWTs/session tokens).",
+    "difficulty": "easy",
+    "tags": ["http", "stateless", "cookies", "intermediate"]
+  },
+  {
+    "question": "Which HTTP status code family indicates a client-side error (such as missing auth or a bad URL) versus a server-side error?",
+    "options": [
+      "2xx = client error; 3xx = server error",
+      "4xx = client error (e.g., 401, 404); 5xx = server error (e.g., 500, 502)",
+      "3xx = client error; 4xx = redirect",
+      "1xx = client error; 2xx = server error"
+    ],
+    "answer": 1,
+    "description": "1xx = Informational, 2xx = Success, 3xx = Redirection, 4xx = Client Error, and 5xx = Server Error.",
+    "difficulty": "easy",
+    "tags": ["http", "status-codes", "intermediate"]
+  },
+  {
+    "question": "What do HTTP status codes 301, 401, and 502 mean respectively?",
+    "options": [
+      "301 = Server Error, 401 = Not Found, 502 = Success",
+      "301 = Moved Permanently (Redirect), 401 = Unauthorized (Auth required), 502 = Bad Gateway",
+      "301 = Created, 401 = Forbidden, 502 = Timeout",
+      "301 = Bad Request, 401 = Redirect, 502 = Not Found"
+    ],
+    "answer": 1,
+    "description": "301 instructs the client to redirect permanently to a new URL, 401 indicates missing/invalid authentication, and 502 means a proxy/gateway received an invalid response from an upstream server.",
+    "difficulty": "medium",
+    "tags": ["http", "status-codes", "intermediate"]
+  },
+  {
+    "question": "What major improvement did HTTP/1.1 introduce with 'Keep-Alive' (persistent connections) compared to HTTP/1.0?",
+    "options": [
+      "It encrypted all traffic automatically",
+      "It reused a single TCP connection for multiple sequential HTTP requests instead of paying TCP handshake + slow-start overhead for every single file",
+      "It switched HTTP from TCP to UDP",
+      "It allowed multiplexing 100 streams at the exact same instant"
+    ],
+    "answer": 1,
+    "description": "HTTP/1.0 opened and closed a fresh TCP connection per object. HTTP/1.1's Keep-Alive kept the TCP connection open so subsequent requests skipped the 3-way handshake.",
+    "difficulty": "easy",
+    "tags": ["http1.1", "keep-alive", "tcp", "intermediate"]
+  },
+  {
+    "question": "What is 'HTTP Head-of-Line (HoL) blocking' in HTTP/1.1?",
+    "options": [
+      "A firewall blocking port 80",
+      "Only one request/response can be actively processed at a time per TCP connection, so a slow response at the front stalls every queued request behind it",
+      "DNS taking too long to resolve",
+      "Browsers refusing to cache images"
+    ],
+    "answer": 1,
+    "description": "Because HTTP/1.1 sends responses strictly one after another on a connection, a single slow API or large image blocks all subsequent requests on that same connection.",
+    "difficulty": "medium",
+    "tags": ["http1.1", "head-of-line-blocking", "intermediate"]
+  },
+  {
+    "question": "How did web browsers work around HTTP/1.1's Head-of-Line blocking limitation?",
+    "options": [
+      "By switching automatically to UDP port 53",
+      "By opening multiple parallel TCP connections (typically ~6 per domain) so assets could load concurrently",
+      "By disabling TCP acknowledgments",
+      "By sending all images inside DNS TXT records"
+    ],
+    "answer": 1,
+    "description": "Browsers opened up to ~6 concurrent TCP connections per origin to load HTML, CSS, JS, and images in parallel—at the cost of extra handshakes, TLS setups, and memory.",
+    "difficulty": "easy",
+    "tags": ["http1.1", "parallel-connections", "intermediate"]
+  },
+  {
+    "question": "How did HTTP/2 solve HTTP/1.1's application-layer Head-of-Line blocking?",
+    "options": [
+      "By opening 50 TCP connections per tab",
+      "By introducing Multiplexing: splitting requests/responses into binary frames across independent streams interleaved over a SINGLE TCP connection",
+      "By replacing TCP with ICMP",
+      "By removing HTTP headers completely"
+    ],
+    "answer": 1,
+    "description": "HTTP/2 multiplexes many concurrent streams over one TCP connection, so a slow response on Stream 1 doesn't prevent Stream 3's frames from being sent right away.",
+    "difficulty": "easy",
+    "tags": ["http2", "multiplexing", "intermediate"]
+  },
+  {
+    "question": "Besides multiplexing, what other key efficiency feature did HTTP/2 introduce for headers?",
+    "options": [
+      "Removing the URL from every request",
+      "HPACK header compression, which compresses repetitive headers like Cookies and User-Agent",
+      "Storing all headers in the Ethernet MAC frame",
+      "Sending headers over UDP while sending bodies over TCP"
+    ],
+    "answer": 1,
+    "description": "HTTP/1.1 resent verbose plaintext headers on every request. HTTP/2 uses HPACK (with static/dynamic tables and Huffman coding) to dramatically shrink header overhead.",
+    "difficulty": "medium",
+    "tags": ["http2", "hpack", "compression", "intermediate"]
+  },
+  {
+    "question": "Why does HTTP/2 switch from HTTP/1.1's plaintext format to a binary framing layer?",
+    "options": [
+      "So humans cannot read HTTP/2 even in a debugger",
+      "Binary frames are more compact, faster to parse, less error-prone, and enable interleaving multiple streams cleanly",
+      "Because routers cannot forward ASCII text",
+      "Because TLS only works on binary protocols"
+    ],
+    "answer": 1,
+    "description": "Binary framing gives exact byte lengths and stream IDs per frame, eliminating whitespace/newline parsing ambiguities and making multiplexing straightforward.",
+    "difficulty": "medium",
+    "tags": ["http2", "binary-framing", "intermediate"]
+  },
+  {
+    "question": "Why does HTTP/2 STILL suffer from Head-of-Line (HoL) blocking on lossy networks (like poor Wi-Fi or mobile)?",
+    "options": [
+      "Because HTTP/2 only uses 1 stream at a time",
+      "Because all HTTP/2 streams share a SINGLE underlying TCP connection—if 1 TCP packet is lost, the OS kernel stalls ALL streams until it is retransmitted",
+      "Because HPACK disables multiplexing",
+      "Because HTTP/2 runs on UDP"
+    ],
+    "answer": 1,
+    "description": "TCP sees only a single ordered byte stream. When one TCP packet drops, the receiver's OS holds all subsequent packets in its buffer, stalling every HTTP/2 stream even if those packets belong to other streams.",
+    "difficulty": "medium",
+    "tags": ["http2", "tcp", "head-of-line-blocking", "intermediate"]
+  },
+  {
+    "question": "Which transport protocol does HTTP/3 run on top of?",
+    "options": [
+      "TCP with 6 parallel connections",
+      "QUIC, which runs over UDP (typically port 443) with built-in TLS 1.3",
+      "SCTP over Ethernet",
+      "Raw IP without ports"
+    ],
+    "answer": 1,
+    "description": "HTTP/3 runs over QUIC—a modern, encrypted transport protocol built in user space on top of UDP.",
+    "difficulty": "easy",
+    "tags": ["http3", "quic", "udp", "intermediate"]
+  },
+  {
+    "question": "How does HTTP/3 (QUIC) eliminate TCP's cross-stream Head-of-Line blocking?",
+    "options": [
+      "It never retransmits lost packets",
+      "QUIC manages streams independently—if a packet for Stream A is lost, only Stream A waits for retransmission while Streams B and C deliver immediately",
+      "It uses 6 separate UDP ports per page",
+      "It disables congestion control"
+    ],
+    "answer": 1,
+    "description": "Because QUIC implements stream reliability itself over UDP, packet loss in one stream does not block the delivery of frames belonging to unrelated streams.",
+    "difficulty": "medium",
+    "tags": ["http3", "quic", "head-of-line-blocking", "intermediate"]
+  },
+  {
+    "question": "How is encryption (TLS) handled in HTTP/3 / QUIC compared to HTTP/2 over TCP?",
+    "options": [
+      "HTTP/3 is unencrypted by default",
+      "QUIC integrates TLS 1.3 directly into its transport handshake, encrypting both payload and most transport headers",
+      "HTTP/3 uses WEP instead of TLS",
+      "HTTP/3 runs a separate 3-way TCP handshake before TLS"
+    ],
+    "answer": 1,
+    "description": "In QUIC, TLS 1.3 is mandatory and baked into the single combined handshake, rather than being a separate layer stacked after TCP.",
+    "difficulty": "medium",
+    "tags": ["http3", "quic", "tls1.3", "intermediate"]
+  },
+  {
+    "question": "How many round-trips (RTTs) does QUIC/HTTP/3 typically need to set up a brand-new encrypted connection versus classic TCP + TLS 1.2?",
+    "options": [
+      "QUIC takes 4 RTTs; TCP + TLS 1.2 takes 1 RTT",
+      "QUIC takes 1 RTT (or 0 RTT on repeat visits); TCP + TLS 1.2 typically takes 2–3 RTTs",
+      "Both take exactly 3 RTTs",
+      "QUIC takes 0 RTT even on the very first visit ever"
+    ],
+    "answer": 1,
+    "description": "TCP + TLS 1.2 requires 1 RTT for TCP SYN/SYN-ACK plus 1–2 RTTs for TLS. QUIC combines transport and TLS 1.3 into 1 RTT (and 0-RTT session resumption on repeat connections).",
+    "difficulty": "medium",
+    "tags": ["http3", "quic", "latency", "rtt", "intermediate"]
+  },
+  {
+    "question": "What QUIC feature allows a mobile user's active download or video stream to survive seamlessly when their phone switches from Wi-Fi to 5G cellular?",
+    "options": [
+      "Keep-Alive headers",
+      "Connection Migration using a Connection ID instead of tying the connection strictly to (Src IP, Src Port)",
+      "ARP broadcasting",
+      "HPACK compression"
+    ],
+    "answer": 1,
+    "description": "TCP connections break when your IP changes (Wi-Fi -> 5G) because TCP is tied to the 4-tuple. QUIC identifies connections with a Connection ID, surviving IP/network changes seamlessly.",
+    "difficulty": "hard",
+    "tags": ["quic", "http3", "connection-migration", "intermediate"]
+  },
+  {
+    "question": "Why did engineers build QUIC in user space over UDP rather than upgrading TCP inside operating system kernels?",
+    "options": [
+      "OS kernels cannot run C code",
+      "Updating OS kernels across billions of devices takes years, and middleboxes (firewalls/NATs) often drop unfamiliar TCP options; UDP + user space lets browsers ship updates rapidly",
+      "UDP is the only protocol allowed on port 443",
+      "TCP cannot carry encrypted data"
+    ],
+    "answer": 1,
+    "description": "OS kernel ossification and middlebox interference made evolving TCP painfully slow. Running QUIC in user space over UDP lets apps/browsers deploy protocol improvements via normal app updates.",
+    "difficulty": "hard",
+    "tags": ["quic", "udp", "ossification", "intermediate"]
+  },
+  {
+    "question": "Some corporate or public Wi-Fi firewalls block UDP port 443. What happens when a browser tries to load an HTTP/3-enabled site on such a network?",
+    "options": [
+      "The website fails to load completely",
+      "The browser gracefully falls back to HTTP/2 (or HTTP/1.1) over TCP port 443",
+      "The browser switches to unencrypted HTTP on port 80",
+      "The OS reboots the Wi-Fi card"
+    ],
+    "answer": 1,
+    "description": "Browsers race or fall back gracefully (Happy Eyeballs / Alt-Svc fallback) to HTTP/2 over TCP:443 whenever UDP:443 is blocked or unreachable.",
+    "difficulty": "medium",
+    "tags": ["http3", "http2", "fallback", "firewalls", "intermediate"]
+  },
+  {
+    "question": "You load a webpage with 50 small icons over a slightly lossy Wi-Fi link (2% packet loss). Which HTTP version typically finishes loading fastest and why?",
+    "options": [
+      "HTTP/1.0, because it closes connections immediately",
+      "HTTP/3, because independent QUIC streams avoid TCP HoL blocking and 1-RTT/0-RTT setup reduces handshake latency",
+      "HTTP/1.1 on a single connection, because it has no multiplexing overhead",
+      "All versions perform identically under packet loss"
+    ],
+    "answer": 1,
+    "description": "Under packet loss, HTTP/2's single TCP connection stalls all 50 streams whenever one packet drops. HTTP/3's independent streams keep unaffected icons flowing.",
+    "difficulty": "medium",
+    "tags": ["http3", "http2", "performance", "scenario", "intermediate"]
+  },
+  {
+    "question": "Which HTTP method is defined as 'idempotent' (repeating the exact same request multiple times leaves the server resource in the same state as doing it once)?",
+    "options": [
+      "POST (typically creates a new record each time)",
+      "PUT (replaces the target resource at a known URI with the provided payload)",
+      "CONNECT",
+      "None of the HTTP methods are idempotent"
+    ],
+    "answer": 1,
+    "description": "GET, PUT, and DELETE are idempotent (repeating PUT /users/5 with the same body results in the same state), whereas POST is generally non-idempotent (may create duplicate orders/records).",
+    "difficulty": "hard",
+    "tags": ["http", "methods", "idempotency", "intermediate"]
+  },
+  {
+    "question": "Which timeline accurately summarizes the evolution from HTTP/1.1 to HTTP/2 to HTTP/3?",
+    "options": [
+      "HTTP/1.1 (UDP) -> HTTP/2 (multiplexed UDP) -> HTTP/3 (TCP)",
+      "HTTP/1.1 (Keep-Alive on TCP, HTTP HoL blocking) -> HTTP/2 (1 TCP conn, multiplexing + HPACK, still TCP HoL blocking) -> HTTP/3 (QUIC/UDP, independent streams + built-in TLS 1.3)",
+      "HTTP/1.1 (binary) -> HTTP/2 (plaintext) -> HTTP/3 (no encryption)",
+      "HTTP/1.1 (multiplexed) -> HTTP/2 (6 TCP connections) -> HTTP/3 (ARP)"
+    ],
+    "answer": 1,
+    "description": "HTTP/1.1 added Keep-Alive on TCP; HTTP/2 added binary multiplexing + HPACK on 1 TCP connection; HTTP/3 moved to QUIC over UDP with independent streams and integrated TLS 1.3.",
+    "difficulty": "easy",
+    "tags": ["http1.1", "http2", "http3", "summary", "intermediate"]
+  }
+]
+
+
+---
+# Intermediate #7: DHCP & NAT in Detail (DORA, PAT, Port Forwarding, IPv6 Intro)
+---
+
+[
+  {
+    "question": "Which four essential network configuration parameters does a DHCP server typically provide to a client?",
+    "options": [
+      "MAC address, Browser version, SSH key, and TLS certificate",
+      "IP address, Subnet Mask, Default Gateway, and DNS Server",
+      "Public IP, Port 443, BGP ASN, and TTL",
+      "Hostname, Wi-Fi password, ARP cache, and MTU only"
+    ],
+    "answer": 1,
+    "description": "DHCP automatically leases an IP address along with the Subnet Mask, Default Gateway (router IP), and DNS Server(s) so the device can immediately reach both the LAN and the Internet.",
+    "difficulty": "easy",
+    "tags": ["dhcp", "configuration", "intermediate"]
+  },
+  {
+    "question": "Which transport protocol and port numbers does IPv4 DHCP use?",
+    "options": [
+      "TCP: client port 80, server port 443",
+      "UDP: client port 68, server port 67",
+      "UDP: client port 53, server port 53",
+      "ICMP echo messages (no ports)"
+    ],
+    "answer": 1,
+    "description": "DHCP runs over UDP (connectionless, supports broadcasts) with the server listening on port 67 and the client receiving on port 68.",
+    "difficulty": "medium",
+    "tags": ["dhcp", "udp", "ports", "intermediate"]
+  },
+  {
+    "question": "What does the acronym DORA stand for in the DHCP IP-leasing process, in exact chronological order?",
+    "options": [
+      "Detect, Open, Route, Accept",
+      "Discover, Offer, Request, Acknowledge",
+      "Download, Organize, Reply, Assign",
+      "Discover, Order, Release, Acknowledge"
+    ],
+    "answer": 1,
+    "description": "DHCP follows 4 steps: 1. Discover (client), 2. Offer (server), 3. Request (client), 4. Acknowledge (server).",
+    "difficulty": "easy",
+    "tags": ["dhcp", "dora", "intermediate"]
+  },
+  {
+    "question": "Why does a newly connected laptop send its initial DHCP Discover packet as a Broadcast (255.255.255.255) from source IP 0.0.0.0?",
+    "options": [
+      "Because it wants to share its files with everyone on the LAN",
+      "Because the laptop does not yet have an IP address or know the DHCP server's IP address",
+      "Because DHCP servers block unicast packets",
+      "To clear the switch's MAC table"
+    ],
+    "answer": 1,
+    "description": "Before DHCP completes, the client has no IP (uses 0.0.0.0) and doesn't know where the DHCP server is, so it broadcasts Discover to reach any listening DHCP server on the LAN.",
+    "difficulty": "easy",
+    "tags": ["dhcp", "dora", "broadcast", "intermediate"]
+  },
+  {
+    "question": "In step 3 of DORA (DHCP Request), why does the client STILL send it as a Broadcast even after receiving a DHCP Offer from a server?",
+    "options": [
+      "Because the client forgot the server's IP",
+      "So ALL DHCP servers on the LAN see which offer the client accepted and can release any unchosen offers back to their pools",
+      "Because routers drop unicast DHCP packets",
+      "To ask DNS for permission"
+    ],
+    "answer": 1,
+    "description": "Multiple DHCP servers might respond with Offers. Broadcasting the DHCP Request informs the chosen server to finalize the lease and tells other DHCP servers to withdraw their unused offers.",
+    "difficulty": "medium",
+    "tags": ["dhcp", "dora", "broadcast", "intermediate"]
+  },
+  {
+    "question": "Why does DHCP assign IP addresses as temporary 'leases' (e.g., 24 hours) rather than permanently?",
+    "options": [
+      "So devices must change their MAC address every day",
+      "So IP addresses of devices that leave the network (like coffee-shop phones) expire and can be recycled for new devices",
+      "Because IPv4 addresses decay in RAM",
+      "To force browsers to clear cookies"
+    ],
+    "answer": 1,
+    "description": "Leasing ensures unused IPs return to the pool automatically when devices disconnect, while active devices renew their lease (typically at 50% of lease time) to keep the same IP.",
+    "difficulty": "easy",
+    "tags": ["dhcp", "lease", "intermediate"]
+  },
+  {
+    "question": "A Windows or macOS laptop is plugged into an isolated switch with NO DHCP server (and no static IP configured). What IP range does it auto-assign itself?",
+    "options": [
+      "127.0.0.1",
+      "169.254.0.0/16 (APIPA / Link-Local IPv4)",
+      "8.8.8.0/24",
+      "192.168.1.1"
+    ],
+    "answer": 1,
+    "description": "When DHCP times out with no response, OSes fall back to APIPA (169.254.x.x), allowing basic link-local communication on that switch, though it cannot route to the Internet.",
+    "difficulty": "hard",
+    "tags": ["dhcp", "apipa", "troubleshooting", "intermediate"]
+  },
+  {
+    "question": "In a large enterprise with 20 separate VLANs/subnets and one central DHCP server, why doesn't a client's DHCP Discover broadcast reach the central server by default—and what solves it?",
+    "options": [
+      "Switches block broadcasts; a Hub solves it",
+      "Routers do not forward Layer 2/3 broadcasts across subnets; a DHCP Relay Agent on the router forwards the request as unicast to the central DHCP server",
+      "DHCP only works on /8 networks",
+      "DNS forwards DHCP Discover packets"
+    ],
+    "answer": 1,
+    "description": "Broadcasts stop at router boundaries. Configuring a DHCP Relay (ip helper-address) on the subnet's router wraps the client's Discover into a unicast packet sent to the central DHCP server.",
+    "difficulty": "hard",
+    "tags": ["dhcp", "dhcp-relay", "routing", "intermediate"]
+  },
+  {
+    "question": "What does PAT (Port Address Translation)—the type of NAT used in home routers—actually translate?",
+    "options": [
+      "Only the MAC address",
+      "Both the Private Source IP AND the Source Port into (Public IP : Unique External Port)",
+      "Only the Destination IP",
+      "Domain names into IPv6 addresses"
+    ],
+    "answer": 1,
+    "description": "Standard 1-to-1 NAT would need one public IP per device. PAT translates both IP and Port so hundreds of LAN devices can share a single public IP simultaneously.",
+    "difficulty": "easy",
+    "tags": ["pat", "nat", "intermediate"]
+  },
+  {
+    "question": "Laptop A (192.168.1.5) and Laptop B (192.168.1.6) both happen to pick ephemeral source port 51000 when connecting to 93.184.216.34:443 at the same time. How does PAT prevent a collision?",
+    "options": [
+      "It drops Laptop B's connection",
+      "The router rewrites their source ports to two distinct external ports (e.g., 203.0.113.10:40001 and :40002) and tracks both in its PAT table",
+      "It forces Laptop B to use UDP",
+      "It assigns Laptop B a second public IP automatically"
+    ],
+    "answer": 1,
+    "description": "PAT dynamically allocates unique external source ports on the router's public IP and maps each back to the right internal IP:port in the NAT/PAT table.",
+    "difficulty": "medium",
+    "tags": ["pat", "nat", "ports", "scenario", "intermediate"]
+  },
+  {
+    "question": "Why does a home NAT/PAT router automatically drop unsolicited INCOMING connections from the Internet?",
+    "options": [
+      "Because home routers cannot receive TCP SYN packets",
+      "Because no matching entry exists in the PAT table, so the router has no way to know which internal LAN device should receive the packet",
+      "Because all incoming packets have TTL = 0",
+      "Because PAT only allows HTTP port 80"
+    ],
+    "answer": 1,
+    "description": "PAT entries are created dynamically on *outbound* traffic. For an unsolicited inbound packet, the router checks its PAT table, finds no match, and discards it.",
+    "difficulty": "medium",
+    "tags": ["pat", "nat", "security", "intermediate"]
+  },
+  {
+    "question": "You host a game server on your LAN PC (192.168.1.20:25565) and want friends on the Internet to connect. What router feature do you configure?",
+    "options": [
+      "DHCP Discover",
+      "Port Forwarding (a static NAT rule mapping Public IP:25565 -> 192.168.1.20:25565)",
+      "Loopback 127.0.0.1",
+      "OSPF"
+    ],
+    "answer": 1,
+    "description": "Port Forwarding adds a permanent static entry in the router's NAT table so unsolicited traffic arriving on external port 25565 is forwarded to 192.168.1.20:25565.",
+    "difficulty": "easy",
+    "tags": ["port-forwarding", "nat", "scenario", "intermediate"]
+  },
+  {
+    "question": "You configure Port Forwarding on your home router, but friends still can't reach your server because your ISP's WAN IP on your router starts with 100.64.x.x (CGNAT). Why does this happen?",
+    "options": [
+      "Port forwarding only works on port 80",
+      "Your ISP is using Carrier-Grade NAT (CGNAT), meaning your home router sits behind another ISP-level NAT and doesn't have its own public IPv4 address",
+      "100.64.x.x is a loopback address",
+      "CGNAT disables TCP"
+    ],
+    "answer": 1,
+    "description": "With CGNAT (100.64.0.0/10), multiple customers share one ISP public IPv4. Since you don't control the ISP's NAT router, unsolicited inbound traffic never reaches your home router.",
+    "difficulty": "hard",
+    "tags": ["cgnat", "nat", "port-forwarding", "troubleshooting", "intermediate"]
+  },
+  {
+    "question": "How many bits long is an IPv6 address, and roughly how many addresses does it provide?",
+    "options": [
+      "64 bits (~18 quintillion)",
+      "128 bits (~3.4 × 10^38 or ~340 undecillion)",
+      "48 bits (~281 trillion)",
+      "256 bits"
+    ],
+    "answer": 1,
+    "description": "IPv6 uses 128-bit addresses (four times the bit length of IPv4's 32 bits), providing 2^128 ≈ 340 undecillion unique addresses.",
+    "difficulty": "easy",
+    "tags": ["ipv6", "address-space", "intermediate"]
+  },
+  {
+    "question": "What is the shortest valid compressed form of the IPv6 address 2001:0db8:0000:0000:0000:0000:0000:0001?",
+    "options": [
+      "2001:db8:0:0:0:0:0:1",
+      "2001:db8::1",
+      "2001::db8::1",
+      "2001:db8:1"
+    ],
+    "answer": 1,
+    "description": "IPv6 compression omits leading zeros in each group (0db8 -> db8, 0001 -> 1) and replaces the longest run of all-zero groups once with '::', giving 2001:db8::1.",
+    "difficulty": "medium",
+    "tags": ["ipv6", "notation", "intermediate"]
+  },
+  {
+    "question": "Why is the IPv6 notation 2001::db8::1 INVALID?",
+    "options": [
+      "Because 'db8' contains invalid hex letters",
+      "Because the '::' zero-compression shortcut can only be used ONCE per IPv6 address; using it twice makes it ambiguous how many zero groups each '::' represents",
+      "Because IPv6 addresses cannot end in 1",
+      "Because IPv6 uses dots instead of colons"
+    ],
+    "answer": 1,
+    "description": "If '::' appeared twice, a parser wouldn't know how many 16-bit zero blocks belong to the first '::' versus the second. Therefore, '::' is permitted at most once.",
+    "difficulty": "medium",
+    "tags": ["ipv6", "notation", "intermediate"]
+  },
+  {
+    "question": "How does IPv6 affect the need for NAT?",
+    "options": [
+      "IPv6 requires double NAT on every router",
+      "IPv6's huge 128-bit address space lets every device have a globally unique public IP, removing the need for NAT (while firewalls still block unwanted inbound traffic)",
+      "IPv6 uses PAT with 32-bit ports",
+      "IPv6 only allows private IPs"
+    ],
+    "answer": 1,
+    "description": "NAT was a workaround for IPv4 scarcity. IPv6 restores end-to-end global addressing without NAT, while stateful firewalls still provide the security of blocking unsolicited inbound connections.",
+    "difficulty": "easy",
+    "tags": ["ipv6", "nat", "intermediate"]
+  },
+  {
+    "question": "What is the IPv6 equivalent of IPv4's loopback address (127.0.0.1)?",
+    "options": [
+      "0.0.0.0",
+      "::1",
+      "fe80::1",
+      "ff02::1"
+    ],
+    "answer": 1,
+    "description": "In IPv6, ::1 (0000:0000:0000:0000:0000:0000:0000:0001) is the loopback address representing localhost.",
+    "difficulty": "medium",
+    "tags": ["ipv6", "loopback", "intermediate"]
+  },
+  {
+    "question": "A misconception says: 'Without NAT, IPv6 is insecure because every device has a public IP.' Why is that inaccurate?",
+    "options": [
+      "Because IPv6 encrypts all cables automatically",
+      "Because NAT is an address-translation hack, not a firewall; a stateful IPv6 firewall on your router still blocks unsolicited inbound connections just like NAT's side effect did",
+      "Because IPv6 addresses cannot be reached from the Internet",
+      "Because IPv6 only works on localhost"
+    ],
+    "answer": 1,
+    "description": "A home IPv6 router includes a stateful firewall that allows outbound-initiated flows and drops unsolicited inbound traffic—providing the same protection without breaking end-to-end addressing.",
+    "difficulty": "hard",
+    "tags": ["ipv6", "nat", "security", "firewalls", "intermediate"]
+  },
+  {
+    "question": "Which summary best connects DHCP, PAT, Port Forwarding, and IPv6?",
+    "options": [
+      "DHCP assigns MACs, PAT encrypts DNS, and IPv6 uses 32-bit addresses",
+      "DHCP uses UDP DORA broadcasts to lease IP/mask/gateway/DNS; PAT shares one public IPv4 via unique ports; Port Forwarding opens static inbound rules; IPv6 (128-bit) eliminates NAT",
+      "DORA runs over TCP port 443 and IPv6 requires PAT",
+      "Port forwarding is used to assign local DHCP leases"
+    ],
+    "answer": 1,
+    "description": "DHCP automates LAN IP setup via DORA, PAT multiplexes private IPv4 hosts behind one public IP, Port Forwarding exposes internal services through NAT, and IPv6 removes IPv4 scarcity.",
+    "difficulty": "easy",
+    "tags": ["dhcp", "nat", "pat", "ipv6", "summary", "intermediate"]
+  }
+]
+
+
+---
+# Intermediate #8: Network Security Basics (TLS Handshake, Certificates, Firewalls)
+---
+
+[
+  {
+    "question": "What is the fundamental difference between Symmetric and Asymmetric encryption?",
+    "options": [
+      "Symmetric uses two keys; Asymmetric uses one key",
+      "Symmetric uses 1 shared secret key to encrypt and decrypt; Asymmetric uses a mathematically linked Public + Private key pair",
+      "Symmetric only works on IPv6; Asymmetric only works on IPv4",
+      "Asymmetric is 1,000x faster than Symmetric"
+    ],
+    "answer": 1,
+    "description": "Symmetric crypto (like AES) uses the exact same shared key on both sides, while Asymmetric crypto (like RSA or ECDHE) uses a Public key and a Private key.",
+    "difficulty": "easy",
+    "tags": ["encryption", "symmetric", "asymmetric", "intermediate"]
+  },
+  {
+    "question": "Why does TLS use BOTH Asymmetric and Symmetric encryption instead of using only one?",
+    "options": [
+      "Asymmetric crypto is needed in the handshake to verify identity and safely agree on a key over an untrusted network; Symmetric (AES) is 100x–1,000x faster for bulk data",
+      "Symmetric crypto cannot encrypt text files",
+      "Asymmetric crypto is used for bulk data while Symmetric is used for the handshake",
+      "Browsers require two passwords for every website"
+    ],
+    "answer": 0,
+    "description": "Asymmetric crypto solves the chicken-and-egg problem of agreeing on a secret key in public, then hands off to fast Symmetric AES encryption for the actual HTTP traffic.",
+    "difficulty": "easy",
+    "tags": ["tls", "symmetric", "asymmetric", "intermediate"]
+  },
+  {
+    "question": "When you download a 2 GB file over HTTPS, which encryption method is actually encrypting the 2 GB of file bytes?",
+    "options": [
+      "RSA asymmetric encryption with the server's public key",
+      "Symmetric encryption (such as AES-GCM or ChaCha20) using the negotiated session key",
+      "SHA-256 hashing",
+      "HTTP Basic Auth"
+    ],
+    "answer": 1,
+    "description": "Asymmetric encryption is far too slow for bulk data; once the TLS handshake finishes, every HTTP header and body byte is encrypted with the fast symmetric session key.",
+    "difficulty": "easy",
+    "tags": ["tls", "https", "aes", "intermediate"]
+  },
+  {
+    "question": "What does a TLS Certificate bind together, and who digitally signs it?",
+    "options": [
+      "An IP address and a MAC address, signed by your router",
+      "A domain name (e.g., bank.com) and its Public Key, digitally signed by a trusted Certificate Authority (CA)",
+      "A username and password, signed by the browser",
+      "A TCP port and a UDP port, signed by DNS"
+    ],
+    "answer": 1,
+    "description": "A TLS certificate proves that a specific Public Key belongs to a specific domain name, vouched for by a trusted Certificate Authority's digital signature.",
+    "difficulty": "easy",
+    "tags": ["tls", "certificates", "ca", "intermediate"]
+  },
+  {
+    "question": "How does your browser know whether to trust a website's TLS certificate?",
+    "options": [
+      "It calls the website's customer support",
+      "Browsers/OSes ship with a built-in store of trusted Root CA certificates and verify the signature chain up to one of those Root CAs",
+      "It checks if the server's IP address is even",
+      "It trusts any certificate that is at least 2048 bits long"
+    ],
+    "answer": 1,
+    "description": "Your OS/browser includes pre-installed trusted Root CAs. If a site's cert chains back to a trusted Root CA and matches the domain, the browser trusts it; self-signed or unknown certs trigger warnings.",
+    "difficulty": "easy",
+    "tags": ["tls", "certificates", "root-ca", "intermediate"]
+  },
+  {
+    "question": "An attacker on coffee-shop Wi-Fi intercepts your connection to https://bank.com and presents their own self-signed certificate for 'bank.com'. What happens?",
+    "options": [
+      "Your browser silently accepts it and sends your password",
+      "Your browser's CA signature check fails because the attacker's cert isn't signed by a trusted Root CA, so it blocks the connection with a security warning",
+      "The router deletes the attacker's MAC address",
+      "TLS automatically switches to plaintext HTTP"
+    ],
+    "answer": 1,
+    "description": "Because the attacker lacks a valid CA-signed certificate for bank.com (and bank.com's private key), the browser detects the forgery immediately and refuses to proceed.",
+    "difficulty": "medium",
+    "tags": ["tls", "mitm", "certificates", "scenario", "intermediate"]
+  },
+  {
+    "question": "During a TLS handshake, why must the server sign a handshake message with its Private Key (CertificateVerify) in addition to sending its Certificate?",
+    "options": [
+      "To compress the HTML page",
+      "Because certificates are public—signing proves the server actually owns the matching Private Key and isn't just replaying someone else's public certificate",
+      "To open TCP port 443",
+      "To update the client's DNS cache"
+    ],
+    "answer": 1,
+    "description": "Anyone can copy a site's public certificate. Proving possession of the corresponding Private Key prevents an attacker from impersonating a server by replaying its public cert.",
+    "difficulty": "hard",
+    "tags": ["tls", "private-key", "authentication", "intermediate"]
+  },
+  {
+    "question": "How many round-trips (RTTs) does a standard TLS 1.3 handshake take before encrypted HTTP data can be sent?",
+    "options": [
+      "0 RTT on every first-time connection",
+      "1 RTT (ClientHello + key share -> ServerHello + Cert + key share)",
+      "3 RTTs",
+      "5 RTTs"
+    ],
+    "answer": 1,
+    "description": "TLS 1.3 streamlined the handshake by sending key-share parameters right inside ClientHello, completing key agreement and authentication in a single 1-RTT.",
+    "difficulty": "medium",
+    "tags": ["tls1.3", "handshake", "rtt", "intermediate"]
+  },
+  {
+    "question": "What does Perfect Forward Secrecy (PFS), provided by ephemeral key exchange (ECDHE) in TLS 1.3, guarantee?",
+    "options": [
+      "Passwords never expire",
+      "Even if an attacker records encrypted traffic today and steals the server's long-term Private Key years later, they still cannot decrypt past sessions",
+      "TLS certificates never need renewal",
+      "Firewalls cannot drop packets"
+    ],
+    "answer": 1,
+    "description": "With ephemeral Diffie-Hellman (ECDHE), each session generates fresh temporary keys that are discarded afterward, so compromising the server's identity key later does not unlock past recordings.",
+    "difficulty": "hard",
+    "tags": ["tls", "forward-secrecy", "ecdhe", "intermediate"]
+  },
+  {
+    "question": "What is the purpose of the SNI (Server Name Indication) extension sent in the TLS ClientHello?",
+    "options": [
+      "To encrypt the user's IP address",
+      "To tell a server hosting multiple HTTPS domains on one IP which specific hostname's certificate to present",
+      "To specify the TCP window size",
+      "To replace DNS lookups"
+    ],
+    "answer": 1,
+    "description": "When one load balancer or server IP hosts dozens of websites, SNI lets the client announce the target hostname early in ClientHello so the server picks the right TLS certificate.",
+    "difficulty": "hard",
+    "tags": ["tls", "sni", "intermediate"]
+  },
+  {
+    "question": "What are the three core security properties that HTTPS / TLS provides?",
+    "options": [
+      "Availability, Compression, and Caching",
+      "Confidentiality (encryption), Integrity (tamper detection), and Authentication (verifying server identity)",
+      "Routing, Switching, and Subnetting",
+      "DDoS immunity, Antivirus scanning, and NAT"
+    ],
+    "answer": 1,
+    "description": "TLS ensures snoops cannot read data (Confidentiality), attackers cannot alter bytes undetected (Integrity via AEAD), and you're talking to the real domain (Authentication via certs).",
+    "difficulty": "easy",
+    "tags": ["tls", "security-properties", "intermediate"]
+  },
+  {
+    "question": "How does a Stateless Firewall (Packet Filter) evaluate network traffic?",
+    "options": [
+      "It tracks every active TCP connection in a state table",
+      "It inspects each packet independently in isolation (Source/Dest IP, Port, Protocol) against static Allow/Deny rules",
+      "It decrypts HTTPS payloads and scans for SQL injection",
+      "It learns MAC addresses like a switch"
+    ],
+    "answer": 1,
+    "description": "A stateless packet filter has no memory of previous packets; every packet is judged solely on its own Layer 3/4 header fields.",
+    "difficulty": "easy",
+    "tags": ["firewall", "stateless", "intermediate"]
+  },
+  {
+    "question": "How does a Stateful Firewall improve upon a Stateless Firewall?",
+    "options": [
+      "It blocks all outgoing connections by default",
+      "It tracks active connections in a state table, automatically allowing inbound return packets for your outbound requests while dropping unsolicited inbound traffic",
+      "It assigns IP addresses via DHCP",
+      "It eliminates the need for TLS"
+    ],
+    "answer": 1,
+    "description": "By remembering outbound flows (e.g., your laptop -> 93.184.216.34:443), a stateful firewall lets legitimate replies back in without opening wide inbound holes to strangers.",
+    "difficulty": "easy",
+    "tags": ["firewall", "stateful", "intermediate"]
+  },
+  {
+    "question": "You configure a Stateful Firewall to allow outbound TCP port 443 from your LAN, and deny all unsolicited inbound traffic. Do you need a separate rule allowing inbound packets back to your browser's ephemeral port?",
+    "options": [
+      "Yes, you must open ports 1024–65535 inbound to everyone",
+      "No—the stateful firewall sees the outbound SYN, tracks the connection, and automatically permits matching return traffic",
+      "Yes, unless you use HTTP instead of HTTPS",
+      "Only on UDP"
+    ],
+    "answer": 1,
+    "description": "Tracking established/related return traffic is the defining feature of a stateful firewall—unlike a stateless ACL where you'd have to allow ephemeral destination ports inbound.",
+    "difficulty": "medium",
+    "tags": ["firewall", "stateful", "scenario", "intermediate"]
+  },
+  {
+    "question": "How does a Web Application Firewall (WAF) differ from a traditional Layer 3/4 Network Firewall?",
+    "options": [
+      "A WAF operates at Layer 2 using MAC addresses",
+      "A WAF operates at Layer 7 (HTTP/HTTPS) to inspect request payloads, URLs, and headers for attacks like SQL Injection and XSS",
+      "A WAF only blocks ping (ICMP)",
+      "A WAF replaces DNS servers"
+    ],
+    "answer": 1,
+    "description": "An L3/L4 firewall only sees IPs and ports (it allows port 443 traffic to your web app). A WAF inspects the decrypted L7 HTTP request to catch malicious payloads.",
+    "difficulty": "medium",
+    "tags": ["waf", "firewall", "layer7", "intermediate"]
+  },
+  {
+    "question": "What is the key operational difference between an IDS (Intrusion Detection System) and an IPS (Intrusion Prevention System)?",
+    "options": [
+      "IDS is for LANs; IPS is for WANs",
+      "IDS passively monitors traffic and raises alerts; IPS sits inline in the traffic path and actively blocks/drops malicious packets",
+      "IDS encrypts packets; IPS decrypts them",
+      "There is no difference"
+    ],
+    "answer": 1,
+    "description": "An IDS observes a copy of traffic and logs/alerts on threats, whereas an IPS sits inline and can drop packets or reset connections in real time.",
+    "difficulty": "medium",
+    "tags": ["ids", "ips", "security", "intermediate"]
+  },
+  {
+    "question": "If you already use HTTPS for websites, what extra privacy benefit does a VPN provide on untrusted public Wi-Fi?",
+    "options": [
+      "It makes HTTPS sites load with zero RTT",
+      "It encrypts ALL traffic (including DNS lookups and which destination IPs/domains you visit) in a tunnel to the VPN server, hiding them from the local Wi-Fi operator",
+      "It guarantees websites cannot track cookies",
+      "It replaces your laptop's MAC address on the website's server"
+    ],
+    "answer": 1,
+    "description": "With HTTPS alone, a local Wi-Fi snoop can still see which domains/IPs you connect to via DNS/SNI. A VPN wraps everything into one encrypted tunnel to the VPN server.",
+    "difficulty": "medium",
+    "tags": ["vpn", "https", "privacy", "intermediate"]
+  },
+  {
+    "question": "What happens if an expired TLS certificate is presented by a website?",
+    "options": [
+      "The server automatically switches to UDP",
+      "The browser warns the user and blocks automatic loading because certificate validity dates are enforced to limit exposure from old/compromised keys",
+      "The router renews the certificate automatically",
+      "TLS falls back to plaintext HTTP silently"
+    ],
+    "answer": 1,
+    "description": "Certificates carry 'Not Before' and 'Not After' timestamps. Browsers reject expired certificates to ensure sites rotate keys and CAs re-verify ownership.",
+    "difficulty": "easy",
+    "tags": ["tls", "certificates", "intermediate"]
+  },
+  {
+    "question": "Which firewall rule order would accidentally block ALL web traffic even though an 'Allow 443' rule exists?",
+    "options": [
+      "Rule 1: Allow TCP 443 -> Rule 2: Deny Any",
+      "Rule 1: Deny Any -> Rule 2: Allow TCP 443 (because firewalls evaluate rules top-down and stop at the first match)",
+      "Allowing outbound 443 on a stateful firewall",
+      "Blocking ICMP while allowing TCP 443"
+    ],
+    "answer": 1,
+    "description": "Firewalls process ACLs top-to-bottom on a first-match basis. Placing 'Deny Any' above 'Allow TCP 443' drops everything before reaching the allow rule.",
+    "difficulty": "medium",
+    "tags": ["firewall", "acl", "troubleshooting", "intermediate"]
+  },
+  {
+    "question": "Which summary best captures TLS and Firewalls together?",
+    "options": [
+      "TLS uses symmetric crypto for the handshake and asymmetric for bulk data; stateless firewalls track connections",
+      "TLS uses asymmetric crypto + CA-signed certs in a 1-RTT handshake to agree on a fast symmetric AES key; stateful firewalls track connections to permit replies while blocking unsolicited inbound traffic",
+      "Firewalls encrypt HTTP payloads while TLS blocks ports",
+      "Root CAs are stored on routers to speed up ARP"
+    ],
+    "answer": 1,
+    "description": "TLS combines CA-verified asymmetric key exchange with fast symmetric bulk encryption, while stateful firewalls protect hosts by tracking connection state.",
+    "difficulty": "easy",
+    "tags": ["tls", "firewall", "summary", "intermediate"]
+  }
+]
+
+
+---
+# Advanced #1: Socket I/O Models (Blocking, Non-blocking, select/poll/epoll)
+---
+
+[
+  {
+    "question": "What does the classic 'C10K problem' in systems and network programming refer to?",
+    "options": [
+      "Sending packets larger than 10 KB over Ethernet",
+      "Designing a single server to handle 10,000+ concurrent client connections efficiently without exhausting RAM or CPU",
+      "Routing across 10,000 ASNs in BGP",
+      "Compressing 10,000 HTTP headers with HPACK"
+    ],
+    "answer": 1,
+    "description": "Coined by Dan Kegel, C10K describes the challenge of scaling a single server to 10,000+ simultaneous sockets—where naive 1-thread-per-client blocking models collapse.",
+    "difficulty": "easy",
+    "tags": ["c10k", "socket-io", "advanced"]
+  },
+  {
+    "question": "Why does the traditional 'Blocking I/O with 1 thread per client' model fail at 10,000+ concurrent connections?",
+    "options": [
+      "Blocking sockets cannot use TCP port 443",
+      "Spawning 10,000+ OS threads wastes gigabytes of stack memory and causes heavy OS scheduler context-switching overhead",
+      "Operating systems only allow 64 TCP connections total",
+      "Blocking recv() drops incoming packets"
+    ],
+    "answer": 1,
+    "description": "Each OS thread reserves stack space (often MBs) and kernel structures; context-switching among thousands of mostly-idle threads thrashes CPU caches and memory.",
+    "difficulty": "easy",
+    "tags": ["blocking-io", "threads", "c10k", "advanced"]
+  },
+  {
+    "question": "What happens when you call recv() on a Non-Blocking socket (O_NONBLOCK) and no data has arrived yet?",
+    "options": [
+      "The thread sleeps until a packet arrives",
+      "The call returns immediately with an error code (EWOULDBLOCK / EAGAIN) instead of suspending the thread",
+      "The OS closes the socket with FIN",
+      "The OS sends an ICMP Time Exceeded packet"
+    ],
+    "answer": 1,
+    "description": "A non-blocking socket never puts the calling thread to sleep; if the kernel receive buffer is empty, recv() returns immediately with EWOULDBLOCK/EAGAIN.",
+    "difficulty": "easy",
+    "tags": ["non-blocking-io", "ewouldblock", "advanced"]
+  },
+  {
+    "question": "Why is naive Non-Blocking busy-polling (a tight while-loop calling recv() across 10,000 sockets) a terrible server design?",
+    "options": [
+      "It loses packets on localhost",
+      "It burns 100% CPU continuously making syscalls on thousands of idle sockets that have no data",
+      "It only works on UDP",
+      "It exceeds the 1,024 file descriptor limit"
+    ],
+    "answer": 1,
+    "description": "Spinning in a tight user-space loop checking thousands of idle sockets wastes all CPU cores on fruitless syscalls instead of letting the thread sleep until data arrives.",
+    "difficulty": "easy",
+    "tags": ["non-blocking-io", "busy-polling", "advanced"]
+  },
+  {
+    "question": "How does I/O Multiplexing (an event loop using select, poll, or epoll) solve both the thread-overhead problem and the busy-polling CPU problem?",
+    "options": [
+      "It spawns 10,000 processes instead of threads",
+      "A single thread sleeps inside the kernel and wakes up ONLY when at least one monitored socket is ready for reading or writing",
+      "It disables TCP handshakes",
+      "It moves the HTTP server into the NIC hardware"
+    ],
+    "answer": 1,
+    "description": "I/O multiplexing lets one thread monitor thousands of sockets, sleeping with ~0% CPU when all are idle and waking immediately when any socket becomes ready.",
+    "difficulty": "easy",
+    "tags": ["io-multiplexing", "event-loop", "advanced"]
+  },
+  {
+    "question": "Which three limitations make select() unsuitable for modern high-concurrency servers?",
+    "options": [
+      "Only works on UDP, requires root, and has no timeout",
+      "Hard cap on file descriptors (~1,024 FD_SETSIZE), O(N) linear scan per wakeup, and copying the entire FD bitmask between user space and kernel on every call",
+      "Only works on Windows, uses 1 thread per socket, and encrypts FDs",
+      "Cannot monitor listening sockets"
+    ],
+    "answer": 1,
+    "description": "select() caps FDs at FD_SETSIZE (typically 1024), forces the kernel and app to scan all N FDs linearly on every wakeup, and re-copies the FD sets on every syscall.",
+    "difficulty": "medium",
+    "tags": ["select", "io-multiplexing", "limitations", "advanced"]
+  },
+  {
+    "question": "What limitation of select() does poll() fix, and what O(N) bottleneck does poll() still keep?",
+    "options": [
+      "poll() fixes O(N) scanning, but keeps the 1,024 FD limit",
+      "poll() removes the ~1,024 FD limit using a dynamic pollfd array, but still scans all N sockets linearly (O(N)) and copies the array on every call",
+      "poll() runs in O(1) per event like epoll",
+      "poll() only works for disk files"
+    ],
+    "answer": 1,
+    "description": "poll() uses a caller-sized array of pollfd structs so you can pass >1,024 sockets, but the kernel still walks all N entries on every wakeup and you still scan them in user space.",
+    "difficulty": "medium",
+    "tags": ["poll", "select", "complexity", "advanced"]
+  },
+  {
+    "question": "How does Linux epoll (and macOS kqueue) achieve O(ready) scalability instead of O(N)?",
+    "options": [
+      "By banning idle connections after 1 second",
+      "The kernel stores the registered socket list once (via epoll_ctl) and epoll_wait() returns ONLY the subset of sockets that actually have ready events",
+      "By compressing TCP headers with HPACK",
+      "By polling sockets from a separate Python thread"
+    ],
+    "answer": 1,
+    "description": "With epoll, you register FDs once in kernel space (epoll_ctl). When NIC interrupts arrive, the kernel appends ready FDs to a ready list, so epoll_wait() only iterates over active sockets.",
+    "difficulty": "medium",
+    "tags": ["epoll", "kqueue", "complexity", "advanced"]
+  },
+  {
+    "question": "Suppose 100,000 WebSocket clients are connected to a chat server, and only 5 clients send a message in the current millisecond. Roughly how many FDs must poll() inspect vs. epoll_wait()?",
+    "options": [
+      "poll(): 5 FDs; epoll_wait(): 100,000 FDs",
+      "poll(): all 100,000 FDs; epoll_wait(): only the 5 ready FDs",
+      "Both inspect 5 FDs",
+      "Both inspect 100,000 FDs"
+    ],
+    "answer": 1,
+    "description": "poll() scales with total connections N (100,000), whereas epoll_wait() scales with active events k (5)—making epoll ideal for large numbers of mostly-idle connections.",
+    "difficulty": "medium",
+    "tags": ["epoll", "poll", "c10k", "scenario", "advanced"]
+  },
+  {
+    "question": "Which set of real-world high-concurrency systems relies on epoll / kqueue / IOCP event loops?",
+    "options": [
+      "ARP and ICMP",
+      "Nginx, Redis, Node.js (libuv), and Go's runtime netpoller",
+      "DNS root servers using only blocking threads",
+      "Hubs and Ethernet repeaters"
+    ],
+    "answer": 1,
+    "description": "Modern high-concurrency servers and runtimes like Nginx, Redis, Node.js, and Go use OS event-notification APIs (epoll on Linux, kqueue on BSD/macOS, IOCP on Windows).",
+    "difficulty": "easy",
+    "tags": ["epoll", "nginx", "redis", "nodejs", "advanced"]
+  },
+  {
+    "question": "In Linux epoll, what is the difference between Level-Triggered (LT, default) and Edge-Triggered (ET) mode?",
+    "options": [
+      "LT only works on UDP; ET only works on TCP",
+      "LT keeps notifying you on every epoll_wait() as long as unread data remains in the buffer; ET notifies you ONLY ONCE when new data arrives (state transition)",
+      "ET is slower than select()",
+      "LT automatically decrypts TLS"
+    ],
+    "answer": 1,
+    "description": "Level-Triggered is forgiving: if you read half the buffer, epoll_wait() tells you again immediately. Edge-Triggered fires once per arrival edge, so you must drain the entire buffer.",
+    "difficulty": "hard",
+    "tags": ["epoll", "level-triggered", "edge-triggered", "advanced"]
+  },
+  {
+    "question": "Why MUST sockets used with epoll Edge-Triggered (ET) mode be configured as non-blocking (O_NONBLOCK)?",
+    "options": [
+      "Because blocking sockets cannot be registered in epoll_ctl",
+      "Because ET requires looping recv() until the buffer is empty; on a blocking socket, that final recv() would hang the entire event-loop thread forever",
+      "Because ET only works with IPv6",
+      "Because non-blocking sockets double the Ethernet MTU"
+    ],
+    "answer": 1,
+    "description": "In ET mode, you must read in a loop until EAGAIN/EWOULDBLOCK so no bytes are left stranded. If the socket were blocking, the loop's final read would freeze the whole server.",
+    "difficulty": "hard",
+    "tags": ["epoll", "edge-triggered", "non-blocking-io", "advanced"]
+  },
+  {
+    "question": "You build a single-threaded epoll server handling 10,000 clients. One request handler runs a heavy synchronous CPU task (e.g., 2 seconds of bcrypt hashing or video encoding) directly inside the event loop. What happens?",
+    "options": [
+      "epoll automatically moves that CPU task to another core",
+      "All 10,000 connected clients freeze for 2 seconds because the single thread cannot return to epoll_wait() until the CPU work finishes",
+      "Only that single client freezes; the other 9,999 are unaffected",
+      "The OS kernel switches the server to UDP"
+    ],
+    "answer": 1,
+    "description": "epoll only scales I/O waiting, not CPU computation. Any long synchronous CPU work inside the event-loop thread blocks the entire loop and stalls every other client.",
+    "difficulty": "medium",
+    "tags": ["event-loop", "cpu-bound", "epoll", "scenario", "advanced"]
+  },
+  {
+    "question": "What is the standard architectural fix when an epoll / Node.js / asyncio event-loop server must perform occasional heavy CPU-bound work?",
+    "options": [
+      "Switch from epoll back to select()",
+      "Offload the CPU-bound work to a separate worker thread pool or process pool so the event-loop thread stays free for fast I/O",
+      "Increase TCP rwnd to 1 GB",
+      "Disable non-blocking mode"
+    ],
+    "answer": 1,
+    "description": "Keeping the event loop strictly for non-blocking I/O and dispatching CPU-heavy jobs to a worker pool preserves low-latency responsiveness across all connections.",
+    "difficulty": "medium",
+    "tags": ["event-loop", "worker-pool", "architecture", "advanced"]
+  },
+  {
+    "question": "On a non-blocking TCP socket, you call send(100000) to write 100 KB, and send() returns 32768. What happened and what must the event loop do?",
+    "options": [
+      "The remaining 67,232 bytes were silently dropped by the kernel",
+      "The kernel send buffer only had 32,768 bytes of room; the app must save the remaining 67,232 bytes in a user-space queue and wait for EPOLLOUT (writable) readiness",
+      "The connection was closed with RST",
+      "TCP fragmented the port number"
+    ],
+    "answer": 1,
+    "description": "Non-blocking writes perform partial writes when the kernel socket buffer is full. Correct event-loop servers buffer unsent bytes and subscribe to writable events to resume.",
+    "difficulty": "hard",
+    "tags": ["non-blocking-io", "partial-write", "epoll", "advanced"]
+  },
+  {
+    "question": "How does true Asynchronous I/O (like Windows IOCP or Linux io_uring) differ conceptually from Readiness-based I/O (like epoll / select)?",
+    "options": [
+      "Readiness I/O tells you when a socket is READY so your app still calls read()/write(); True Async I/O lets the kernel perform the read/write and notifies you upon COMPLETION",
+      "True Async I/O uses blocking threads per client",
+      "Readiness I/O only works on macOS",
+      "There is no difference; epoll and io_uring are identical"
+    ],
+    "answer": 0,
+    "description": "epoll implements readiness notification (Proactor vs Reactor: epoll is Reactor—you still execute the read/write syscall), whereas IOCP/io_uring are completion-based (Proactor).",
+    "difficulty": "hard",
+    "tags": ["epoll", "io_uring", "iocp", "async-io", "advanced"]
+  },
+  {
+    "question": "Why does Linux epoll NOT provide non-blocking scalability for regular local disk files (unlike network sockets)?",
+    "options": [
+      "Disks use MAC addresses instead of file descriptors",
+      "Linux treats regular disk files as always 'ready' in select/poll/epoll, so read() still blocks on disk I/O—requiring a thread pool (like libuv) or io_uring",
+      "epoll only supports files smaller than 1,024 bytes",
+      "Disk files only work with UDP"
+    ],
+    "answer": 1,
+    "description": "On Linux, regular filesystem FDs do not support readiness notification via epoll (it returns EPERM or always-ready), which is why Node.js/libuv uses a background thread pool for fs calls.",
+    "difficulty": "hard",
+    "tags": ["epoll", "disk-io", "libuv", "io_uring", "advanced"]
+  },
+  {
+    "question": "True or false: Switching a CPU-bound Python or Node.js server from blocking sockets to epoll will double its raw mathematical computation speed.",
+    "options": [
+      "True, epoll accelerates CPU instructions",
+      "False—epoll only eliminates idle waiting/thread overhead for I/O-bound concurrency; it does not speed up CPU-bound math",
+      "True, because epoll runs on the GPU",
+      "False—epoll slows down network I/O"
+    ],
+    "answer": 1,
+    "description": "Event loops shine when threads would otherwise sit idle waiting on network I/O. If the bottleneck is CPU computation, adding more CPU cores/workers—not epoll—is what helps.",
+    "difficulty": "medium",
+    "tags": ["epoll", "io-bound", "cpu-bound", "advanced"]
+  },
+  {
+    "question": "Why does Go allow developers to write simple 'blocking-looking' goroutine-per-connection code while still achieving epoll-level C100K scalability?",
+    "options": [
+      "Go creates 100,000 heavy OS kernel threads",
+      "Go's runtime netpoller uses epoll/kqueue/IOCP under the hood: when a goroutine blocks on a socket, Go parks the lightweight goroutine and runs others on a small pool of OS threads",
+      "Go uses UDP instead of TCP for everything",
+      "Go disables TCP flow control"
+    ],
+    "answer": 1,
+    "description": "Go's scheduler bridges ergonomic blocking-style code with an internal epoll/kqueue/IOCP poller, multiplexing thousands of cheap goroutines onto a few OS threads.",
+    "difficulty": "hard",
+    "tags": ["epoll", "goroutines", "architecture", "advanced"]
+  },
+  {
+    "question": "Which summary best ranks the evolution of Socket I/O models from least scalable to most scalable for 100k concurrent I/O connections?",
+    "options": [
+      "epoll -> poll -> select -> Blocking 1-thread-per-client",
+      "Blocking (thread/RAM overhead) & Naive Non-blocking (100% CPU spin) -> select/poll (O(N) scan) -> epoll/kqueue/IOCP (O(ready) event loop, offloading CPU work to workers)",
+      "select -> Blocking -> Non-blocking spin -> poll",
+      "Non-blocking spin -> Blocking -> select -> Thread-per-packet"
+    ],
+    "answer": 1,
+    "description": "Blocking wastes threads, busy-polling wastes CPU, select/poll scan O(N) FDs, and epoll/kqueue/IOCP return only ready FDs in O(ready)—provided CPU work is offloaded.",
+    "difficulty": "easy",
+    "tags": ["socket-io", "epoll", "summary", "advanced"]
+  }
+]
+
+
+---
+# Advanced #2: Wire-Level Debugging (Packet Captures, Retransmissions, MTU)
+---
+
+[
+  {
+    "question": "In a tcpdump or Wireshark capture, your client sends a TCP SYN, waits, retries SYN 3 times, and receives NO reply at all. What does this pattern indicate?",
+    "options": [
+      "The server's application crashed, leaving the OS alive",
+      "A firewall is silently dropping the packets, or the host/route is unreachable",
+      "The database query on the server is slow",
+      "The client's TLS certificate expired"
+    ],
+    "answer": 1,
+    "description": "An alive OS with no listening process sends RST. Complete silence to repeated SYNs means the packet never reached the target OS or a stateful firewall silently dropped it.",
+    "difficulty": "easy",
+    "tags": ["tcpdump", "wireshark", "firewall", "debugging", "advanced"]
+  },
+  {
+    "question": "In a packet capture, your client sends a TCP SYN to port 8080 and receives a TCP RST/ACK back within 10 ms. What does this prove?",
+    "options": [
+      "A firewall silently dropped the connection",
+      "The network path and server OS are alive and reachable, but no process is currently listening on port 8080 (service stopped/crashed)",
+      "The server is experiencing severe packet loss",
+      "DNS failed to resolve"
+    ],
+    "answer": 1,
+    "description": "Receiving RST/ACK proves packets reached the destination host's OS kernel and came back; it simply means nothing is bound to port 8080.",
+    "difficulty": "easy",
+    "tags": ["tcpdump", "rst", "debugging", "advanced"]
+  },
+  {
+    "question": "In a Wireshark trace of a slow API call, you see: SYN -> SYN-ACK in 20 ms, HTTP GET -> TCP ACK in 20 ms, then 4.5 seconds of idle wire before HTTP 200 OK arrives. Where is the bottleneck?",
+    "options": [
+      "Severe Wi-Fi packet loss",
+      "The network is healthy (~20 ms RTT); the bottleneck is the backend application or database taking 4.5 seconds to compute the response",
+      "A PMTUD black hole",
+      "TCP Slow Start"
+    ],
+    "answer": 1,
+    "description": "Both the TCP handshake (20 ms) and the TCP ACK of the GET request (20 ms) prove the network is fast. The 4.5-second gap is purely server-side processing time.",
+    "difficulty": "medium",
+    "tags": ["wireshark", "latency", "debugging", "scenario", "advanced"]
+  },
+  {
+    "question": "Why is measuring the SYN -> SYN-ACK round-trip time in a packet capture so useful for isolating network vs. application latency?",
+    "options": [
+      "Because SYN-ACK is generated by the OS kernel immediately without waiting for the backend app or database",
+      "Because SYN-ACK carries the full HTML payload",
+      "Because SYN-ACK bypasses routers",
+      "Because SYN-ACK is sent over UDP"
+    ],
+    "answer": 0,
+    "description": "The kernel handles the 3-way handshake independently of application code, so SYN -> SYN-ACK gives a pure baseline of network RTT.",
+    "difficulty": "medium",
+    "tags": ["wireshark", "rtt", "handshake", "debugging", "advanced"]
+  },
+  {
+    "question": "In Wireshark, seeing '3 Duplicate ACKs' immediately followed by a 'TCP Fast Retransmission' indicates what condition?",
+    "options": [
+      "A slow database query",
+      "Packet loss or congestion along the network path",
+      "A closed port on the server",
+      "A healthy connection with zero loss"
+    ],
+    "answer": 1,
+    "description": "Duplicate ACKs occur when later segments arrive after an earlier segment was dropped in transit, triggering Fast Retransmit.",
+    "difficulty": "easy",
+    "tags": ["wireshark", "retransmission", "packet-loss", "advanced"]
+  },
+  {
+    "question": "What is the exact difference between MTU (Maximum Transmission Unit) and MSS (Maximum Segment Size)?",
+    "options": [
+      "MTU is the max TCP payload; MSS is the max Ethernet frame",
+      "MTU is the max Layer 3 IP packet size (header + payload) that fits in one frame (1,500B on Ethernet); MSS is the max TCP payload inside it (1,460B)",
+      "Both are always 1,500 bytes",
+      "MTU only applies to UDP; MSS only applies to ICMP"
+    ],
+    "answer": 1,
+    "description": "MTU (1,500B) covers IP header + Transport header + Payload. Subtracting 20B IPv4 + 20B TCP headers leaves an MSS of 1,460 bytes of TCP application data.",
+    "difficulty": "easy",
+    "tags": ["mtu", "mss", "ethernet", "advanced"]
+  },
+  {
+    "question": "On a standard 1,500-byte Ethernet MTU, what is the default TCP MSS over IPv4 versus IPv6 (assuming no extra options)?",
+    "options": [
+      "1,500B for IPv4; 1,480B for IPv6",
+      "1,460B for IPv4 (20B IP + 20B TCP); 1,440B for IPv6 (40B IPv6 + 20B TCP)",
+      "1,472B for both",
+      "1,280B for IPv4; 1,500B for IPv6"
+    ],
+    "answer": 1,
+    "description": "IPv4's standard header is 20B (1500 - 20 - 20 = 1460B), whereas IPv6's fixed header is 40B (1500 - 40 - 20 = 1440B).",
+    "difficulty": "medium",
+    "tags": ["mtu", "mss", "ipv4", "ipv6", "advanced"]
+  },
+  {
+    "question": "When and how do two TCP endpoints inform each other of their MSS?",
+    "options": [
+      "Inside every HTTP GET header",
+      "In the TCP Options field of the SYN and SYN-ACK segments during the 3-way handshake",
+      "Via ARP Broadcasts",
+      "In the FIN teardown packet"
+    ],
+    "answer": 1,
+    "description": "Each side advertises its Maximum Segment Size in the TCP Options of its SYN / SYN-ACK packet so the peer won't send segments exceeding that receiver's local MTU.",
+    "difficulty": "medium",
+    "tags": ["mss", "3-way-handshake", "tcp", "advanced"]
+  },
+  {
+    "question": "What does setting the DF (Don't Fragment, DF=1) bit in an IPv4 packet tell intermediate routers?",
+    "options": [
+      "Split this packet into 500-byte chunks at every hop",
+      "Do NOT fragment this packet; if it is larger than the next link's MTU, drop it and send back an ICMP 'Fragmentation Needed' error",
+      "Bypass the firewall",
+      "Ignore the TTL field"
+    ],
+    "answer": 1,
+    "description": "Modern OSes set DF=1 to run Path MTU Discovery (PMTUD): routers are forbidden from silently fragmenting and must notify the sender if a link's MTU is too small.",
+    "difficulty": "medium",
+    "tags": ["pmtud", "df-bit", "mtu", "advanced"]
+  },
+  {
+    "question": "How does Path MTU Discovery (PMTUD) normally adapt to a bottleneck link (such as a 1,400-byte VPN tunnel) in the middle of a path?",
+    "options": [
+      "The bottleneck router drops the oversized DF=1 packet and returns ICMP Type 3 Code 4 ('Fragmentation Needed') containing the smaller MTU, so the sender shrinks its packets",
+      "The bottleneck router asks DNS for a smaller MTU",
+      "The receiver rewrites the SYN packet",
+      "The sender switches to UDP"
+    ],
+    "answer": 0,
+    "description": "ICMP Type 3 Code 4 tells the sender the exact MTU of the tighter link so the sender can reduce segment sizes and resend cleanly.",
+    "difficulty": "medium",
+    "tags": ["pmtud", "icmp", "mtu", "advanced"]
+  },
+  {
+    "question": "What causes a 'PMTUD Black Hole' (commonly seen when users connect over a VPN)?",
+    "options": [
+      "The VPN encrypts the MAC address",
+      "VPN headers shrink the effective MTU below 1,500B, oversized DF=1 packets get dropped, AND a firewall blocks the ICMP Type 3 Code 4 messages needed to tell the sender to shrink",
+      "The VPN server runs out of disk space",
+      "Browsers disable TCP Keep-Alive"
+    ],
+    "answer": 1,
+    "description": "Without ICMP Fragmentation Needed reaching the sender, the sender keeps retransmitting the same oversized 1,500B packet into the void forever.",
+    "difficulty": "hard",
+    "tags": ["pmtud", "black-hole", "vpn", "icmp", "advanced"]
+  },
+  {
+    "question": "Which symptom is the classic signature of a PMTUD Black Hole?",
+    "options": [
+      "Nothing works at all, not even ping",
+      "Small packets (ping, DNS, TCP SYN/SYN-ACK, SSH prompt) work fine, but large data transfers (big HTTP responses, file downloads, or large TLS certs) hang forever",
+      "Only UDP port 53 hangs",
+      "Every SYN gets an immediate RST"
+    ],
+    "answer": 1,
+    "description": "Because small control packets fit inside the reduced tunnel MTU, connections establish normally—then stall completely as soon as either side sends a full-MTU 1,500B packet.",
+    "difficulty": "medium",
+    "tags": ["pmtud", "black-hole", "troubleshooting", "scenario", "advanced"]
+  },
+  {
+    "question": "Which set lists the three standard fixes for a PMTUD Black Hole?",
+    "options": [
+      "Disable TCP, switch to Hub, and clear ARP cache",
+      "Allow ICMP Type 3 Code 4 in firewalls, lower the VPN/interface MTU (e.g., 1400), or enable TCP MSS Clamping on the VPN router",
+      "Increase MTU to 9,000B on the laptop, block all ICMP, and enable HTTP/1.0",
+      "Restart DNS and flush browser cookies"
+    ],
+    "answer": 1,
+    "description": "Restoring ICMP Type 3 Code 4 fixes PMTUD; lowering interface MTU avoids exceeding the tunnel; and TCP MSS Clamping prevents endpoints from negotiating a 1,460B MSS in the first place.",
+    "difficulty": "medium",
+    "tags": ["pmtud", "mss-clamping", "mtu", "fixes", "advanced"]
+  },
+  {
+    "question": "How does 'TCP MSS Clamping' on a VPN router prevent MTU black holes even when firewalls block ICMP?",
+    "options": [
+      "It compresses HTTP payloads with gzip",
+      "The router intercepts TCP SYN/SYN-ACK packets passing through it and lowers the advertised MSS option (e.g., from 1460 to 1360) so endpoints never send oversized packets",
+      "It fragments every UDP packet at Layer 2",
+      "It disables DF=1 on the Internet"
+    ],
+    "answer": 1,
+    "description": "By clamping the MSS value inside the 3-way handshake, both client and server agree upfront to send smaller TCP segments that fit comfortably inside the VPN tunnel.",
+    "difficulty": "hard",
+    "tags": ["mss-clamping", "vpn", "mtu", "advanced"]
+  },
+  {
+    "question": "Why is a security policy that blocks ALL ICMP traffic ('Deny ICMP Any') on a firewall considered a dangerous anti-pattern?",
+    "options": [
+      "It blocks ARP requests inside the LAN",
+      "It breaks Path MTU Discovery (ICMP Type 3 Code 4), causing mysterious hangs on VPNs/tunnels, and breaks diagnostic tools like ping/traceroute",
+      "It stops TLS 1.3 handshakes",
+      "It disables TCP port 443"
+    ],
+    "answer": 1,
+    "description": "ICMP isn't just 'ping'—critical error signals like Type 3 Code 4 (Fragmentation Needed) rely on ICMP. Blocking all ICMP creates PMTUD black holes.",
+    "difficulty": "medium",
+    "tags": ["icmp", "firewall", "pmtud", "advanced"]
+  },
+  {
+    "question": "In Wireshark, what does a 'TCP Spurious Retransmission' flag mean?",
+    "options": [
+      "The packet was corrupted by a bad Ethernet cable",
+      "The sender retransmitted a segment because its ACK was delayed, even though the original segment had actually arrived safely",
+      "The server sent a RST packet",
+      "The firewall dropped the SYN"
+    ],
+    "answer": 1,
+    "description": "A spurious retransmission happens when high jitter or temporary reordering delays an ACK past the sender's RTO, causing an unnecessary resend of data already received.",
+    "difficulty": "hard",
+    "tags": ["wireshark", "retransmission", "jitter", "advanced"]
+  },
+  {
+    "question": "In a Wireshark capture taken on a client, you see 'TCP ZeroWindow' packets sent by the client to the server. What does this tell you?",
+    "options": [
+      "The ISP network is dropping 50% of packets",
+      "The client's receive buffer is full because the client application isn't reading data fast enough (Flow Control bottleneck, not network loss)",
+      "The server's port 443 is closed",
+      "The MTU is too small"
+    ],
+    "answer": 1,
+    "description": "TCP ZeroWindow means rwnd=0: the receiver's OS buffer is full because the local app is stalled (e.g., slow disk write or blocked UI thread), telling the server to pause.",
+    "difficulty": "hard",
+    "tags": ["wireshark", "zero-window", "flow-control", "debugging", "advanced"]
+  },
+  {
+    "question": "In Wireshark, what does 'TCP Dup ACK' combined with 'SACK' (Selective Acknowledgment) blocks allow the sender to do?",
+    "options": [
+      "Restart the 3-way handshake",
+      "See exactly which out-of-order byte ranges arrived and retransmit ONLY the specific missing holes rather than resending everything after the gap",
+      "Disable congestion control",
+      "Bypass TLS encryption"
+    ],
+    "answer": 1,
+    "description": "SACK (negotiated in SYN) lets the receiver list non-contiguous blocks it already received, so the sender avoids wasting bandwidth re-sending packets that already arrived.",
+    "difficulty": "hard",
+    "tags": ["wireshark", "sack", "retransmission", "advanced"]
+  },
+  {
+    "question": "Why can capturing packets ONLY on the sender side sometimes be ambiguous when debugging packet loss?",
+    "options": [
+      "Because tcpdump cannot see outgoing packets",
+      "A sender capture shows retransmissions, but without a receiver-side capture you cannot tell whether the original packet dropped in the middle network or arrived and its ACK was lost on the return path",
+      "Because Wireshark only captures Layer 2 frames",
+      "Because TCP hides sequence numbers on the sender"
+    ],
+    "answer": 1,
+    "description": "Comparing simultaneous captures on both sender and receiver reveals whether the forward data packet was lost or the return ACK was lost.",
+    "difficulty": "hard",
+    "tags": ["tcpdump", "wireshark", "debugging", "advanced"]
+  },
+  {
+    "question": "Which cheat-sheet mapping accurately pairs wire-trace symptoms with their root causes?",
+    "options": [
+      "SYN->nothing = dead port; SYN->RST = firewall drop",
+      "SYN->nothing = firewall drop/down host; SYN->RST = closed port; 3 Dup ACKs = packet loss; fast RTT + slow HTTP 200 = slow backend; small packets pass + large hang = PMTUD black hole",
+      "3 Dup ACKs = slow database; fast RTT + slow 200 = firewall drop",
+      "PMTUD black hole = SYN->RST"
+    ],
+    "answer": 1,
+    "description": "Reading these five signatures in tcpdump/Wireshark lets you pinpoint firewall drops, dead ports, network loss, slow backends, and MTU black holes in seconds.",
+    "difficulty": "easy",
+    "tags": ["wireshark", "tcpdump", "summary", "advanced"]
+  }
+]
+
+
+---
+# Advanced #3: BGP & Internet-Scale Routing (ASNs, Peering, Path Selection)
+---
+
+[
+  {
+    "question": "What is an Autonomous System (AS) and an ASN in Internet-scale routing?",
+    "options": [
+      "A single Wi-Fi router inside a home LAN",
+      "A collection of IP prefixes under one organization's unified routing policy, identified by a unique ASN (e.g., AS15169 for Google)",
+      "A type of Ethernet cable used in data centers",
+      "A DNS record mapping domains to MAC addresses"
+    ],
+    "answer": 1,
+    "description": "The Internet is a network of ~70,000+ Autonomous Systems (ISPs, cloud providers, universities, enterprises), each identified globally by an Autonomous System Number (ASN).",
+    "difficulty": "easy",
+    "tags": ["bgp", "asn", "autonomous-system", "advanced"]
+  },
+  {
+    "question": "Which transport protocol and well-known port does BGP use to exchange routing updates between peers?",
+    "options": [
+      "UDP port 53",
+      "TCP port 179",
+      "ICMP (no port)",
+      "UDP port 67"
+    ],
+    "answer": 1,
+    "description": "BGP runs over TCP port 179 so that massive routing table exchanges (~900k+ IPv4 prefixes) and incremental updates are delivered reliably and in order.",
+    "difficulty": "medium",
+    "tags": ["bgp", "tcp", "ports", "advanced"]
+  },
+  {
+    "question": "Why can't the global Internet simply run OSPF across all 70,000+ Autonomous Systems instead of BGP?",
+    "options": [
+      "OSPF only works on IPv6",
+      "Flooding every internal link-state change globally wouldn't scale, and competing ISPs need business-policy routing rather than exposing internal topologies or routing blindly by link speed",
+      "OSPF cannot run over fiber-optic cables",
+      "OSPF has no loop prevention"
+    ],
+    "answer": 1,
+    "description": "Link-state protocols like OSPF require every router to share a full topology map and optimize purely for link cost. Global ISPs need scalability, topology privacy, and economic/policy control.",
+    "difficulty": "medium",
+    "tags": ["bgp", "ospf", "scalability", "policy", "advanced"]
+  },
+  {
+    "question": "How does BGP's Path-Vector mechanism (AS-PATH) prevent routing loops between Autonomous Systems?",
+    "options": [
+      "It decrements an AS-TTL counter every 100 miles",
+      "Each AS prepends its own ASN to the AS-PATH list; if an AS receives an announcement that already contains its own ASN, it rejects the route",
+      "It runs Dijkstra's algorithm on every packet",
+      "It broadcasts ARP requests between ISPs"
+    ],
+    "answer": 1,
+    "description": "Seeing your own ASN inside the AS-PATH attribute guarantees the announcement already passed through your network and looped back—so dropping it prevents AS-level loops.",
+    "difficulty": "easy",
+    "tags": ["bgp", "as-path", "loop-prevention", "advanced"]
+  },
+  {
+    "question": "What is the difference between eBGP and iBGP?",
+    "options": [
+      "eBGP is encrypted; iBGP is plaintext",
+      "eBGP exchanges routes BETWEEN different ASes; iBGP distributes those learned external routes INSIDE the same AS",
+      "eBGP runs on UDP; iBGP runs on TCP",
+      "eBGP is for IPv4; iBGP is for IPv6"
+    ],
+    "answer": 1,
+    "description": "External BGP (eBGP) connects routers in different ASes, while Internal BGP (iBGP) propagates external reachability across routers within a single AS.",
+    "difficulty": "medium",
+    "tags": ["bgp", "ebgp", "ibgp", "advanced"]
+  },
+  {
+    "question": "In ISP economics, what is the difference between 'Transit' and 'Peering'?",
+    "options": [
+      "Transit is free local exchange; Peering is paid global reach",
+      "Transit means paying an upstream ISP to reach the entire Internet; Peering means two networks directly swap traffic for their own customers, usually settlement-free",
+      "Both mean paying Google for DNS",
+      "Peering only works over Wi-Fi"
+    ],
+    "answer": 1,
+    "description": "A network buys Transit from a larger provider for full global reach, whereas Peering is a direct (often free) shortcut between two networks to exchange traffic destined to each other's networks.",
+    "difficulty": "easy",
+    "tags": ["bgp", "transit", "peering", "advanced"]
+  },
+  {
+    "question": "What is an IXP (Internet Exchange Point)?",
+    "options": [
+      "A browser plugin that blocks ads",
+      "A physical switching facility where many ISPs, CDNs, and cloud providers connect to peer directly, lowering latency and transit costs",
+      "A type of submarine fiber cable",
+      "A firewall rule for port 179"
+    ],
+    "answer": 1,
+    "description": "IXPs let hundreds of networks interconnect in one building/switch fabric so local traffic stays local instead of detouring through expensive upstream transit providers.",
+    "difficulty": "medium",
+    "tags": ["bgp", "ixp", "peering", "advanced"]
+  },
+  {
+    "question": "In BGP Path Selection, what is an ISP's typical top-priority preference order based on business policy (LOCAL_PREF)?",
+    "options": [
+      "Paid Transit > Free Peering > Customer",
+      "Customer > Free Peering > Paid Transit",
+      "Shortest AS-PATH > Customer > Paid Transit",
+      "Highest IP address > Lowest IP address"
+    ],
+    "answer": 1,
+    "description": "ISPs prefer routes learned from paying Customers (generates revenue), then Free Peering (costs nothing), and finally Paid Transit (costs money)—before even comparing AS-PATH length.",
+    "difficulty": "medium",
+    "tags": ["bgp", "path-selection", "local-pref", "advanced"]
+  },
+  {
+    "question": "ISP-X learns two valid BGP routes to 203.0.113.0/24: Route A comes from a Paid Transit provider with AS-PATH length 2; Route B comes from a paying Customer with AS-PATH length 4. Which route does ISP-X usually pick?",
+    "options": [
+      "Route A, because 2 AS hops is shorter than 4",
+      "Route B, because business policy (Customer > Paid Transit) outranks AS-PATH length in BGP",
+      "Both equally via round-robin per packet",
+      "Neither—it drops both"
+    ],
+    "answer": 1,
+    "description": "In BGP's decision process, LOCAL_PREF (economic policy) is evaluated before AS-PATH length. Customer routes beat Paid Transit routes even with more AS hops.",
+    "difficulty": "hard",
+    "tags": ["bgp", "path-selection", "scenario", "advanced"]
+  },
+  {
+    "question": "When two BGP routes have the SAME business policy preference (LOCAL_PREF), what is the primary tie-breaker BGP uses next?",
+    "options": [
+      "Lowest latency measured by ping",
+      "Shortest AS-PATH (fewest Autonomous System hops)",
+      "Highest bandwidth link speed",
+      "Alphabetical order of ASN names"
+    ],
+    "answer": 1,
+    "description": "After Local Preference, BGP selects the route with the shortest AS-PATH list (fewest ASes traversed).",
+    "difficulty": "easy",
+    "tags": ["bgp", "as-path", "path-selection", "advanced"]
+  },
+  {
+    "question": "Why does 'shortest AS-PATH' in BGP NOT necessarily mean the lowest physical latency or fastest path?",
+    "options": [
+      "Because BGP only runs at night",
+      "Because one single AS can span an entire continent/ocean (huge physical distance inside 1 AS hop), whereas two small regional ASes might be physically next door",
+      "Because AS-PATH counts Ethernet switches",
+      "Because BGP ignores fiber optics"
+    ],
+    "answer": 1,
+    "description": "An AS is an administrative boundary, not a unit of physical distance. Crossing one global Tier-1 AS could mean 150 ms of transoceanic fiber, while crossing two local ASes could be 5 ms.",
+    "difficulty": "medium",
+    "tags": ["bgp", "as-path", "latency", "advanced"]
+  },
+  {
+    "question": "Why might a company with two ISP connections deliberately use 'AS-PATH prepending' (repeating its own ASN like [AS500, AS500, AS500]) on one link?",
+    "options": [
+      "To double its upload speed",
+      "To make that backup path look artificially longer in AS-PATH so external networks prefer the primary link for inbound traffic",
+      "To bypass RPKI checks",
+      "To prevent ARP spoofing"
+    ],
+    "answer": 1,
+    "description": "AS-PATH prepending is a classic traffic-engineering trick: inflating your own AS-PATH length on a backup link steers most inbound Internet traffic toward your primary link.",
+    "difficulty": "hard",
+    "tags": ["bgp", "as-path-prepending", "traffic-engineering", "advanced"]
+  },
+  {
+    "question": "What is a 'BGP Hijack'?",
+    "options": [
+      "Stealing a router's physical power cable",
+      "A rogue or misconfigured AS announcing IP prefixes it does not legitimately own, pulling global traffic into its own network",
+      "A user changing their browser's DNS to 1.1.1.1",
+      "Flooding a switch's MAC table"
+    ],
+    "answer": 1,
+    "description": "Historically BGP had no built-in cryptographic ownership check, so any AS could announce another organization's IP block and divert traffic (for eavesdropping, blackholing, or impersonation).",
+    "difficulty": "easy",
+    "tags": ["bgp", "bgp-hijacking", "security", "advanced"]
+  },
+  {
+    "question": "A legitimate bank announces 198.51.0.0/16 via BGP. An attacker's AS falsely announces 198.51.100.0/24. Why do global routers send traffic for 198.51.100.5 to the attacker?",
+    "options": [
+      "Because /24 has fewer hosts",
+      "Because routers globally obey Longest Prefix Match—a more-specific /24 always overrides a less-specific /16",
+      "Because attackers get priority on TCP port 179",
+      "Because /16 prefixes expire every 10 seconds"
+    ],
+    "answer": 1,
+    "description": "Even if the attacker's AS-PATH is longer, Longest Prefix Match (/24 beats /16) overrides BGP path selection and pulls all traffic for that /24 to the attacker.",
+    "difficulty": "medium",
+    "tags": ["bgp", "bgp-hijacking", "longest-prefix-match", "scenario", "advanced"]
+  },
+  {
+    "question": "How does RPKI (Resource Public Key Infrastructure) protect the Internet against BGP origin hijacks?",
+    "options": [
+      "It encrypts every HTTP request with AES",
+      "It uses cryptographic certificates (ROAs) mapping IP prefixes to authorized origin ASNs so BGP routers can reject invalid announcements",
+      "It replaces BGP with OSPF",
+      "It blocks all /24 prefixes globally"
+    ],
+    "answer": 1,
+    "description": "RPKI lets prefix owners publish signed Route Origin Authorizations (ROAs). BGP routers validate announcements against RPKI and drop 'RPKI Invalid' hijacks.",
+    "difficulty": "medium",
+    "tags": ["bgp", "rpki", "security", "advanced"]
+  },
+  {
+    "question": "How does a 'BGP Route Leak' differ from a malicious prefix origin hijack?",
+    "options": [
+      "A route leak is when an AS accidentally re-advertises routes learned from one upstream/peer to another peer/upstream it shouldn't, pulling third-party transit traffic through itself",
+      "A route leak only happens on home Wi-Fi",
+      "A route leak deletes DNS records",
+      "There is no difference; both terms mean the same thing"
+    ],
+    "answer": 0,
+    "description": "In a route leak (often a misconfiguration), an AS violates export policies—for example, announcing routes learned from Transit Provider A out to Transit Provider B—causing traffic detours and overload.",
+    "difficulty": "hard",
+    "tags": ["bgp", "route-leak", "advanced"]
+  },
+  {
+    "question": "Why do global BGP routers typically reject IPv4 prefix announcements more specific than /24 (such as /28 or /32)?",
+    "options": [
+      "Because /28 subnets don't have broadcast addresses",
+      "To prevent the global Internet BGP routing table from exploding in memory/CPU size with millions of tiny host routes",
+      "Because TCP port 179 only supports /24",
+      "Because /32 is reserved for loopback"
+    ],
+    "answer": 1,
+    "description": "The Default-Free Zone (DFZ) already holds ~900,000+ prefixes; allowing /28s or /32s globally would exhaust router TCAM/RAM and cause massive update storms.",
+    "difficulty": "hard",
+    "tags": ["bgp", "dfz", "prefix-filtering", "advanced"]
+  },
+  {
+    "question": "What does 'BGP Convergence' refer to when a major undersea fiber cable is cut?",
+    "options": [
+      "Turning off all routers for 10 minutes",
+      "The time it takes for ASes worldwide to withdraw failed paths, propagate alternate AS-PATH announcements, and stabilize on new routes",
+      "Switching from IPv4 to IPv6 automatically",
+      "Running DHCP DORA across ISPs"
+    ],
+    "answer": 1,
+    "description": "When a major link fails, BGP peers withdraw affected prefixes and propagate alternative paths—a process that can take seconds to minutes across the global Internet.",
+    "difficulty": "medium",
+    "tags": ["bgp", "convergence", "advanced"]
+  },
+  {
+    "question": "Why is TCP port 179 (and not UDP) a crucial design choice for BGP?",
+    "options": [
+      "Because BGP sends small 1-packet queries once a day",
+      "Because BGP only sends incremental route changes (updates/withdrawals) after the initial full-table dump, so reliable ordered delivery is mandatory",
+      "Because UDP cannot cross Autonomous Systems",
+      "Because TCP port 179 encrypts AS-PATH automatically"
+    ],
+    "answer": 1,
+    "description": "Re-sending 900,000+ routes periodically over UDP would waste huge bandwidth. Using TCP lets BGP send the full table once and then reliably stream only deltas.",
+    "difficulty": "medium",
+    "tags": ["bgp", "tcp", "design", "advanced"]
+  },
+  {
+    "question": "Which summary best captures how BGP operates at Internet scale?",
+    "options": [
+      "BGP floods link speeds across 70,000 ASes over UDP 53 and picks the fastest physical wire",
+      "BGP connects 70,000+ ASes over TCP 179 using AS-PATH for loop prevention, routing by business policy (Customer > Peering > Transit) before hop count, with RPKI preventing hijacks",
+      "BGP assigns private IPs via DORA and uses PAT",
+      "BGP routes packets inside a single LAN using MAC addresses"
+    ],
+    "answer": 1,
+    "description": "BGP is the Internet's policy-driven path-vector protocol: AS-PATH prevents loops, business economics outrank hop count, and RPKI adds cryptographic origin validation.",
+    "difficulty": "easy",
+    "tags": ["bgp", "summary", "advanced"]
+  }
+]
+
+
+---
+# Advanced #4: Load Balancing, Proxies & CDNs (L4 vs L7, Anycast, Edge Caching)
+---
+
+[
+  {
+    "question": "What is the fundamental difference between a Forward Proxy and a Reverse Proxy?",
+    "options": [
+      "Forward proxies only use UDP; Reverse proxies only use TCP",
+      "A Forward Proxy sits in front of clients (hiding client IPs and filtering outbound requests); a Reverse Proxy sits in front of servers (hiding backend servers and distributing inbound traffic)",
+      "A Forward Proxy encrypts HTTPS; a Reverse Proxy disables TLS",
+      "There is no difference; both sit inside the browser"
+    ],
+    "answer": 1,
+    "description": "A Forward Proxy acts on behalf of clients (e.g., corporate outbound proxy/VPN), whereas a Reverse Proxy acts on behalf of servers (e.g., Nginx, Cloudflare) receiving client requests.",
+    "difficulty": "easy",
+    "tags": ["forward-proxy", "reverse-proxy", "advanced"]
+  },
+  {
+    "question": "Which set of responsibilities is commonly handled by a Reverse Proxy (such as Nginx or Cloudflare) sitting in front of backend servers?",
+    "options": [
+      "Assigning DHCP leases and resolving local ARP requests",
+      "TLS termination, load balancing, caching static responses, rate limiting, and hiding backend server IPs",
+      "Running BGP between ISPs",
+      "Replacing the client's NIC MAC address"
+    ],
+    "answer": 1,
+    "description": "A reverse proxy acts as a single public front door—terminating TLS, caching, rate-limiting, and routing requests safely to private backend servers.",
+    "difficulty": "easy",
+    "tags": ["reverse-proxy", "architecture", "advanced"]
+  },
+  {
+    "question": "What does 'TLS Termination' at a reverse proxy or load balancer mean?",
+    "options": [
+      "Blocking all HTTPS traffic on port 443",
+      "Decrypting incoming HTTPS traffic at the edge proxy/LB so backend app servers don't each have to manage public certs or CPU-heavy TLS handshakes",
+      "Forcing clients to switch to HTTP/1.0",
+      "Deleting expired certificates from browsers"
+    ],
+    "answer": 1,
+    "description": "Terminating TLS at the load balancer centralizes certificate management, offloads handshake CPU from app servers, and lets the LB inspect HTTP headers/paths for L7 routing.",
+    "difficulty": "easy",
+    "tags": ["tls-termination", "reverse-proxy", "load-balancer", "advanced"]
+  },
+  {
+    "question": "What information does a Layer 4 (Transport) Load Balancer inspect to forward traffic?",
+    "options": [
+      "HTTP URL paths, cookies, and JSON bodies",
+      "Only Layer 3/4 headers (Source/Dest IP and TCP/UDP Port), without decrypting TLS or parsing HTTP",
+      "The user's database password",
+      "HTML tags inside the webpage"
+    ],
+    "answer": 1,
+    "description": "An L4 load balancer operates purely on IP and Port (the 4-tuple). It forwards TCP/UDP packets directly without opening TLS or understanding HTTP.",
+    "difficulty": "easy",
+    "tags": ["l4-load-balancer", "load-balancing", "advanced"]
+  },
+  {
+    "question": "Why are Layer 4 Load Balancers ideal for databases, multiplayer game servers, or as an ultra-fast front door in front of L7 proxies?",
+    "options": [
+      "Because they rewrite SQL queries",
+      "Because they skip TLS decryption and HTTP parsing, delivering ultra-low latency and massive packet-per-second throughput for any TCP/UDP protocol",
+      "Because they cache images at Edge PoPs",
+      "Because they run in the browser"
+    ],
+    "answer": 1,
+    "description": "Since L4 load balancers don't terminate TLS or parse application protocols, they work with any TCP/UDP service (Postgres, Redis, gRPC/game servers) at near-wire speed.",
+    "difficulty": "medium",
+    "tags": ["l4-load-balancer", "performance", "advanced"]
+  },
+  {
+    "question": "What extra capabilities does a Layer 7 (Application) Load Balancer (e.g., AWS ALB, Envoy, Nginx) gain by terminating TLS and parsing HTTP?",
+    "options": [
+      "It can assign MAC addresses to client laptops",
+      "It can route traffic by URL path (/api vs /static), HTTP headers, cookies, or hostnames, and perform smart retries/rate-limiting",
+      "It eliminates the need for IP addresses",
+      "It avoids TCP 3-way handshakes completely"
+    ],
+    "answer": 1,
+    "description": "L7 load balancers understand HTTP semantics, enabling path-based microservice routing, A/B testing via headers/cookies, and application-aware health/retry logic.",
+    "difficulty": "easy",
+    "tags": ["l7-load-balancer", "http", "advanced"]
+  },
+  {
+    "question": "You want https://shop.com/api/* to route to your Node.js cluster and https://shop.com/images/* to route to an object-storage service. Why CANNOT a Layer 4 Load Balancer do this?",
+    "options": [
+      "L4 load balancers only support port 80",
+      "The URL path (/api vs /images) is inside the encrypted TLS/HTTP payload, which an L4 load balancer never decrypts or reads",
+      "L4 load balancers only work with UDP",
+      "Node.js cannot sit behind an L4 load balancer"
+    ],
+    "answer": 1,
+    "description": "To an L4 load balancer, both requests just look like encrypted TCP packets to shop.com:443. Inspecting URL paths requires an L7 load balancer that terminates TLS.",
+    "difficulty": "medium",
+    "tags": ["l4-vs-l7", "tls", "scenario", "advanced"]
+  },
+  {
+    "question": "When a Reverse Proxy / L7 Load Balancer forwards a request to a backend server, the backend sees the load balancer's private IP as the TCP Source IP. How does the backend learn the real client's IP?",
+    "options": [
+      "By running ARP across the Internet",
+      "From the X-Forwarded-For (or Forwarded) HTTP header added by the reverse proxy",
+      "From the client's MAC address in the Ethernet frame",
+      "From the DNS TTL"
+    ],
+    "answer": 1,
+    "description": "Because the proxy opens a new backend TCP connection from its own IP, it injects X-Forwarded-For (or uses the PROXY protocol at L4) so backends can log/rate-limit the real client IP.",
+    "difficulty": "medium",
+    "tags": ["reverse-proxy", "x-forwarded-for", "http", "advanced"]
+  },
+  {
+    "question": "When is the 'Least Connections' load-balancing algorithm significantly better than simple 'Round Robin'?",
+    "options": [
+      "When every single request takes exactly 1 millisecond",
+      "When request durations vary widely (e.g., some requests are 5 ms reads and others are 10-second reports), preventing slow jobs from piling up on one server",
+      "When all servers are offline",
+      "When using UDP broadcasts"
+    ],
+    "answer": 1,
+    "description": "Round Robin blindly sends equal request counts even if one server is stuck processing several slow requests. Least Connections routes new requests to whichever backend currently has the fewest active connections.",
+    "difficulty": "medium",
+    "tags": ["load-balancing", "algorithms", "advanced"]
+  },
+  {
+    "question": "Why is 'Consistent Hashing' preferred when load-balancing across a fleet of stateful cache servers (like Redis or Memcached)?",
+    "options": [
+      "It sends every request to all servers simultaneously",
+      "It maps the same key/user consistently to the same backend server, maximizing cache hits and minimizing key reshuffling when a server is added or removed",
+      "It disables TLS",
+      "It converts HTTP/2 to HTTP/1.1"
+    ],
+    "answer": 1,
+    "description": "With Round Robin, every cache server would have to cache everything. Consistent hashing pins keys to specific nodes and only remaps ~1/N keys if a node joins or crashes.",
+    "difficulty": "hard",
+    "tags": ["load-balancing", "consistent-hashing", "caching", "advanced"]
+  },
+  {
+    "question": "How does a Load Balancer avoid sending user traffic to a backend server whose application process has crashed?",
+    "options": [
+      "It waits for users to report errors by email",
+      "It runs periodic Health Checks (e.g., HTTP GET /health or TCP probes) and automatically removes failing backends from the active rotation",
+      "It reboots the client's browser",
+      "It changes the domain's DNS to 127.0.0.1"
+    ],
+    "answer": 1,
+    "description": "Active health checks continuously probe backends; if a node fails N consecutive checks, the load balancer drains/removes it until it recovers.",
+    "difficulty": "easy",
+    "tags": ["load-balancing", "health-checks", "availability", "advanced"]
+  },
+  {
+    "question": "In a CDN (Content Delivery Network), what happens on an 'Edge Cache Hit' versus an 'Edge Cache Miss'?",
+    "options": [
+      "Hit = origin serves it; Miss = browser deletes it",
+      "Hit = nearby Edge PoP serves the cached asset immediately (~10 ms); Miss = Edge PoP fetches it from the Origin server, caches it, and returns it to the user",
+      "Hit = packet dropped; Miss = packet delivered",
+      "Both always hit the Origin server"
+    ],
+    "answer": 1,
+    "description": "Edge PoPs sit close to users worldwide. A Cache Hit avoids the long round-trip to the Origin server, cutting latency and offloading Origin bandwidth/CPU.",
+    "difficulty": "easy",
+    "tags": ["cdn", "edge-caching", "cache-hit", "advanced"]
+  },
+  {
+    "question": "Which HTTP response header directive tells a shared CDN Edge PoP that a response contains user-specific sensitive data and MUST NOT be cached for other users?",
+    "options": [
+      "Cache-Control: public, max-age=31536000",
+      "Cache-Control: private, no-store",
+      "X-Forwarded-For: 127.0.0.1",
+      "Connection: Keep-Alive"
+    ],
+    "answer": 1,
+    "description": "Setting Cache-Control: private (browser-only) or no-store prevents shared CDN caches from storing sensitive responses like account dashboards and serving them to the wrong user.",
+    "difficulty": "medium",
+    "tags": ["cdn", "cache-control", "security", "advanced"]
+  },
+  {
+    "question": "How do modern web apps solve 'stale CDN cache' on JS/CSS files while still setting a 1-year Cache-Control max-age?",
+    "options": [
+      "They ask every user to clear browser history after every deploy",
+      "Content-hashed filenames (cache busting, e.g., bundle.a8f3c2.js) so a new deploy gets a brand-new URL that misses cache immediately",
+      "They disable HTTPS",
+      "They route static files through BGP port 179"
+    ],
+    "answer": 1,
+    "description": "Using immutable content hashes in filenames lets CDNs cache assets aggressively for a year without ever serving stale code after a deployment.",
+    "difficulty": "medium",
+    "tags": ["cdn", "cache-busting", "caching", "advanced"]
+  },
+  {
+    "question": "What is 'BGP Anycast' as used by major CDNs and DNS resolvers like Cloudflare (1.1.1.1)?",
+    "options": [
+      "Giving every server a completely different IP address",
+      "Announcing the EXACT SAME IP prefix from hundreds of Edge PoPs worldwide via BGP so each user is routed to their nearest PoP",
+      "Broadcasting packets to every computer on the Internet",
+      "Running OSPF inside a home router"
+    ],
+    "answer": 1,
+    "description": "With Anycast, 300+ global PoPs advertise the same IP (e.g., 1.1.1.1). Standard BGP routing naturally directs each user's packets to the closest/lowest-cost PoP.",
+    "difficulty": "easy",
+    "tags": ["anycast", "bgp", "cdn", "advanced"]
+  },
+  {
+    "question": "How does Anycast + a distributed CDN help absorb massive volumetric DDoS attacks?",
+    "options": [
+      "It sends all attack traffic to the Origin server to filter it",
+      "Attack traffic from botnets around the world is automatically dispersed and dropped locally at hundreds of nearby Edge PoPs instead of overwhelming a single Origin",
+      "It shuts down BGP globally",
+      "It blocks TCP port 443"
+    ],
+    "answer": 1,
+    "description": "Because Anycast routes attackers in each region to their local PoP, a 1 Tbps DDoS is split across 300+ PoPs globally rather than hitting one data center.",
+    "difficulty": "medium",
+    "tags": ["anycast", "cdn", "ddos", "advanced"]
+  },
+  {
+    "question": "Why is Anycast especially natural for stateless UDP services (like DNS 1.1.1.1) and requires extra care for long-lived TCP connections?",
+    "options": [
+      "Because UDP packets never use BGP",
+      "Because if BGP routing shifts mid-connection, packets for an active TCP connection could land at a different PoP that lacks the TCP state (causing RST), whereas single-packet UDP DNS queries are stateless",
+      "Because TCP cannot use Anycast IPs at all",
+      "Because Anycast only supports IPv6"
+    ],
+    "answer": 1,
+    "description": "Stateful TCP flows expect all packets to hit the same PoP (or share state/tunnel), whereas stateless 1-packet DNS queries work seamlessly even if consecutive queries hit different PoPs.",
+    "difficulty": "hard",
+    "tags": ["anycast", "tcp", "udp", "bgp", "advanced"]
+  },
+  {
+    "question": "A user in Tokyo and a user in London both ping 1.1.1.1 and each gets a ~5 ms response. How is that physically possible without breaking the speed of light?",
+    "options": [
+      "1.1.1.1 is hosted on a satellite",
+      "1.1.1.1 is an Anycast IP—Tokyo's ISP routes to a Tokyo PoP and London's ISP routes to a London PoP",
+      "ping fakes the latency numbers",
+      "Their home routers answer 1.1.1.1 locally"
+    ],
+    "answer": 1,
+    "description": "They are talking to two different physical server clusters in Tokyo and London that both announce 1.1.1.1 via BGP Anycast.",
+    "difficulty": "easy",
+    "tags": ["anycast", "latency", "scenario", "advanced"]
+  },
+  {
+    "question": "In a large-scale cloud architecture, why do companies often put an L4 Load Balancer in front of a fleet of L7 Reverse Proxies (like Envoy/Nginx)?",
+    "options": [
+      "Because L7 proxies cannot accept TCP connections",
+      "The ultra-fast L4 tier spreads raw TCP traffic across multiple L7 proxy nodes horizontally, while the L7 tier handles TLS termination and URL/header routing",
+      "To avoid using IP addresses",
+      "To convert HTTP/3 into HTTP/1.0"
+    ],
+    "answer": 1,
+    "description": "Combining L4 (for horizontal packet-rate scale and failover across proxy nodes) with L7 (for TLS termination and application routing) is a standard pattern at hyperscale.",
+    "difficulty": "hard",
+    "tags": ["l4-load-balancer", "l7-load-balancer", "architecture", "advanced"]
+  },
+  {
+    "question": "Which summary best captures Reverse Proxies, L4 vs L7 Load Balancing, CDNs, and Anycast?",
+    "options": [
+      "L4 reads URLs, L7 only reads IPs, and Anycast gives every PoP a unique IP",
+      "Reverse proxies terminate TLS and balance traffic at L4 (IP/Port, fast) or L7 (HTTP/URL-aware); CDNs cache content at Edge PoPs and use BGP Anycast (same IP globally) to serve users from the nearest PoP",
+      "Forward proxies sit in front of origin servers to cache static assets",
+      "CDNs disable caching when Cache-Control is public"
+    ],
+    "answer": 1,
+    "description": "L4 balances by IP/Port, L7 terminates TLS for HTTP-aware routing, and CDNs combine edge caching with BGP Anycast for low latency and DDoS resilience.",
+    "difficulty": "easy",
+    "tags": ["load-balancing", "cdn", "anycast", "summary", "advanced"]
+  }
+]
+
+
+---
+# Advanced #5: DNS Internals & Security (Recursive vs Auth, DNSSEC, DoH/DoT)
+---
+
+[
+  {
+    "question": "What is the key architectural difference between a Recursive DNS Resolver and an Authoritative Nameserver?",
+    "options": [
+      "Recursive resolvers own domain zones; Authoritative servers only cache results",
+      "A Recursive Resolver hunts down the answer on the client's behalf (and caches it); an Authoritative Nameserver holds the official, source-of-truth DNS records for a specific domain",
+      "Recursive resolvers use TCP; Authoritative servers only use HTTP",
+      "Both perform the exact same role"
+    ],
+    "answer": 1,
+    "description": "Your ISP or 1.1.1.1/8.8.8.8 acts as a Recursive Resolver walking Root -> TLD -> Authoritative. Only the domain's Authoritative Nameserver holds the actual editable zone records.",
+    "difficulty": "easy",
+    "tags": ["dns", "recursive-resolver", "authoritative", "advanced"]
+  },
+  {
+    "question": "In a standard DNS lookup, what is the difference between the query your laptop sends to 8.8.8.8 and the queries 8.8.8.8 sends to Root and .com TLD servers?",
+    "options": [
+      "Laptop sends an iterative query; 8.8.8.8 sends recursive queries",
+      "Laptop sends a recursive query (asking for the final IP); 8.8.8.8 sends iterative queries to Root/TLD (receiving referrals to the next server down the tree)",
+      "Both send broadcast ARP queries",
+      "8.8.8.8 only queries Authoritative servers directly without Root or TLD"
+    ],
+    "answer": 1,
+    "description": "Clients ask their resolver recursively ('give me the final IP'), while the resolver queries Root and TLD servers iteratively ('if you don't know, tell me who to ask next').",
+    "difficulty": "medium",
+    "tags": ["dns", "iterative", "recursive", "advanced"]
+  },
+  {
+    "question": "Which DNS record types map a domain to an IPv4 address, an IPv6 address, an alias to another hostname, and email servers respectively?",
+    "options": [
+      "MX, TXT, A, AAAA",
+      "A (IPv4), AAAA (IPv6), CNAME (alias), MX (mail exchange)",
+      "CNAME, A, MX, NS",
+      "NS, PTR, A, AAAA"
+    ],
+    "answer": 1,
+    "description": "A = IPv4, AAAA = IPv6, CNAME = canonical name alias, MX = mail server, NS = nameserver delegation, TXT = arbitrary text (e.g., SPF/DKIM/domain verification).",
+    "difficulty": "easy",
+    "tags": ["dns", "dns-records", "advanced"]
+  },
+  {
+    "question": "Why does the DNS standard forbid placing a CNAME record at a domain's zone apex (root, like example.com) alongside NS and SOA records?",
+    "options": [
+      "Because CNAMEs only work for IPv6",
+      "Because a CNAME means 'this name is an alias for all record types', which conflicts with mandatory NS and SOA records at the apex (solved by providers via ALIAS/ANAME flattening)",
+      "Because root domains cannot have IP addresses",
+      "Because browsers ignore CNAMEs on port 443"
+    ],
+    "answer": 1,
+    "description": "A CNAME applies to every record type for that name, so it cannot coexist with NS/SOA at the apex. Cloud DNS providers simulate it with ALIAS/ANAME records that resolve to A/AAAA at the edge.",
+    "difficulty": "hard",
+    "tags": ["dns", "cname", "zone-apex", "advanced"]
+  },
+  {
+    "question": "If the authoritative nameserver for example.com is named ns1.example.com (inside the same domain), how does DNS avoid an infinite chicken-and-egg loop?",
+    "options": [
+      "The browser hardcodes ns1.example.com's IP",
+      "The parent .com TLD server stores a 'Glue Record' (the IP address of ns1.example.com) alongside the NS referral",
+      "DNS switches to BGP port 179",
+      "It is impossible to host a nameserver under its own domain"
+    ],
+    "answer": 1,
+    "description": "Without a glue A/AAAA record at the .com TLD, resolving example.com would require resolving ns1.example.com first, which requires resolving example.com. Glue records break the cycle.",
+    "difficulty": "hard",
+    "tags": ["dns", "glue-records", "tld", "advanced"]
+  },
+  {
+    "question": "Standard DNS uses UDP port 53, but when does DNS automatically switch to TCP port 53?",
+    "options": [
+      "Never—DNS only uses UDP",
+      "When a DNS response is too large for UDP (server sets the TC Truncated bit, e.g., large DNSSEC/TXT responses) or during zone transfers (AXFR/IXFR) between nameservers",
+      "Every time you visit an HTTPS website",
+      "Only when DNSSEC is disabled"
+    ],
+    "answer": 1,
+    "description": "If a reply exceeds the UDP payload limit, the server sets the TC (Truncated) flag and the client retries over TCP :53. Zone replication between primary/secondary DNS servers also uses TCP :53.",
+    "difficulty": "medium",
+    "tags": ["dns", "tcp", "udp", "zone-transfer", "advanced"]
+  },
+  {
+    "question": "What is 'Negative Caching' in DNS?",
+    "options": [
+      "Deleting all DNS records at midnight",
+      "Recursive resolvers caching NXDOMAIN ('domain does not exist') responses for a short TTL so repeated lookups for typos don't hammer authoritative servers",
+      "Refusing to cache A records",
+      "Blocking IPv6 AAAA queries"
+    ],
+    "answer": 1,
+    "description": "Caching negative answers (NXDOMAIN) using the zone's SOA minimum TTL prevents typos or broken scripts from flooding Root, TLD, and Authoritative servers.",
+    "difficulty": "medium",
+    "tags": ["dns", "caching", "nxdomain", "advanced"]
+  },
+  {
+    "question": "Why is classic plaintext DNS over UDP port 53 vulnerable to spoofing and DNS cache poisoning?",
+    "options": [
+      "Because UDP packets cannot carry domain names",
+      "Because classic DNS has no cryptographic signatures or encryption—anyone on-path (or an attacker guessing the 16-bit Transaction ID + port) can forge a fake IP reply",
+      "Because DNS uses MAC addresses instead of IPs",
+      "Because TCP port 53 is open by default"
+    ],
+    "answer": 1,
+    "description": "Without DNSSEC or encrypted transport, a recursive resolver trusts whichever matching UDP reply arrives first with the right query ID and port.",
+    "difficulty": "medium",
+    "tags": ["dns", "cache-poisoning", "security", "advanced"]
+  },
+  {
+    "question": "What happens when an attacker successfully executes a DNS Cache Poisoning attack against a shared ISP Recursive Resolver for bank.com?",
+    "options": [
+      "Only the attacker's laptop is affected",
+      "Every user relying on that ISP resolver gets redirected to the attacker's fake IP for bank.com until the poisoned cache TTL expires",
+      "The bank's web server crashes immediately",
+      "All HTTPS certificates automatically become valid for the attacker"
+    ],
+    "answer": 1,
+    "description": "Poisoning a shared recursive resolver affects all downstream clients using that resolver—though HTTPS/TLS certificate checks still catch impersonation if the attacker lacks bank.com's cert.",
+    "difficulty": "medium",
+    "tags": ["dns", "cache-poisoning", "security", "advanced"]
+  },
+  {
+    "question": "What security property does DNSSEC provide—and what does it NOT provide?",
+    "options": [
+      "DNSSEC encrypts DNS queries so ISPs can't see what sites you visit",
+      "DNSSEC provides cryptographic authentication and integrity (digital signatures proving DNS answers weren't forged), but does NOT encrypt queries (privacy)",
+      "DNSSEC blocks all DDoS attacks",
+      "DNSSEC replaces TLS certificates on web servers"
+    ],
+    "answer": 1,
+    "description": "DNSSEC signs DNS records so resolvers can detect tampering/spoofing, but DNSSEC records and queries remain plaintext on the wire.",
+    "difficulty": "medium",
+    "tags": ["dnssec", "integrity", "privacy", "advanced"]
+  },
+  {
+    "question": "How does DNSSEC establish a cryptographic 'Chain of Trust' from the DNS Root down to example.com?",
+    "options": [
+      "Every domain shares one global symmetric AES key",
+      "The Root signs .com's DS (Delegation Signer) hash, .com signs example.com's DS hash, and example.com signs its own records (RRSIG) with its DNSKEY",
+      "Browsers verify DNS records using MAC addresses",
+      "ISPs manually approve every A record by phone"
+    ],
+    "answer": 1,
+    "description": "Just like CA certificate chains in TLS, DNSSEC anchors trust at the Root public key and delegates signed DS hashes down through TLD to each domain's DNSKEY and RRSIG.",
+    "difficulty": "hard",
+    "tags": ["dnssec", "chain-of-trust", "rrsig", "advanced"]
+  },
+  {
+    "question": "What does a DNSSEC-validating recursive resolver return to a client if a DNS response's RRSIG signature fails verification (indicating tampering or misconfiguration)?",
+    "options": [
+      "It returns the tampered IP anyway with a warning",
+      "It rejects the forged answer and returns SERVFAIL to the client",
+      "It switches to 127.0.0.1",
+      "It sends an ARP broadcast"
+    ],
+    "answer": 1,
+    "description": "A validating resolver refuses to pass unverified/forged data to the client and responds with SERVFAIL.",
+    "difficulty": "medium",
+    "tags": ["dnssec", "servfail", "validation", "advanced"]
+  },
+  {
+    "question": "How do DoT (DNS over TLS) and DoH (DNS over HTTPS) differ in their transport protocols and ports?",
+    "options": [
+      "DoT uses UDP port 53; DoH uses TCP port 53",
+      "DoT wraps DNS in TLS on dedicated TCP port 853; DoH sends DNS inside standard HTTPS on port 443",
+      "DoT is plaintext; DoH is encrypted",
+      "DoH only works inside LANs"
+    ],
+    "answer": 1,
+    "description": "Both encrypt the DNS channel between client and recursive resolver, but DoT uses dedicated port 853 while DoH tunnels DNS over HTTPS on port 443.",
+    "difficulty": "easy",
+    "tags": ["dot", "doh", "encryption", "ports", "advanced"]
+  },
+  {
+    "question": "Why do many enterprise network administrators dislike DoH (port 443) compared to DoT (port 853)?",
+    "options": [
+      "DoH is unencrypted",
+      "Because DoH blends into regular HTTPS port 443 web traffic, making it hard for corporate firewalls to inspect, filter malware domains, or enforce internal DNS policies",
+      "DoH cannot resolve .com domains",
+      "DoT is 100x faster than DoH"
+    ],
+    "answer": 1,
+    "description": "DoT's dedicated port 853 makes it easy for enterprises to block external resolvers or steer traffic to internal DNS, whereas DoH can bypass corporate DNS controls via port 443.",
+    "difficulty": "hard",
+    "tags": ["doh", "dot", "firewalls", "enterprise", "advanced"]
+  },
+  {
+    "question": "Which statement accurately compares the protection of DoH/DoT versus DNSSEC?",
+    "options": [
+      "DoH/DoT protects the whole path up to the authoritative server; DNSSEC only protects the Wi-Fi hop",
+      "DoH/DoT encrypts the hop between your device and the recursive resolver (privacy from Wi-Fi/ISP snoops); DNSSEC cryptographically verifies data integrity end-to-end from the authoritative server",
+      "Using DoH makes DNSSEC completely unnecessary even if the resolver is poisoned",
+      "Both do the exact same thing"
+    ],
+    "answer": 1,
+    "description": "They solve complementary problems: DoH/DoT stops local eavesdroppers on your Wi-Fi/ISP from seeing your queries, while DNSSEC ensures the authoritative records weren't forged upstream.",
+    "difficulty": "medium",
+    "tags": ["doh", "dot", "dnssec", "security", "advanced"]
+  },
+  {
+    "question": "What does EDNS0 (Extension Mechanisms for DNS) enable in modern DNS?",
+    "options": [
+      "It replaces IP addresses with MAC addresses",
+      "It allows DNS over UDP to advertise larger buffer sizes (above the original 512-byte limit) and carry extra flags needed for DNSSEC and Client Subnet",
+      "It forces all DNS queries onto HTTP/1.1",
+      "It disables DNS caching"
+    ],
+    "answer": 1,
+    "description": "Original DNS limited UDP messages to 512 bytes, which is too small for DNSSEC signatures. EDNS0 lets clients/servers negotiate larger UDP payloads (commonly ~1,232 bytes to avoid fragmentation).",
+    "difficulty": "hard",
+    "tags": ["dns", "edns0", "dnssec", "advanced"]
+  },
+  {
+    "question": "Why is relying solely on Round-Robin DNS (returning multiple A records) less reliable for instant server failover than placing servers behind a Load Balancer or Anycast IP?",
+    "options": [
+      "Because DNS cannot return more than one IP address",
+      "Because clients and recursive resolvers cache the old IP list until the DNS TTL expires, continuing to send traffic to a crashed server",
+      "Because Round-Robin DNS only works on UDP",
+      "Because browsers ignore the first IP"
+    ],
+    "answer": 1,
+    "description": "Even if you remove a dead server's IP from authoritative DNS, cached entries on ISPs and browsers keep routing users to the dead IP until TTL ticks down to zero.",
+    "difficulty": "medium",
+    "tags": ["dns", "load-balancing", "ttl", "failover", "advanced"]
+  },
+  {
+    "question": "You update your website's A record to point to a new cloud server IP. Why do some users still land on the OLD server for the next hour?",
+    "options": [
+      "Because the old server hijacked BGP",
+      "Because recursive resolvers and client OSes cached the previous A record and won't re-query until its prior TTL expires (which is why engineers lower TTL before migrations)",
+      "Because TCP port 443 caches old IPs forever",
+      "Because DNSSEC blocks IP changes"
+    ],
+    "answer": 1,
+    "description": "DNS propagation delay is really cache expiration: lowering TTL (e.g., from 3600s to 60s) a day before a migration ensures caches refresh quickly.",
+    "difficulty": "easy",
+    "tags": ["dns", "ttl", "caching", "scenario", "advanced"]
+  },
+  {
+    "question": "What is a DNS 'PTR' record primarily used for?",
+    "options": [
+      "Alias mapping like CNAME",
+      "Reverse DNS lookup—mapping an IP address back to a hostname (used heavily in email anti-spam verification and traceroute)",
+      "Encrypting DNS over TLS",
+      "Delegating subdomains to TLD servers"
+    ],
+    "answer": 1,
+    "description": "While A/AAAA map hostname -> IP, a PTR (Pointer) record under in-addr.arpa / ip6.arpa maps IP -> hostname.",
+    "difficulty": "medium",
+    "tags": ["dns", "ptr-record", "reverse-dns", "advanced"]
+  },
+  {
+    "question": "Which summary best captures DNS Internals and Security?",
+    "options": [
+      "Authoritative servers cache queries for browsers, DNSSEC encrypts traffic on port 853, and DoH prevents cache poisoning",
+      "Recursive resolvers query Root -> TLD -> Authoritative iteratively and cache by TTL; UDP :53 falls back to TCP :53 on truncation/zone transfers; DNSSEC signs records for integrity while DoT (:853) and DoH (:443) encrypt transport",
+      "CNAMEs are required at the zone apex",
+      "PTR records replace A records in browsers"
+    ],
+    "answer": 1,
+    "description": "Recursive resolvers hunt and cache, Authoritative servers own zone truth, DNSSEC authenticates records with cryptographic signatures, and DoT/DoH encrypt the client-to-resolver hop.",
+    "difficulty": "easy",
+    "tags": ["dns", "dnssec", "doh", "dot", "summary", "advanced"]
+  }
+]
+
+
+---
+# Advanced #6: Wireless & Modern Real-Time Protocols (Wi-Fi CSMA/CA, WebSockets, gRPC)
+---
+
+[
+  {
+    "question": "Why does Wi-Fi (IEEE 802.11) use CSMA/CA (Collision Avoidance) instead of classic wired Ethernet's CSMA/CD (Collision Detection)?",
+    "options": [
+      "Wi-Fi does not use MAC addresses",
+      "A Wi-Fi radio's own transmission drowns out incoming signals so it cannot reliably detect collisions while sending, and hidden nodes may not hear each other",
+      "CSMA/CD only works with IPv6",
+      "Wi-Fi cables are full-duplex"
+    ],
+    "answer": 1,
+    "description": "On a wire, a NIC can listen for voltage spikes while transmitting. Over radio waves, the local transmitter overwhelms the receiver, and walls/distance prevent nodes from hearing everyone—forcing Wi-Fi to avoid collisions before sending.",
+    "difficulty": "easy",
+    "tags": ["wifi", "csma-ca", "wireless", "advanced"]
+  },
+  {
+    "question": "What is the 'Hidden Node Problem' in a Wi-Fi network?",
+    "options": [
+      "A router with its SSID hidden from broadcast",
+      "Two wireless devices (A and C) are both in range of the Access Point (B) but out of range of each other, so they think the air is clear and collide at B",
+      "A laptop using a VPN",
+      "A switch hiding MAC addresses"
+    ],
+    "answer": 1,
+    "description": "Because A cannot hear C's radio transmissions through a wall or across distance, carrier sensing says the channel is idle—causing both to transmit to AP B simultaneously.",
+    "difficulty": "easy",
+    "tags": ["wifi", "hidden-node", "wireless", "advanced"]
+  },
+  {
+    "question": "How does Wi-Fi's optional RTS/CTS (Request to Send / Clear to Send) handshake solve the Hidden Node Problem?",
+    "options": [
+      "It switches the Wi-Fi network to Ethernet",
+      "Sender A sends a short RTS to the AP, and the AP broadcasts CTS—silencing all nearby nodes (including hidden node C) for the duration of A's data frame",
+      "It doubles the Wi-Fi password length",
+      "It turns off the Access Point's antenna"
+    ],
+    "answer": 1,
+    "description": "Even if hidden node C cannot hear A's RTS, C *can* hear the Access Point's CTS broadcast, which announces a virtual carrier-sense reservation (NAV) telling C to wait.",
+    "difficulty": "medium",
+    "tags": ["wifi", "rts-cts", "hidden-node", "advanced"]
+  },
+  {
+    "question": "Unlike wired Ethernet frames, why does Wi-Fi require a Layer 2 ACK for every unicast data frame?",
+    "options": [
+      "Because Wi-Fi does not support TCP",
+      "Because the sender cannot detect collisions or radio interference while transmitting, so an explicit L2 ACK is the only way to confirm the AP received the frame",
+      "Because IP headers are stripped on Wi-Fi",
+      "To assign DHCP leases"
+    ],
+    "answer": 1,
+    "description": "Wireless links suffer far higher interference and undetected collisions than copper/fiber; without immediate L2 ACKs and fast L2 retries, TCP would constantly stall and halve cwnd.",
+    "difficulty": "medium",
+    "tags": ["wifi", "l2-ack", "wireless", "advanced"]
+  },
+  {
+    "question": "What happens to latency and throughput when 40 laptops on the same Wi-Fi channel all try to upload large files at once?",
+    "options": [
+      "All 40 transmit at full speed simultaneously with zero contention",
+      "Because a single Wi-Fi channel is a shared half-duplex medium, devices must take turns via CSMA/CA backoff timers, causing airtime contention and high latency spikes",
+      "The Access Point converts all 40 into full-duplex Ethernet",
+      "Only the device with the highest IP address can connect"
+    ],
+    "answer": 1,
+    "description": "Wi-Fi airtime on a channel is shared half-duplex: only one station transmits at a time (outside OFDMA/MU-MIMO scheduling), so heavy contention increases backoff waits and jitter.",
+    "difficulty": "medium",
+    "tags": ["wifi", "half-duplex", "airtime", "advanced"]
+  },
+  {
+    "question": "Why does naive short-interval HTTP Polling (e.g., GET /messages every 1 second) scale poorly for real-time apps compared to WebSockets?",
+    "options": [
+      "HTTP cannot return JSON",
+      "Most polls return empty responses while wasting bandwidth on repeated HTTP headers, server CPU, and connection churn—while still adding up to 1s of delay",
+      "Browsers block GET requests after 10 seconds",
+      "HTTP only works on UDP"
+    ],
+    "answer": 1,
+    "description": "Polling creates constant wasted traffic and server load even when nothing changed, whereas WebSockets push new events instantly over an already-open connection.",
+    "difficulty": "easy",
+    "tags": ["websockets", "polling", "real-time", "advanced"]
+  },
+  {
+    "question": "How does a WebSocket (ws:// or wss://) connection get established?",
+    "options": [
+      "Over UDP port 53 with a DNS query",
+      "It starts as a standard HTTP/1.1 GET request with 'Upgrade: websocket' headers, and the server replies '101 Switching Protocols' to keep the TCP socket open as a full-duplex binary/text channel",
+      "It opens a separate BGP session",
+      "It requires a custom kernel driver in Windows"
+    ],
+    "answer": 1,
+    "description": "Starting with an HTTP Upgrade handshake allows WebSockets to pass cleanly through existing HTTP ports (80/443), load balancers, and corporate firewalls.",
+    "difficulty": "easy",
+    "tags": ["websockets", "http-upgrade", "101-switching-protocols", "advanced"]
+  },
+  {
+    "question": "Once a WebSocket handshake completes (101 Switching Protocols), how does data flow between client and server?",
+    "options": [
+      "Client must still send an HTTP GET before every server message",
+      "Full-duplex, bidirectional framing over the persistent TCP connection—either side can push text or binary frames at any time with minimal 2–14 byte framing overhead",
+      "Over stateless UDP datagrams",
+      "Server can only send data once every 60 seconds"
+    ],
+    "answer": 1,
+    "description": "After the upgrade, HTTP semantics end and both client and server send lightweight WebSocket frames independently in both directions.",
+    "difficulty": "easy",
+    "tags": ["websockets", "full-duplex", "advanced"]
+  },
+  {
+    "question": "How does Server-Sent Events (SSE) compare to WebSockets?",
+    "options": [
+      "SSE is bidirectional binary; WebSockets are server-to-client only",
+      "SSE is unidirectional (server-to-client text stream over plain HTTP with built-in auto-reconnect), while WebSockets are full-duplex two-way (text and binary)",
+      "SSE requires UDP; WebSockets require ICMP",
+      "SSE cannot work over HTTPS"
+    ],
+    "answer": 1,
+    "description": "SSE (EventSource) uses standard HTTP (text/event-stream) for server-to-client pushes and automatically reconnects with Last-Event-ID—making it simpler than WebSockets when you don't need client-to-server streaming.",
+    "difficulty": "medium",
+    "tags": ["sse", "websockets", "comparison", "advanced"]
+  },
+  {
+    "question": "You are building a web AI chat UI where the user sends a prompt via a normal POST request and the server streams back generated tokens live. Which protocol is the simplest, most idiomatic fit?",
+    "options": [
+      "Raw UDP sockets",
+      "Server-Sent Events (SSE) over standard HTTP/HTTPS",
+      "BGP Anycast",
+      "FTP"
+    ],
+    "answer": 1,
+    "description": "LLM token streaming is one-way (server -> browser) text after a POST request, which is exactly what SSE excels at without needing WebSocket upgrade infrastructure.",
+    "difficulty": "medium",
+    "tags": ["sse", "streaming", "scenario", "advanced"]
+  },
+  {
+    "question": "What two core technologies power gRPC?",
+    "options": [
+      "HTTP/1.1 + XML",
+      "HTTP/2 (transport/multiplexing) + Protocol Buffers / Protobuf (binary serialization)",
+      "UDP + JSON",
+      "WebSockets + HTML"
+    ],
+    "answer": 1,
+    "description": "gRPC uses Protocol Buffers for compact, strongly-typed binary messages and HTTP/2 for multiplexed, low-latency streaming transport.",
+    "difficulty": "easy",
+    "tags": ["grpc", "http2", "protobuf", "advanced"]
+  },
+  {
+    "question": "Why do internal microservices using gRPC + Protobuf typically achieve lower latency and CPU usage than REST + JSON?",
+    "options": [
+      "Protobuf skips TCP handshakes",
+      "Protobuf encodes fields into compact binary with numeric tags (no repeated key strings or text parsing), and HTTP/2 multiplexes calls over a single persistent connection",
+      "gRPC disables TLS encryption",
+      "JSON cannot represent numbers"
+    ],
+    "answer": 1,
+    "description": "JSON repeats field names in plaintext on every message and requires string parsing. Protobuf uses pre-compiled binary schemas, shrinking payloads and speeding up serialization.",
+    "difficulty": "medium",
+    "tags": ["grpc", "protobuf", "performance", "advanced"]
+  },
+  {
+    "question": "Which four RPC communication modes does gRPC natively support thanks to HTTP/2 streams?",
+    "options": [
+      "Broadcast, Multicast, Anycast, Unicast",
+      "Unary (1-to-1), Server Streaming, Client Streaming, and Bidirectional Streaming",
+      "SYN, SYN-ACK, ACK, FIN",
+      "GET, POST, PUT, DELETE only"
+    ],
+    "answer": 1,
+    "description": "Because HTTP/2 supports independent bidirectional streams, gRPC handles classic request-response (Unary) as well as server, client, and full-duplex streaming.",
+    "difficulty": "medium",
+    "tags": ["grpc", "streaming", "http2", "advanced"]
+  },
+  {
+    "question": "Why can't standard browser JavaScript directly call a raw backend gRPC server without a translation proxy (like Envoy + gRPC-Web)?",
+    "options": [
+      "Browsers don't support TCP",
+      "Browser fetch/XHR APIs do not expose raw HTTP/2 frame-level control or HTTP trailers, which standard gRPC relies on to send status codes",
+      "Browsers block Protocol Buffers by law",
+      "gRPC only runs on port 22"
+    ],
+    "answer": 1,
+    "description": "Standard gRPC uses HTTP/2 trailing headers (grpc-status) and raw frame control that browser JS networking APIs abstract away—so gRPC-Web translates via a proxy like Envoy.",
+    "difficulty": "hard",
+    "tags": ["grpc", "grpc-web", "browsers", "http2", "advanced"]
+  },
+  {
+    "question": "Why do live video/audio conferencing apps (like Google Meet or Discord) use WebRTC instead of WebSockets?",
+    "options": [
+      "WebSockets cannot carry audio",
+      "WebSockets run over TCP (causing Head-of-Line blocking and freeze spikes on packet loss), whereas WebRTC sends media peer-to-peer over UDP (SRTP) for minimal latency",
+      "WebRTC doesn't need an Internet connection",
+      "WebSockets only work in Python"
+    ],
+    "answer": 1,
+    "description": "In live voice/video, waiting for TCP retransmissions stalls the whole media stream. WebRTC uses UDP-based SRTP so lost frames are skipped rather than delaying live conversation.",
+    "difficulty": "medium",
+    "tags": ["webrtc", "websockets", "udp", "tcp", "advanced"]
+  },
+  {
+    "question": "In WebRTC peer-to-peer connections across home NATs, what are the distinct roles of STUN and TURN servers?",
+    "options": [
+      "STUN encrypts video; TURN compresses audio",
+      "STUN tells a peer its public IP:port behind NAT so direct P2P can be attempted; TURN acts as a fallback relay server when strict NATs/firewalls block direct P2P",
+      "STUN is for HTTP; TURN is for DNS",
+      "Both do the exact same thing"
+    ],
+    "answer": 1,
+    "description": "ICE uses STUN first to discover public NAT mappings for cheap direct P2P. If symmetric NAT or strict corporate firewalls block P2P, ICE falls back to relaying media through a TURN server.",
+    "difficulty": "hard",
+    "tags": ["webrtc", "stun", "turn", "nat", "advanced"]
+  },
+  {
+    "question": "Why does running thousands of stateful WebSocket connections require careful load-balancer configuration compared to stateless REST APIs?",
+    "options": [
+      "WebSockets don't use IP addresses",
+      "Each WebSocket pins a long-lived TCP connection to a specific backend server, so servers need high FD limits (epoll), graceful connection draining, and a pub/sub bus (e.g., Redis) to message users on other nodes",
+      "WebSockets bypass TLS",
+      "WebSockets expire every 5 seconds"
+    ],
+    "answer": 1,
+    "description": "Unlike stateless HTTP where any backend can handle the next request, WebSocket clients stay connected to one node—requiring pub/sub fanout across nodes and careful memory/FD tuning.",
+    "difficulty": "hard",
+    "tags": ["websockets", "scaling", "architecture", "advanced"]
+  },
+  {
+    "question": "You are designing communication between 20 internal microservices inside a Kubernetes cluster handling 50,000 high-throughput RPCs/sec with strict API schemas. Which choice fits best?",
+    "options": [
+      "HTTP/1.1 polling with XML",
+      "gRPC (HTTP/2 + Protobuf)",
+      "SSE",
+      "Wi-Fi RTS/CTS"
+    ],
+    "answer": 1,
+    "description": "gRPC is purpose-built for high-throughput, strongly typed service-to-service communication using multiplexed HTTP/2 and compact Protobuf binary payloads.",
+    "difficulty": "easy",
+    "tags": ["grpc", "microservices", "scenario", "advanced"]
+  },
+  {
+    "question": "Why do Wi-Fi 6 (802.11ax) and modern Wi-Fi standards add OFDMA on top of CSMA/CA?",
+    "options": [
+      "To remove MAC addresses",
+      "To split a single channel into smaller sub-channels (Resource Units) so an Access Point can serve multiple clients simultaneously instead of strictly one-at-a-time",
+      "To replace TLS with WEP",
+      "To disable L2 ACKs"
+    ],
+    "answer": 1,
+    "description": "Classic CSMA/CA gave the entire channel to one device per transmission. OFDMA subdivides spectrum into Resource Units so multiple devices with small frames can transmit in parallel.",
+    "difficulty": "hard",
+    "tags": ["wifi", "ofdma", "csma-ca", "advanced"]
+  },
+  {
+    "question": "Which summary accurately matches each protocol to its core mechanism and best use case?",
+    "options": [
+      "Wi-Fi uses CSMA/CD; WebSockets use UDP; gRPC uses JSON over HTTP/1.1",
+      "Wi-Fi uses CSMA/CA + L2 ACKs for noisy half-duplex air; WebSockets upgrade HTTP to full-duplex TCP; SSE streams 1-way HTTP text; gRPC uses HTTP/2 + Protobuf for fast RPC; WebRTC uses UDP for P2P media",
+      "SSE is bidirectional binary; WebRTC uses TCP",
+      "gRPC runs natively in browsers without proxies using raw UDP"
+    ],
+    "answer": 1,
+    "description": "Each protocol matches its domain constraints: CSMA/CA for radio air, WebSockets for 2-way web push, SSE for 1-way server streams, gRPC for microservice RPCs, and WebRTC for real-time media.",
+    "difficulty": "easy",
+    "tags": ["wifi", "websockets", "grpc", "webrtc", "summary", "advanced"]
+  }
+]
+
+
+---
+# Advanced #7: Network Performance & Troubleshooting (BDP, Bufferbloat, Debugging)
+---
+
+[
+  {
+    "question": "Which four components make up the total end-to-end delay of a packet crossing a network?",
+    "options": [
+      "DNS delay, ARP delay, TLS delay, and HTTP delay",
+      "Processing delay, Queuing delay, Transmission (serialization) delay, and Propagation delay",
+      "MTU delay, MSS delay, NAT delay, and DHCP delay",
+      "BGP delay, OSPF delay, MAC delay, and Port delay"
+    ],
+    "answer": 1,
+    "description": "Every hop contributes processing (header check), queuing (waiting in router buffers), transmission (pushing bits onto the wire = L/R), and propagation (traveling at signal speed = d/s).",
+    "difficulty": "easy",
+    "tags": ["performance", "latency", "delay", "advanced"]
+  },
+  {
+    "question": "You upgrade your office Internet from 100 Mbps to 10 Gbps fiber, yet your ping to a server 6,000 km away stays at ~65 ms. Why didn't the 100x bandwidth upgrade lower the idle ping?",
+    "options": [
+      "Because ICMP ping is capped at 100 Mbps",
+      "Because idle ping is dominated by Propagation Delay (distance divided by speed of light in fiber), not Transmission Delay—more bandwidth widens the pipe, it doesn't make light travel faster",
+      "Because routers slow down 10 Gbps packets",
+      "Because TCP Window Scaling only works on Wi-Fi"
+    ],
+    "answer": 1,
+    "description": "Bandwidth (throughput) is how wide the pipe is; propagation latency is how long the pipe is. Upgrading bandwidth shrinks serialization time for big files, not the physical speed-of-light RTT.",
+    "difficulty": "easy",
+    "tags": ["performance", "propagation-delay", "bandwidth", "latency", "advanced"]
+  },
+  {
+    "question": "What does the Bandwidth-Delay Product (BDP = Bandwidth × RTT) represent?",
+    "options": [
+      "The maximum MTU of an Ethernet frame",
+      "The amount of unacknowledged data (in bytes/bits) that must be kept 'in flight' simultaneously to completely fill the network pipe",
+      "The number of routers between client and server",
+      "The size of a DNS cache"
+    ],
+    "answer": 1,
+    "description": "BDP is the pipe's volume. If your TCP window (min(rwnd, cwnd)) is smaller than the BDP, the sender finishes its window and sits idle waiting for ACKs, underutilizing the link.",
+    "difficulty": "easy",
+    "tags": ["bdp", "tcp", "throughput", "advanced"]
+  },
+  {
+    "question": "Calculate the Bandwidth-Delay Product (BDP) in megabytes for a 100 Mbps link (12.5 MB/s) with a 100 ms (0.1 s) round-trip time.",
+    "options": [
+      "64 KB",
+      "1.25 MB",
+      "12.5 MB",
+      "100 MB"
+    ],
+    "answer": 1,
+    "description": "100 Mbps = 12.5 MB/s. Multiplying by 0.1 s RTT gives 1.25 MB (10 megabits) of data needed in flight to saturate the link.",
+    "difficulty": "medium",
+    "tags": ["bdp", "calculation", "advanced"]
+  },
+  {
+    "question": "On a 1 Gbps fiber link with an 80 ms RTT (BDP = 10 MB), a legacy client advertises a fixed 64 KB TCP receive window (Window Scaling disabled). What is the maximum TCP throughput it can ever achieve?",
+    "options": [
+      "1 Gbps (125 MB/s)",
+      "About 6.5 Mbps (~65,535 bytes / 0.08 s ≈ 819 KB/s)",
+      "500 Mbps",
+      "0 Mbps—the connection drops"
+    ],
+    "answer": 1,
+    "description": "Throughput is bounded by Window / RTT. Without TCP Window Scaling, a 64 KB cap over an 80 ms RTT starves the 1 Gbps pipe down to ~6.5 Mbps!",
+    "difficulty": "hard",
+    "tags": ["bdp", "window-scaling", "throughput", "calculation", "advanced"]
+  },
+  {
+    "question": "What is 'Bufferbloat'?",
+    "options": [
+      "A bug where browsers cache too many images on disk",
+      "Excessively large packet buffers in routers/modems that queue megabytes of packets instead of dropping them, causing latency (ping) to spike massively under load",
+      "Running out of RAM on a DNS server",
+      "Packet loss caused by a severed fiber cable"
+    ],
+    "answer": 1,
+    "description": "When cheap routers have huge unmanaged buffers, a bulk upload/download fills the queue with hundreds of milliseconds of packets, ruining interactive gaming, VoIP, and web responsiveness.",
+    "difficulty": "easy",
+    "tags": ["bufferbloat", "queuing", "latency", "advanced"]
+  },
+  {
+    "question": "Which symptom is the classic signature of Bufferbloat on a home network?",
+    "options": [
+      "Idle ping is 500 ms even when no device is using the network",
+      "Idle ping is a crisp 15 ms, but as soon as someone starts a large upload or cloud backup, ping skyrockets to 800+ ms and voice calls stutter",
+      "DNS fails with ERR_NAME_NOT_RESOLVED",
+      "Only localhost 127.0.0.1 is slow"
+    ],
+    "answer": 1,
+    "description": "An empty buffer adds 0 ms, so idle pings look great. Under saturation, bloated queues back up and delay every packet behind megabytes of queued bulk data.",
+    "difficulty": "easy",
+    "tags": ["bufferbloat", "troubleshooting", "scenario", "advanced"]
+  },
+  {
+    "question": "Why do oversized router buffers actually WORSEN latency when paired with classic loss-based TCP algorithms (like Cubic or Reno)?",
+    "options": [
+      "Because Cubic/Reno keep increasing cwnd until a packet DROPS—so a bloated buffer that delays packets for 1 second instead of dropping them tricks TCP into keeping the queue full",
+      "Because Cubic disables TCP ACKs",
+      "Because routers encrypt buffered packets twice",
+      "Because oversized buffers force UDP to switch to TCP"
+    ],
+    "answer": 0,
+    "description": "Loss-based congestion control only backs off when it sees packet loss (or ECN). Huge buffers hide congestion from TCP while turning router RAM into a multi-second delay line.",
+    "difficulty": "hard",
+    "tags": ["bufferbloat", "tcp-cubic", "congestion-control", "advanced"]
+  },
+  {
+    "question": "How do Active Queue Management (AQM) algorithms like FQ-CoDel or CAKE fix Bufferbloat?",
+    "options": [
+      "They delete all UDP packets",
+      "They track how long packets sit in the queue (sojourn time), drop/ECN-mark bulk flows early before queues bloat, and use Fair Queuing so small interactive packets skip ahead",
+      "They increase router buffer sizes to 10 GB",
+      "They disable TCP Slow Start"
+    ],
+    "answer": 1,
+    "description": "FQ-CoDel/CAKE keep queues shallow by dropping/marking packets whose queue dwell time exceeds a few milliseconds, while giving each flow its own queue so VoIP/DNS aren't stuck behind a download.",
+    "difficulty": "medium",
+    "tags": ["aqm", "fq-codel", "bufferbloat", "advanced"]
+  },
+  {
+    "question": "How does Google's TCP BBR congestion control differ from classic loss-based TCP (Reno/Cubic)?",
+    "options": [
+      "BBR runs over ICMP instead of TCP",
+      "BBR continuously estimates actual Bottleneck Bandwidth and minimum RTT to pace traffic right at the pipe's capacity without filling router buffers, avoiding bufferbloat",
+      "BBR ignores packet loss completely and doubles cwnd forever",
+      "BBR only works on 10 Mbps links"
+    ],
+    "answer": 1,
+    "description": "Instead of waiting for router buffers to overflow and drop packets, BBR probes bandwidth and min-RTT to operate at the optimal BDP point (high throughput + low queuing delay).",
+    "difficulty": "hard",
+    "tags": ["bbr", "congestion-control", "bufferbloat", "advanced"]
+  },
+  {
+    "question": "What does ECN (Explicit Congestion Notification) allow a congested router to do?",
+    "options": [
+      "Shut down the client's Wi-Fi adapter",
+      "Set a Congestion Experienced (CE) bit in the IP header instead of dropping the packet, signaling TCP/QUIC to slow down before packet loss occurs",
+      "Redirect traffic to 1.1.1.1",
+      "Increase the Ethernet MTU to 9,000 bytes"
+    ],
+    "answer": 1,
+    "description": "ECN avoids unnecessary packet drops and retransmissions by letting routers mark packets when queues begin building, so endpoints reduce cwnd proactively.",
+    "difficulty": "medium",
+    "tags": ["ecn", "congestion-control", "aqm", "advanced"]
+  },
+  {
+    "question": "In systematic network troubleshooting, pinging your default gateway (192.168.1.1) succeeds in 1 ms, while pinging a public IP (8.8.8.8) has 100% packet loss. What have you isolated?",
+    "options": [
+      "Your laptop's Wi-Fi card is broken",
+      "Your local LAN and connection to the router are working; the fault is on the router's WAN/ISP link, NAT, or upstream routing",
+      "Only DNS is broken",
+      "Your browser cache is full"
+    ],
+    "answer": 1,
+    "description": "Pinging the local gateway verifies L1/L2/L3 inside the LAN. Failing on 8.8.8.8 (a raw IP, so DNS isn't involved) isolates the outage to the WAN/ISP or router uplink.",
+    "difficulty": "easy",
+    "tags": ["troubleshooting", "ping", "gateway", "scenario", "advanced"]
+  },
+  {
+    "question": "On a server, pinging a public IP (8.8.8.8) succeeds and an HTTPS request directly to a raw IP returns HTML, yet domain name lookups for google.com time out. Which layer/service is broken?",
+    "options": [
+      "Ethernet cable (Layer 1)",
+      "DNS resolution (e.g., unreachable DNS server or firewall blocking UDP/TCP port 53)",
+      "TCP 3-way handshake",
+      "Default gateway routing"
+    ],
+    "answer": 1,
+    "description": "Raw IP reachability and HTTPS over TCP:443 both succeed, proving the network path is healthy and isolating the problem strictly to DNS.",
+    "difficulty": "easy",
+    "tags": ["troubleshooting", "dns", "scenario", "advanced"]
+  },
+  {
+    "question": "An HTTPS client completes DNS, TCP handshake, and TLS handshake in 25 ms, sends an HTTP GET, waits 30 seconds, and receives '504 Gateway Timeout'. What does this mean?",
+    "options": [
+      "The user's laptop has no Internet",
+      "The edge Reverse Proxy / Load Balancer is reachable and healthy, but the upstream backend application server failed to respond in time",
+      "The TLS certificate is expired",
+      "A PMTUD black hole dropped the SYN"
+    ],
+    "answer": 1,
+    "description": "504 Gateway Timeout is generated by a reverse proxy/LB when its upstream backend server hangs or exceeds the proxy timeout—network connectivity to the edge is working fine.",
+    "difficulty": "medium",
+    "tags": ["troubleshooting", "504", "reverse-proxy", "scenario", "advanced"]
+  },
+  {
+    "question": "Which Linux command-line tool is best suited for inspecting local listening ports, TCP socket states (like CLOSE_WAIT or TIME_WAIT), and socket send/receive queue sizes?",
+    "options": [
+      "traceroute",
+      "ss (Socket Statistics, the modern Linux replacement for netstat)",
+      "dig",
+      "arp"
+    ],
+    "answer": 1,
+    "description": "ss (Socket Statistics, the modern replacement for netstat) reads directly from kernel socket tables to show bound ports, TCP states, process PIDs, and queue backlogs.",
+    "difficulty": "medium",
+    "tags": ["ss", "troubleshooting", "linux", "advanced"]
+  },
+  {
+    "question": "How does 'mtr' (My Traceroute) improve on running plain 'ping' or 'traceroute' separately when debugging intermittent packet loss?",
+    "options": [
+      "It encrypts all ICMP packets",
+      "It continuously sends probes across all hops like a live, repeating traceroute + ping, showing per-hop packet loss % and latency jitter over time",
+      "It automatically fixes broken BGP routes",
+      "It replaces DNS servers"
+    ],
+    "answer": 1,
+    "description": "mtr combines traceroute's hop discovery with continuous ping statistics, making it easy to see where latency jumps or where real packet loss begins along a path.",
+    "difficulty": "medium",
+    "tags": ["mtr", "traceroute", "troubleshooting", "advanced"]
+  },
+  {
+    "question": "You run 'mtr' to a server. Hop 3 shows 45% packet loss, while Hops 4, 5, 6, and the final destination all show 0.0% packet loss and steady 30 ms latency. What should you conclude?",
+    "options": [
+      "Hop 3 is dropping 45% of your real traffic",
+      "Hop 3 is simply rate-limiting ICMP Time Exceeded replies generated by its own CPU—your actual transit traffic is passing through with 0% loss",
+      "Your Ethernet cable is loose",
+      "DNS is failing at Hop 3"
+    ],
+    "answer": 1,
+    "description": "Real packet loss at Hop 3 would propagate to every downstream hop (4, 5, 6, destination). Loss at a single intermediate hop with 0% at the destination is harmless ICMP control-plane rate-limiting.",
+    "difficulty": "hard",
+    "tags": ["mtr", "icmp", "troubleshooting", "scenario", "advanced"]
+  },
+  {
+    "question": "Why does 'tail latency' (e.g., p99 network/RPC latency) matter much more in fan-out microservice architectures than average (mean) latency?",
+    "options": [
+      "Because averages are always slower than p99",
+      "Because if one user request fans out to 20 parallel RPCs, each having a 1% chance of a slow p99 stall, the probability that the user's page waits on at least one slow stall jumps to ~18% (1 - 0.99^20)",
+      "Because p99 only measures localhost",
+      "Because TCP ignores mean latency"
+    ],
+    "answer": 1,
+    "description": "In distributed fan-out systems, the slowest child call determines overall response time—so rare p99 network/GC stalls become common user-facing slowdowns.",
+    "difficulty": "hard",
+    "tags": ["tail-latency", "microservices", "performance", "advanced"]
+  },
+  {
+    "question": "When benchmarking raw network throughput between two servers (e.g., testing if a 10 Gbps link actually delivers 10 Gbps), which tool is standard?",
+    "options": [
+      "nslookup",
+      "iperf3",
+      "arp",
+      "whois"
+    ],
+    "answer": 1,
+    "description": "iperf3 generates controlled TCP/UDP streams between a client and server (with tunable parallel streams and window sizes) to measure true achievable link bandwidth, jitter, and loss.",
+    "difficulty": "easy",
+    "tags": ["iperf3", "throughput", "benchmarking", "advanced"]
+  },
+  {
+    "question": "Which summary best captures Network Performance and Troubleshooting?",
+    "options": [
+      "Bandwidth fixes speed-of-light latency, and bigger router buffers always improve gaming",
+      "Total delay = processing + queuing + transmission + propagation; saturating high-BDP pipes requires large enough TCP windows; bloated queues cause Bufferbloat (fixed by AQM/BBR); and layered checks (gateway -> IP -> DNS -> port -> tcpdump) isolate faults fast",
+      "504 Gateway Timeout means the client's Wi-Fi is disconnected",
+      "Intermediate hop loss in mtr always means real packet loss even when the destination has 0% loss"
+    ],
+    "answer": 1,
+    "description": "Understanding BDP, avoiding Bufferbloat with AQM/BBR, and isolating faults layer-by-layer (LAN -> WAN -> DNS -> App -> Wire) are the pillars of network performance and debugging.",
+    "difficulty": "easy",
+    "tags": ["performance", "troubleshooting", "summary", "advanced"]
+  }
+]

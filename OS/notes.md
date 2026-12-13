@@ -57,3 +57,64 @@ Hardware:     [   CPU   |   RAM   |   SSD   |   NIC  ]
 
 - **Common mistakes:** Swapping **Stack** (local vars/function calls) with **Text** (code instructions), or thinking `Waiting → Running` happens directly when I/O finishes (it goes `Waiting → Ready`).
 - **Interview/exam one-liner:** *"A process is a running program with its own Text/Data/Heap/Stack memory and a kernel PCB storing its PID, state, program counter, and registers so the OS can pause and resume it."*
+
+---
+
+## 4. Threads & Concurrency Basics (Beginner)
+
+- **Thread:** Smallest unit of CPU execution inside a process ("two chefs in one kitchen" vs. two processes = "two separate kitchens").
+- **Shared across threads in 1 process:** **Text** (code), **Data** (globals), **Heap**, **Open Files**, and **Memory mappings**.
+- **Private per thread:** **Stack** (local vars & function calls), **CPU Registers**, and **Program Counter (PC)**.
+- **Why Thread Context Switches Are Faster:** Switching threads only swaps a few registers + Stack/PC; switching processes also forces the CPU to swap **memory mappings** (address space / page tables).
+- **Trade-off (Chrome example):** Threads are lighter and share data easily, but 1 crashed thread kills the whole process and threads have zero memory isolation. Chrome uses **separate processes** per tab for **security + fault isolation**.
+
+- **Common mistakes:** Thinking threads share their **Stack** or **Registers** (they don't—each thread has its own private Stack, Registers, and PC; they share Text, Data, Heap, and Open Files).
+- **Interview/exam one-liner:** *"Threads inside a process share code, heap, globals, and memory mappings while keeping private stacks and registers—making context switches fast, at the cost of shared crash/security risk."*
+
+---
+
+## 5. CPU Scheduling Basics (Beginner)
+
+- **Non-Preemptive vs. Preemptive:** Non-preemptive runs until finish or I/O block; Preemptive can pause a running process via **Timer Interrupt**.
+- **Key Formulas:**
+  - **Turnaround Time** = `Completion Time - Arrival Time`
+  - **Waiting Time** = `Turnaround Time - Burst Time`
+  - **Response Time** = `First Run Time - Arrival Time` (key for interactive UIs)
+- **FCFS (First-Come, First-Served):** Non-preemptive FIFO. Simple, no starvation, but suffers from **Convoy Effect** (one huge job stalls many short jobs behind it).
+- **SJF (Shortest Job First):** Picks shortest burst (preemptive version = **SRTF**). Achieves **minimum possible average waiting time**, but long jobs can **starve** and OS must estimate burst lengths.
+- **Round Robin (RR):** Preemptive; gives each process a **Time Quantum (`q`)** in rotation. Zero starvation & great Response Time.
+  - `q` too small → excessive context-switching overhead.
+  - `q` too large → degenerates into FCFS (Convoy Effect).
+
+- **Common mistakes:** Forgetting to subtract `Arrival Time` in Turnaround Time (`Completion - Arrival`, not just `Completion`).
+- **Interview/exam one-liner:** *"FCFS risks the Convoy Effect, SJF minimizes average waiting time at the cost of potential starvation, and Round Robin guarantees fairness using a time quantum `q`."*
+
+---
+
+## 6. Memory Basics (Beginner)
+
+- **RAM vs. Disk:** RAM = fast (ns), volatile, smaller (GBs), where CPU fetches instructions. SSD/Disk = slower (μs–ms), non-volatile, huge (TBs).
+- **Contiguous Allocation:** Each process gets one unbroken block of physical RAM, protected by hardware **`Base` + `Limit`** registers (out-of-bounds access traps → OS kills process).
+- **Allocation Strategies:**
+  - **First-Fit:** First hole big enough (usually fastest in practice).
+  - **Best-Fit:** Smallest hole that fits (leaves tiny unusable slivers).
+  - **Worst-Fit:** Largest hole. *Why it exists:* Best-Fit can leave tiny unusable slivers (e.g., `200 - 180 = 20 MB`), whereas Worst-Fit leaves a *large, still-usable* hole (`500 - 180 = 320 MB`), though it hurts if a giant process arrives later.
+- **External Fragmentation:** Total free RAM is enough, but chopped into scattered small holes between processes (happens with variable-size contiguous blocks).
+- **Internal Fragmentation:** Unused space wasted *inside* a process's own allocated fixed-size block.
+
+- **Common mistakes:** Mixing up **External** (scattered holes *between* blocks) and **Internal** (wasted space *inside* a block).
+- **Interview/exam one-liner:** *"Contiguous memory allocation uses Base/Limit registers for protection and suffers from External Fragmentation (scattered free holes), whereas fixed-size blocks suffer from Internal Fragmentation (unused space inside a block)."*
+
+---
+
+## 7. File Systems & I/O Basics (Beginner)
+
+- **File:** Abstraction over scattered 4 KB disk blocks.
+- **Inode (Index Node):** File's metadata ID card (size, owner, permissions, timestamps, **link count**, and pointers to disk blocks). **Does NOT store the filename.**
+- **Directory:** Lookup table mapping **`Filename → Inode #`**. Renaming is instant because only the directory text changes.
+- **Hard Links & Deleting (`unlink`):** Multiple filenames pointing to the same inode (`link count = 2`). Deleting one name only removes its directory entry and decrements `link count`; data blocks are freed **only when `link count == 0`** (and no process has it open).
+- **File Descriptors (FDs):** Small integers in a process's PCB (`0=stdin`, `1=stdout`, `2=stderr`, `3+=open files/sockets`).
+- **Blocking vs. Non-Blocking I/O:** Blocking `read()` moves process `Running → Waiting` (freeing CPU); Non-blocking `read()` returns immediately (`EWOULDBLOCK` if not ready).
+
+- **Common mistakes:** Thinking deleting one hard link erases the file's data for other hard links (data stays until `link count == 0`), or thinking filenames are stored inside the inode.
+- **Interview/exam one-liner:** *"Directories map filenames to inodes (which hold metadata and block pointers), and a file's disk blocks are only freed when its hard-link count drops to zero."*
