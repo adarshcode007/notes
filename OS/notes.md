@@ -118,3 +118,70 @@ Hardware:     [   CPU   |   RAM   |   SSD   |   NIC  ]
 
 - **Common mistakes:** Thinking deleting one hard link erases the file's data for other hard links (data stays until `link count == 0`), or thinking filenames are stored inside the inode.
 - **Interview/exam one-liner:** *"Directories map filenames to inodes (which hold metadata and block pointers), and a file's disk blocks are only freed when its hard-link count drops to zero."*
+
+---
+
+## 8. Process Creation & IPC (Intermediate)
+
+- **Unix `fork()` → `exec()` → `wait()`:**
+  - **`fork()`:** Clones the parent into a child. Called **once**, returns **twice**: `0` in **Child**, `child_pid (> 0)` in **Parent**. Execution order afterward is decided by the OS Scheduler (non-deterministic!).
+  - **`exec()`:** Replaces child's memory (Text/Data/Heap/Stack) with a brand-new program (same PID, new program). *(Windows uses `CreateProcess()`.)*
+  - **`wait()`:** Parent pauses to collect child's exit code.
+- **Zombie vs. Orphan:**
+  - **Zombie:** Child exited, Parent hasn't called `wait()` yet → PCB lingers holding exit status.
+  - **Orphan:** Parent died before Child → OS (`init` / PID 1) adopts the child.
+- **IPC (Inter-Process Communication):**
+  - **Pipe (`ls | grep`):** 1-way stream through Kernel RAM; slower because Kernel copies bytes twice (`P1 → Kernel → P2`).
+  - **Message Queue:** Discrete messages in Kernel RAM (preserves boundaries/priorities).
+  - **Shared Memory:** Maps the **same physical RAM pages** into both processes. **Fastest IPC** (zero kernel copying after setup), but requires **locks/synchronization** to prevent race conditions.
+  - **Signals (`SIGINT`, `SIGKILL`, `SIGSEGV`):** Tiny async notifications for control/alerts, not data transfer.
+
+- **Common mistakes:** Thinking `fork()` returns `0` to the Parent (it returns `0` to the **Child** and `child_pid` to the **Parent**), or confusing **Zombie** (dead child waiting for `wait()`) with **Orphan** (live child whose parent died).
+- **Interview/exam one-liner:** *"`fork()` clones a process (returning `0` to child, `child_pid` to parent), `exec()` swaps its program, `wait()` reaps zombies, and Shared Memory is the fastest IPC because it avoids kernel copying (at the cost of needing locks)."*
+
+---
+
+## 9. Advanced CPU Scheduling (Intermediate)
+
+- **Priority Scheduling & Starvation:** Higher-priority jobs run first; low-priority jobs risk **starvation**. Fixed by **Aging** (gradually raising priority the longer a job waits).
+- **MLFQ (Multi-Level Feedback Queue):** Learns which jobs are interactive vs. CPU-heavy *without* knowing burst times in advance:
+  1. Run highest non-empty queue (Round Robin within same queue). Jobs in `Q1` run directly from `Q1` whenever `Q3`/`Q2` are empty/waiting!
+  2. New jobs start at the top (`Q3`, small quantum).
+  3. **CPU hogs sink:** Using the full quantum without blocking for I/O demotes the job (`Q3 → Q2 → Q1`).
+  4. **I/O jobs stay high:** Yielding early for I/O keeps the job in `Q3`.
+  5. **Periodic Priority Boost:** Every `S` seconds, move all jobs back to `Q3` → prevents **starvation** and adapts if a job's **behavior changes**.
+- **Processor Affinity (Multi-Core):** Keeps a thread on the same CPU core so its **L1/L2 cache** and **TLB** stay warm (avoids cold cache misses).
+
+- **Common mistakes:** Thinking a `Q1` job must be moved up to `Q3` to run (it runs straight from `Q1` whenever higher queues are empty/sleeping), or forgetting the second reason for periodic boost (behavior changes).
+- **Code demo:** [09_mlfq_demo.py](file:///d:/Notes/CoreCS/OS/code/09_mlfq_demo.py)
+- **Interview/exam one-liner:** *"MLFQ approximates SJF without knowing future bursts by keeping I/O-bound jobs in high-priority queues, demoting CPU hogs, and using periodic boosts to prevent starvation; Processor Affinity keeps core caches warm."*
+
+---
+
+## 10. Race Conditions & Critical Sections (Intermediate)
+
+- **Why `count += 1` Fails:** It is 3 separate CPU instructions (`LOAD → ADD → STORE`). A context switch between `LOAD` and `STORE` lets two threads overwrite each other (**lost update**).
+- **Race Condition:** Bug where the final output depends on unpredictable thread/process scheduling timing.
+- **Critical Section (CS):** Code block accessing shared mutable data.
+- **3 Requirements for a Safe CS:**
+  1. **Mutual Exclusion:** At most 1 thread in CS at a time.
+  2. **Progress:** If CS is empty, a waiting thread is allowed to enter (no deadlock).
+  3. **Bounded Waiting:** No thread starves forever while others keep entering.
+- **Why Plain Software Flags Fail:** `while locked: pass; locked = True` is non-atomic—two threads can both read `locked == False` before either sets `True`.
+- **Hardware Atomics (`CAS` — Compare-and-Swap):** `CAS(addr, expected, new)` checks and updates in **1 indivisible CPU step**; losing threads see `false` and retry. Foundation for Mutexes and Semaphores.
+
+- **Common mistakes:** Assuming a single line of high-level code (`count += 1`) is atomic (it isn't!), or trying to build a lock out of plain boolean reads/writes.
+- **Interview/exam one-liner:** *"A race condition happens when non-atomic read-modify-write steps interleave; hardware atomics like `CAS` provide an indivisible check-and-set to guarantee Mutual Exclusion, Progress, and Bounded Waiting."*
+
+---
+
+## 11. Synchronization Primitives (Intermediate)
+
+- **Mutex (Mutual Exclusion):** Binary lock with **ownership**—only the thread that locked it can unlock it. Waiting threads sleep.
+- **Semaphore (`S = N`):** Counter (`wait()`/`P` decrements & sleeps if `0`; `signal()`/`V` increments & wakes). **No ownership**—any thread can `signal()`. Used for capacity limits (`N` slots) or signaling (`S=0`).
+- **Condition Variable (CondVar):** Paired with a Mutex. `wait(cond, mutex)` **atomically unlocks the Mutex and sleeps** until `signal()` / `broadcast()` wakes it, then re-acquires the Mutex. *(Never busy-wait while holding a Mutex — that deadlocks!)*
+- **Producer–Consumer (Bounded Buffer):** Producers wait if full, Consumers wait if empty. Solved with 1 Mutex + 2 Semaphores (`empty=N, full=0`) or Mutex + CondVars (`not_full`, `not_empty`).
+- **Readers–Writers:** Multiple **Readers** allowed concurrently (reads don't mutate); **Writer** requires exclusive access (0 readers, 0 other writers). Watch out for **writer starvation** if new readers keep jumping ahead.
+
+- **Common mistakes:** Busy-waiting (`while empty: pass`) while holding a Mutex (instant deadlock!), or thinking any thread can unlock someone else's Mutex (only **Semaphores** lack ownership).
+- **Interview/exam one-liner:** *"Mutexes enforce single-thread ownership, Semaphores count resources without ownership, and Condition Variables atomically release a mutex and sleep until a state change."*

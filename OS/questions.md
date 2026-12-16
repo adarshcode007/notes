@@ -1,6 +1,6 @@
 # Operating Systems — Question Log
 
-Total: 7 | 🔴 6 | 🟡 1 | 🟢 0
+Total: 14 | 🔴 13 | 🟡 1 | 🟢 0
 
 ---
 
@@ -71,5 +71,75 @@ Total: 7 | 🔴 6 | 🟡 1 | 🟢 0
 - **My answer:** Deleting one file deletes the pointers so we can't read from the other file.
 - **Correct answer:** **No — the data is NOT erased!** Deleting `notes.txt` only removes its directory entry and decrements the inode's **link count** (`2 → 1`). The OS only frees the inode and disk blocks when the **link count reaches `0`**, so `backup.txt` still reads the file normally.
 - **Why I got it wrong / key insight:** Hard links are reference-counted; deleting one name just unlinks that name (`unlink()`), leaving the inode alive until all links are gone.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q8 — Process Creation & IPC — Intermediate
+- **Date:** 2026-12-16
+- **Why logged:** wrong, flagged by me
+- **Question:** In `pid = fork(); if (pid == 0) printf("A"); else printf("B");`, which process prints `"A"`, which prints `"B"`, and can you guarantee the order?
+- **My answer:** *(Didn't understand)*
+- **Correct answer:** **Child** prints `"A"` (`fork()` returns `0` to the child); **Parent** prints `"B"` (`fork()` returns the child's positive PID to the parent). **Order is NOT guaranteed** because the **OS CPU Scheduler** decides which process runs first after `fork()`.
+- **Why I got it wrong / key insight:** `fork()` is called once and returns *twice*—`0` in the child, `child_pid` in the parent—and both resume at the exact next line concurrently.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q9 — Advanced CPU Scheduling — Intermediate
+- **Date:** 2026-12-16
+- **Why logged:** flagged by me
+- **Question:** Why does MLFQ need Rule 5 (Periodic Priority Boost every `S` seconds)? What two problems would happen without it?
+- **My answer:** Prevents long-term starvation of lower-priority queues if many I/O-intensive processes keep arriving and staying in higher queues.
+- **Correct answer:** (1) **Prevents starvation** of `Q1` when lots of interactive/I/O jobs keep `Q3`/`Q2` busy. (2) **Adapts to behavior changes** — if a CPU-heavy job later becomes interactive, the boost lets it stay in `Q3` instead of being stuck in `Q1` forever.
+- **Why I got it wrong / key insight:** *(Mostly right — flagged for revision)* Two reasons for periodic boost: **anti-starvation** + **behavior change**.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q10 — Advanced CPU Scheduling — Intermediate
+- **Date:** 2026-12-16
+- **Why logged:** flagged by me
+- **Question:** On an 8-core CPU, why does the OS try to keep Thread A on Core 2 (Processor Affinity) instead of bouncing it across random cores?
+- **My answer:** Each thread warms up the CPU cache and TLB on that core; bouncing to another core causes cache/TLB misses and forces rebuilding them from scratch.
+- **Correct answer:** Keeping a thread on the same core (**Processor Affinity**) preserves its warm **L1/L2 cache** and **TLB** entries, avoiding expensive cold cache misses on other cores.
+- **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* Processor affinity = keep L1/L2 cache & TLB warm.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q11 — Race Conditions & Critical Sections — Intermediate
+- **Date:** 2026-12-16
+- **Why logged:** flagged by me
+- **Question:** Why is `while locked: pass; locked = True` unsafe, and how does hardware `CAS` fix it?
+- **My answer:** `CAS(addr, expected, new)` checks if `addr` still equals `expected` and updates it atomically; if another thread modified it, CAS rejects and the thread retries.
+- **Correct answer:** The plain boolean lock fails because two threads can both see `locked == False` before either sets `locked = True` (context switch in between!). Hardware **`CAS`** performs the **check + swap as one indivisible CPU instruction**, so only one thread can win.
+- **Why I got it wrong / key insight:** *(Mostly right — flagged for revision)* Remember *both* why the plain flag fails (non-atomic check-then-set) and how CAS fixes it (1 indivisible hardware step).
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q12 — Race Conditions & Critical Sections — Intermediate
+- **Date:** 2026-12-16
+- **Why logged:** flagged by me
+- **Question:** Define the 3 requirements of a safe Critical Section: Mutual Exclusion, Progress, and Bounded Waiting.
+- **My answer:** Mutual Exclusion = at most 1 thread in critical section; Progress = if nobody is inside, a waiting thread is allowed to enter; Bounded Waiting = a thread won't starve while newer threads keep entering.
+- **Correct answer:** **Mutual Exclusion** (max 1 thread in CS at a time); **Progress** (if CS is free, waiting threads can decide who enters next without hanging); **Bounded Waiting** (limit on how many times others can enter before a waiting thread gets its turn — no starvation).
+- **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* All 3 rules are required for a correct lock/synchronization algorithm.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q13 — Synchronization Primitives — Intermediate
+- **Date:** 2026-12-16
+- **Why logged:** wrong
+- **Question:** In Producer-Consumer, why is `while len(queue) == 0: pass` while holding the Mutex disastrous, and how does `wait(cond, mutex)` fix it?
+- **My answer:** *(Didn't know)*
+- **Correct answer:** Spinning while holding the Mutex **deadlocks** (the Producer can never acquire the Mutex to add an item!) and burns 100% CPU. **`wait(cond, mutex)`** atomically **unlocks the Mutex and puts the Consumer to sleep** until the Producer adds an item and calls `signal()`, then re-acquires the Mutex upon waking.
+- **Why I got it wrong / key insight:** Never sleep or busy-wait while holding a Mutex; Condition Variables atomically release the Mutex + sleep.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q14 — Synchronization Primitives — Intermediate
+- **Date:** 2026-12-16
+- **Why logged:** flagged by me
+- **Question:** In Readers-Writers, can 10 Readers access shared data at once, and what must happen before a Writer enters?
+- **My answer:** Yes, 10 readers can read at once because reads don't mutate data; before a writer enters, active readers/writers must finish and new readers shouldn't starve the writer.
+- **Correct answer:** **Yes** — concurrent reads don't conflict. A **Writer** needs **exclusive** access (0 active readers, 0 other writers); blocking new readers when a writer is waiting prevents **writer starvation**.
+- **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* Shared reads, exclusive writes; watch out for writer starvation.
 - **Status:** 🔴 To revise
 - **Revision history:** *(none yet)*

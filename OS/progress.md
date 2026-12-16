@@ -2,9 +2,9 @@
 
 - **Subject:** Operating Systems (OS)
 - **Current Level:** Intermediate
-- **Current Topic:** 1. Process Creation & IPC
-- **Last Session Date:** 2026-12-14
-- **Overall Completion:** 33% (7 / 21 topics)
+- **Current Topic:** 5. Deadlocks
+- **Last Session Date:** 2026-12-16
+- **Overall Completion:** 52% (11 / 21 topics)
 
 ---
 
@@ -28,10 +28,10 @@
 
 | # | Topic | Status | Quiz | Code demo | Notes |
 |---|---|---|---|---|---|
-| 1 | Process Creation & IPC (fork/exec/wait, Pipes, Shared Memory, Signals) | ⬜ Not started | — | — | — |
-| 2 | Advanced CPU Scheduling (Priority, Starvation/Aging, MLFQ) | ⬜ Not started | — | — | — |
-| 3 | Race Conditions & Critical Sections (Mutual Exclusion, Atomics/CAS) | ⬜ Not started | — | — | — |
-| 4 | Synchronization Primitives (Mutex, Semaphore, CondVar, Classic Problems) | ⬜ Not started | — | — | — |
+| 1 | Process Creation & IPC (fork/exec/wait, Pipes, Shared Memory, Signals) | ✅ Done | 2/3 (67%) | — | [notes.md](notes.md#8-process-creation--ipc-intermediate) |
+| 2 | Advanced CPU Scheduling (Priority, Starvation/Aging, MLFQ) | ✅ Done | 2.5/3 (83%) | [09_mlfq_demo.py](code/09_mlfq_demo.py) | [notes.md](notes.md#9-advanced-cpu-scheduling-intermediate) |
+| 3 | Race Conditions & Critical Sections (Mutual Exclusion, Atomics/CAS) | ✅ Done | 2.5/3 (83%) | — | [notes.md](notes.md#10-race-conditions--critical-sections-intermediate) |
+| 4 | Synchronization Primitives (Mutex, Semaphore, CondVar, Classic Problems) | ✅ Done | 2/3 (67%) | — | [notes.md](notes.md#11-synchronization-primitives-intermediate) |
 | 5 | Deadlocks (Coffman Conditions, Prevention, Banker's, Detection) | ⬜ Not started | — | — | — |
 | 6 | Virtual Memory & Paging (MMU, Page Tables, Address Translation, TLB) | ⬜ Not started | — | — | — |
 | 7 | Page Replacement & Thrashing (Page Faults, FIFO, LRU, Clock, Working Set) | ⬜ Not started | — | — | — |
@@ -63,6 +63,10 @@
 | 2026-12-14 | Beginner #6: Memory Basics | 3/3 (100%) | Beginner #7: File Systems & I/O Basics |
 | 2026-12-14 | Beginner #7: File Systems & I/O Basics | 2/3 (67%) | Take OS Beginner Exit Quiz (10 Qs, >= 70%) |
 | 2026-12-14 | OS Beginner Exit Quiz (10 Qs) — PASSED | 10/10 (100%) | Start Intermediate #1: Process Creation & IPC |
+| 2026-12-16 | Intermediate #1: Process Creation & IPC | 2/3 (67%) | Intermediate #2: Advanced CPU Scheduling |
+| 2026-12-16 | Intermediate #2: Advanced CPU Scheduling | 2.5/3 (83%) | Intermediate #3: Race Conditions & Critical Sections |
+| 2026-12-16 | Intermediate #3: Race Conditions & Critical Sections | 2.5/3 (83%) | Intermediate #4: Synchronization Primitives |
+| 2026-12-16 | Intermediate #4: Synchronization Primitives | 2/3 (67%) | Intermediate #5: Deadlocks |
 
 ---
 
@@ -71,3 +75,5 @@
 - **Process memory layout: Stack vs. Text** (Q4) — Stack = local vars/function calls; Text = compiled code.
 - **Thread private state** (Q5) — Threads share Text/Data/Heap/memory mappings, but each thread keeps its own private **Stack, Registers, and PC**.
 - **Hard links & inode link count** (Q7) — Deleting one hard link decrements the link count; data stays until `link count == 0`.
+- **`fork()` return values & concurrency** (Q8) — Returns `0` in child, `child_pid` in parent; execution order is non-deterministic.
+- **Condition Variables & spinning under Mutex** (Q13) — `wait(cond, mutex)` atomically unlocks + sleeps; spinning while holding a Mutex deadlocks.
