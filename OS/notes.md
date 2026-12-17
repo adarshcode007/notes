@@ -185,3 +185,55 @@ Hardware:     [   CPU   |   RAM   |   SSD   |   NIC  ]
 
 - **Common mistakes:** Busy-waiting (`while empty: pass`) while holding a Mutex (instant deadlock!), or thinking any thread can unlock someone else's Mutex (only **Semaphores** lack ownership).
 - **Interview/exam one-liner:** *"Mutexes enforce single-thread ownership, Semaphores count resources without ownership, and Condition Variables atomically release a mutex and sleep until a state change."*
+
+---
+
+## 12. Deadlocks (Intermediate)
+
+- **4 Coffman Conditions (ALL 4 must hold simultaneously for Deadlock):**
+  1. **Mutual Exclusion** (resource is non-shareable)
+  2. **Hold and Wait** (holding ≥1 resource while waiting for another)
+  3. **No Preemption** (resources can't be forcibly taken away)
+  4. **Circular Wait** (closed cycle: `T1 → T2 → T1`)
+- **4 Handling Strategies:**
+  1. **Prevention:** Break any 1 Coffman condition. Most practical: **Lock Ordering** (acquire locks in the same global order, e.g., `A` before `B`) breaks **Circular Wait**.
+  2. **Avoidance (Banker's Algorithm):** Only grant a request if a **Safe State** sequence exists where every process can still finish (needs max future needs upfront).
+  3. **Detection & Recovery:** Check **Wait-For Graph** for a cycle; kill/rollback one victim. Used in **DBMS** transaction row locks.
+  4. **Ignore ("Ostrich Algorithm"):** Avoids CPU overhead on every lock; used by **Linux & Windows** for user-space app deadlocks.
+
+- **Common mistakes:** Confusing **Hold and Wait** with **Circular Wait** when two threads lock `A→B` and `B→A` (the 1-line fix—**Lock Ordering**—specifically breaks **Circular Wait**).
+- **Interview/exam one-liner:** *"Deadlock requires all 4 Coffman conditions (Mutual Exclusion, Hold & Wait, No Preemption, Circular Wait); Lock Ordering prevents it by breaking Circular Wait, Banker's avoids it via Safe States, DBMSes detect cycles, and OSes mostly ignore app deadlocks."*
+
+---
+
+## 13. Virtual Memory & Paging (Intermediate)
+
+- **Virtual Memory:** Every process gets its own private, contiguous address space starting at `0`, isolating processes from each other.
+- **Paging (Pages & Frames):** Virtual memory is split into fixed **Pages** (e.g., 4 KB); physical RAM is split into matching **Frames** (4 KB). Any page can sit in any free frame → **0 External Fragmentation** (only tiny Internal Fragmentation in the last page).
+- **MMU & Address Translation:**
+  - `Page # (p) = Virtual_Addr // Page_Size`
+  - `Offset (d) = Virtual_Addr % Page_Size` *(never changes!)*
+  - Look up `Page # → Frame #` in the process's **Page Table** (in RAM).
+  - `Physical_Addr = (Frame # × Page_Size) + Offset`
+- **TLB (Translation Lookaside Buffer):** Ultra-fast hardware cache inside the CPU/MMU storing recent `Page # → Frame #` mappings.
+  - **TLB Hit (~99%):** 0 extra RAM reads. **TLB Miss:** walks Page Table in RAM (2 RAM reads total) and caches it.
+  - **Context Switch:** Switching **Processes** invalidates/tags TLB entries (new Page Table); switching **Threads** in the same process keeps the TLB warm.
+
+- **Common mistakes:** Changing the **Offset** during translation (Offset stays identical!), or thinking Paging suffers from External Fragmentation (it eliminates it completely).
+- **Interview/exam one-liner:** *"Paging splits virtual memory into Pages and RAM into Frames to eliminate External Fragmentation, using the MMU's Page Table and a fast hardware TLB cache for `Virtual → Physical` translation."*
+
+---
+
+## 14. Page Replacement & Thrashing (Intermediate)
+
+- **Demand Paging & Page Fault:** Load a 4 KB page from disk only when touched (`Present = 0` traps → OS pauses app, loads page from SSD/swap, sets `Present = 1`, restarts instruction).
+- **Page Replacement Algorithms:**
+  - **Optimal (OPT):** Evicts page unused longest in the future (benchmark only).
+  - **FIFO:** Evicts oldest loaded page; suffers **Belady's Anomaly** (more RAM frames can cause *more* page faults!).
+  - **LRU:** Evicts least recently used; exact tracking per memory read is too expensive for hardware.
+  - **Clock (Second-Chance):** Circular scan using 1 hardware **`Ref` bit** (`1` → clear to `0` & skip; `0` → evict). Cheap LRU approximation used in real OSes.
+- **Working Set & Thrashing:** When `sum(Working Sets) > Physical RAM`, loading one process's page evicts another's needed page → **Disk ~100%, CPU utilization collapses**. Recovery: suspend processes (reduce multiprogramming) or run **OOM Killer**.
+
+- **Common mistakes:** Forgetting to count initial empty-frame loads as page faults, or thinking Clock needs timestamps (it only needs 1 `Ref` bit!).
+- **Code demo:** [14_page_replacement_belady.py](file:///d:/Notes/CoreCS/OS/code/14_page_replacement_belady.py)
+- **Interview/exam one-liner:** *"Demand paging faults in missing pages on demand; real OSes approximate LRU with the Clock algorithm (`Ref` bit) to avoid FIFO's Belady's Anomaly, and recover from Thrashing (`Working Set > RAM`) by suspending processes."*

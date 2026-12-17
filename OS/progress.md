@@ -1,10 +1,10 @@
 # Operating Systems — Progress
 
 - **Subject:** Operating Systems (OS)
-- **Current Level:** Intermediate
-- **Current Topic:** 5. Deadlocks
-- **Last Session Date:** 2026-12-16
-- **Overall Completion:** 52% (11 / 21 topics)
+- **Current Level:** Advanced
+- **Current Topic:** 1. Multi-Level Page Tables, Copy-on-Write & mmap
+- **Last Session Date:** 2026-12-17
+- **Overall Completion:** 67% (14 / 21 topics)
 
 ---
 
@@ -32,9 +32,9 @@
 | 2 | Advanced CPU Scheduling (Priority, Starvation/Aging, MLFQ) | ✅ Done | 2.5/3 (83%) | [09_mlfq_demo.py](code/09_mlfq_demo.py) | [notes.md](notes.md#9-advanced-cpu-scheduling-intermediate) |
 | 3 | Race Conditions & Critical Sections (Mutual Exclusion, Atomics/CAS) | ✅ Done | 2.5/3 (83%) | — | [notes.md](notes.md#10-race-conditions--critical-sections-intermediate) |
 | 4 | Synchronization Primitives (Mutex, Semaphore, CondVar, Classic Problems) | ✅ Done | 2/3 (67%) | — | [notes.md](notes.md#11-synchronization-primitives-intermediate) |
-| 5 | Deadlocks (Coffman Conditions, Prevention, Banker's, Detection) | ⬜ Not started | — | — | — |
-| 6 | Virtual Memory & Paging (MMU, Page Tables, Address Translation, TLB) | ⬜ Not started | — | — | — |
-| 7 | Page Replacement & Thrashing (Page Faults, FIFO, LRU, Clock, Working Set) | ⬜ Not started | — | — | — |
+| 5 | Deadlocks (Coffman Conditions, Prevention, Banker's, Detection) | ✅ Done | 2.5/3 (83%) | — | [notes.md](notes.md#12-deadlocks-intermediate) |
+| 6 | Virtual Memory & Paging (MMU, Page Tables, Address Translation, TLB) | ✅ Done | 2/3 (67%) | — | [notes.md](notes.md#13-virtual-memory--paging-intermediate) |
+| 7 | Page Replacement & Thrashing (Page Faults, FIFO, LRU, Clock, Working Set) | ✅ Done | 2.5/3 (83%) | [14_page_replacement_belady.py](code/14_page_replacement_belady.py) | [notes.md](notes.md#14-page-replacement--thrashing-intermediate) |
 
 ### Advanced — Internals, edge cases, design decisions, real systems
 > **Exit check:** Can reason about trade-offs and debug scenarios; quiz score >= 80%
@@ -67,6 +67,10 @@
 | 2026-12-16 | Intermediate #2: Advanced CPU Scheduling | 2.5/3 (83%) | Intermediate #3: Race Conditions & Critical Sections |
 | 2026-12-16 | Intermediate #3: Race Conditions & Critical Sections | 2.5/3 (83%) | Intermediate #4: Synchronization Primitives |
 | 2026-12-16 | Intermediate #4: Synchronization Primitives | 2/3 (67%) | Intermediate #5: Deadlocks |
+| 2026-12-17 | Intermediate #5: Deadlocks | 2.5/3 (83%) | Intermediate #6: Virtual Memory & Paging |
+| 2026-12-17 | Intermediate #6: Virtual Memory & Paging | 2/3 (67%) | Intermediate #7: Page Replacement & Thrashing |
+| 2026-12-17 | Intermediate #7: Page Replacement & Thrashing | 2.5/3 (83%) | Take OS Intermediate Exit Quiz (10 Qs, >= 75%) |
+| 2026-12-17 | OS Intermediate Exit Quiz (10 Qs) — PASSED | 9.0/10 (90%) | Start Advanced #1: Multi-Level Page Tables, CoW & mmap |
 
 ---
 
@@ -77,3 +81,7 @@
 - **Hard links & inode link count** (Q7) — Deleting one hard link decrements the link count; data stays until `link count == 0`.
 - **`fork()` return values & concurrency** (Q8) — Returns `0` in child, `child_pid` in parent; execution order is non-deterministic.
 - **Condition Variables & spinning under Mutex** (Q13) — `wait(cond, mutex)` atomically unlocks + sleeps; spinning while holding a Mutex deadlocks.
+- **Lock Ordering breaks Circular Wait** (Q15) — Always acquire locks in the same global order (`A` before `B`).
+- **Virtual-to-Physical translation math** (Q17) — `p = addr // size`, `d = addr % size`, `phys = (frame * size) + d`.
+- **Counting cold-miss page faults** (Q18) — Initial empty-frame loads count as page faults too.
+- **FIFO hit does not refresh age** (Q21) — Unlike LRU, a page hit in FIFO never changes queue order.

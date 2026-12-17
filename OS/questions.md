@@ -1,6 +1,6 @@
 # Operating Systems — Question Log
 
-Total: 14 | 🔴 13 | 🟡 1 | 🟢 0
+Total: 22 | 🔴 21 | 🟡 1 | 🟢 0
 
 ---
 
@@ -141,5 +141,85 @@ Total: 14 | 🔴 13 | 🟡 1 | 🟢 0
 - **My answer:** Yes, 10 readers can read at once because reads don't mutate data; before a writer enters, active readers/writers must finish and new readers shouldn't starve the writer.
 - **Correct answer:** **Yes** — concurrent reads don't conflict. A **Writer** needs **exclusive** access (0 active readers, 0 other writers); blocking new readers when a writer is waiting prevents **writer starvation**.
 - **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* Shared reads, exclusive writes; watch out for writer starvation.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q15 — Deadlocks — Intermediate
+- **Date:** 2026-12-17
+- **Why logged:** partial
+- **Question:** Thread 1 locks `A` then `B`; Thread 2 locks `B` then `A`. Which Coffman condition causes this deadlock, and what 1-line fix makes deadlock impossible?
+- **My answer:** Hold and wait; didn't know the fix.
+- **Correct answer:** **Circular Wait** (`T1` waits for `B` held by `T2`, `T2` waits for `A` held by `T1`). **1-line fix (Lock Ordering):** Make Thread 2 lock **`A` then `B`** too (always acquire locks in consistent global order), which breaks **Circular Wait**.
+- **Why I got it wrong / key insight:** **Lock Ordering** (`A` before `B` everywhere) is the #1 practical way to break **Circular Wait** and prevent deadlocks.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q16 — Deadlocks — Intermediate
+- **Date:** 2026-12-17
+- **Why logged:** flagged by me
+- **Question:** With `Available = 3` printers (`P1` holds 2, needs 4; `P2` holds 1, needs 2), is this a Safe State and in what order can they finish?
+- **My answer:** Yes, Safe State: give 2 to `P2` first; when `P2` finishes, `Available` becomes 4, which satisfies `P1` (`<P2, P1>`).
+- **Correct answer:** **Yes (Safe State)** — Safe sequence **`<P2, P1>`**: `P2` needs `2 <= 3`, finishes and returns `1` held printer (`Available = 3 + 1 = 4`), which satisfies `P1` (`4 <= 4`).
+- **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* Banker's Algorithm checks if at least one safe sequence exists where every process can finish.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q17 — Virtual Memory & Paging — Intermediate
+- **Date:** 2026-12-17
+- **Why logged:** wrong, flagged by me
+- **Question:** With 4 KB (`4,096`B) pages, if Virtual Address `8,500` maps Page `2 → Frame 10`, what are Page #, Offset, and the Physical Address?
+- **My answer:** *(Didn't know)*
+- **Correct answer:** `p = 8500 // 4096 = 2`; `d = 8500 % 4096 = 308`. Physical Address = `(Frame 10 × 4096) + 308 = 40960 + 308 = 41,268`.
+- **Why I got it wrong / key insight:** `p = addr // page_size`, `d = addr % page_size`, `phys = (frame * page_size) + d` (offset never changes!).
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q18 — Page Replacement & Thrashing — Intermediate
+- **Date:** 2026-12-17
+- **Why logged:** partial, flagged by me
+- **Question:** With 3 empty frames and sequence `1, 2, 3, 4, 1, 2`: under FIFO, which page is evicted when `4` arrives, total page faults, and does LRU get fewer or the same?
+- **My answer:** FIFO evicts page 1, total 3 page faults; LRU gets the same.
+- **Correct answer:** FIFO evicts page `1` when `4` arrives, and total page faults = **6** (`1, 2, 3` are 3 initial cold faults + `4, 1, 2` each miss!). LRU also gets **6** faults here.
+- **Why I got it wrong / key insight:** Don't forget to count the initial empty-frame loads (`1, 2, 3`) as page faults too—every miss in RAM is a page fault!
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q19 — Page Replacement & Thrashing — Intermediate
+- **Date:** 2026-12-17
+- **Why logged:** flagged by me
+- **Question:** (1) Why do real OSes use Clock (Second-Chance) instead of exact LRU? (2) What is Belady's Anomaly, and which algorithm suffers from it?
+- **My answer:** (1) Exact LRU must update timestamps/order on every memory access (too much overhead), whereas Clock uses a `Ref` bit and evicts pages with `Ref=0`. (2) Belady's Anomaly = giving more RAM frames increases page faults; FIFO suffers from it because it evicts oldest pages regardless of usage.
+- **Correct answer:** (1) **Clock** only needs 1 hardware `Reference` bit per page (set to `1` on access; on eviction scan, `1 → 0` and skip, `0 → evict`), avoiding exact LRU's per-access timestamp/linked-list overhead. (2) **Belady's Anomaly** occurs in **FIFO** (not LRU/OPT, which are stack algorithms) when increasing frames *increases* page faults (e.g. `1,2,3,4,1,2,5,1,2,3,4,5`: 3 frames → 9 faults, 4 frames → 10 faults).
+- **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* Clock = cheap `Ref`-bit LRU approximation; Belady's = FIFO can get *worse* with more RAM.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q20 — Page Replacement & Thrashing — Intermediate
+- **Date:** 2026-12-17
+- **Why logged:** flagged by me
+- **Question:** When combined Working Sets (10 GB) exceed physical RAM (8 GB), what happens to CPU utilization and disk activity during Thrashing, and how does the OS recover?
+- **My answer:** Thrashing occurs: loading A's page evicts B's needed page in a loop, OS spends all its time resolving page faults, and CPU utilization collapses.
+- **Correct answer:** **Disk activity spikes to ~100%** (constant swapping) while **CPU utilization collapses** (processes are stuck Waiting on disk I/O). To recover, the OS **reduces multiprogramming** (suspends/swaps out whole processes so remaining ones fit in RAM) or invokes the **OOM Killer** to terminate memory hogs.
+- **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* Thrashing = `sum(Working Sets) > RAM`; fix by suspending processes or killing via OOM Killer.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q21 — Page Replacement & Thrashing — Intermediate
+- **Date:** 2026-12-17
+- **Why logged:** wrong
+- **Question:** With 3 empty frames and sequence `1, 2, 3, 1, 4, 2`, under FIFO how many page faults occur and which page is evicted when `4` arrives?
+- **My answer:** 5 page faults; `2` gets evicted when `4` arrives.
+- **Correct answer:** **4 page faults** and **`1`** gets evicted! On `1, 2, 3` (3 faults), `1` is a **HIT**—in **FIFO**, a hit does *not* refresh `1`'s age (`1` is still the oldest loaded page, unlike LRU!). So `4` evicts **`1`** (`[2, 3, 4]`), and `2` is also a hit.
+- **Why I got it wrong / key insight:** Treated FIFO like LRU on a hit! In **FIFO**, a page hit never changes queue order—only **LRU** moves a hit to most-recent.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q22 — Page Replacement & Thrashing — Intermediate
+- **Date:** 2026-12-17
+- **Why logged:** flagged by me
+- **Question:** (1) How does the Clock algorithm decide whether to skip or evict a page? (2) What is Thrashing and how does the OS recover?
+- **My answer:** (1) Circular list with a `Ref` bit: if `1`, set to `0` and move forward; if `0`, evict. (2) Total working set exceeds RAM so OS spends all its time resolving page faults; OS suspends/removes some processes so others fit in RAM.
+- **Correct answer:** (1) **Clock** scans a circular list of frames: if `Ref == 1`, clear to `0` and advance (second chance); if `Ref == 0`, evict. (2) **Thrashing** happens when `sum(Working Sets) > RAM`; OS recovers by suspending/swapping out processes (or OOM Killer) and ensuring active working sets fit in RAM.
+- **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* Clock = `Ref`-bit second chance; Thrashing = suspend processes to restore `Working Set <= RAM`.
 - **Status:** 🔴 To revise
 - **Revision history:** *(none yet)*

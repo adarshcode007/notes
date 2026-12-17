@@ -1,0 +1,2773 @@
+[
+  {
+    "question": "Where does an Operating System (OS) sit in a computer's architecture?",
+    "options": [
+      "Inside the web browser above applications",
+      "As a software layer between Applications and physical Hardware (CPU, RAM, SSD, NIC)",
+      "Inside the CPU's L1 cache only",
+      "On the ISP's router"
+    ],
+    "answer": 1,
+    "description": "The OS is the foundational software layer sitting between user applications and raw hardware, managing hardware resources and exposing clean interfaces to apps.",
+    "difficulty": "easy",
+    "tags": ["operating-system", "fundamentals", "beginner"]
+  },
+  {
+    "question": "What are the TWO core jobs of an Operating System?",
+    "options": [
+      "Rendering 3D graphics and browsing the web",
+      "Abstraction (clean interfaces over messy hardware) and Resource Management (fairly sharing & isolating CPU, RAM, and I/O)",
+      "Compiling Python code and managing DNS",
+      "Encrypting Wi-Fi and routing BGP packets"
+    ],
+    "answer": 1,
+    "description": "Every OS performs two fundamental roles: providing clean abstractions (Files, Processes, Virtual Memory) and acting as a resource manager that shares and isolates hardware.",
+    "difficulty": "easy",
+    "tags": ["operating-system", "abstraction", "resource-manager", "beginner"]
+  },
+  {
+    "question": "In OS terminology, what does 'Abstraction' mean?",
+    "options": [
+      "Drawing icons, windows, and buttons on the screen for humans",
+      "Hiding messy hardware details from applications behind clean software interfaces (such as Files, Processes, and Virtual Memory)",
+      "Deleting unused files from the hard drive",
+      "Compressing RAM so more apps fit"
+    ],
+    "answer": 1,
+    "description": "OS abstraction hides raw hardware complexity from *programs*—so apps read a 'File' instead of raw disk sectors, or use 'Virtual Memory' instead of raw physical RAM chips.",
+    "difficulty": "easy",
+    "tags": ["abstraction", "operating-system", "beginner"]
+  },
+  {
+    "question": "Which trio lists three classic abstractions provided by an Operating System?",
+    "options": [
+      "Mouse, Keyboard, Monitor",
+      "Files (over disk blocks), Processes (over CPU cores), and Virtual Memory (over physical RAM)",
+      "HTML, CSS, JavaScript",
+      "MAC address, IP address, Port number"
+    ],
+    "answer": 1,
+    "description": "The OS abstracts raw storage into Files, raw CPU execution into Processes, and raw physical RAM into isolated Virtual Memory address spaces.",
+    "difficulty": "easy",
+    "tags": ["abstraction", "files", "processes", "virtual-memory", "beginner"]
+  },
+  {
+    "question": "A student says: 'The main job of OS Abstraction is giving users a nice desktop GUI with icons and a Start menu.' Why is this a misconception?",
+    "options": [
+      "Because operating systems cannot display graphics",
+      "Because OS Abstraction hides hardware complexity from *applications* (via APIs/interfaces), whereas a GUI hides complexity from *humans*—headless Linux servers have no GUI yet still provide full OS abstraction",
+      "Because GUIs run in Kernel Space",
+      "Because only Windows has abstractions"
+    ],
+    "answer": 1,
+    "description": "Even a command-line-only Linux server provides full OS abstractions (files, processes, sockets, virtual memory) to programs without any graphical desktop.",
+    "difficulty": "medium",
+    "tags": ["abstraction", "misconceptions", "gui", "beginner"]
+  },
+  {
+    "question": "What does the OS do in its role as a 'Resource Manager'?",
+    "options": [
+      "It gives 100% of CPU and RAM to whichever app opened first",
+      "It fairly schedules and allocates CPU, RAM, and I/O devices across competing applications while isolating them from one another",
+      "It shuts down apps every 5 minutes",
+      "It lets every app write directly to any RAM address it wants"
+    ],
+    "answer": 1,
+    "description": "As a resource manager, the OS arbitrates who gets CPU time, RAM, and disk/network I/O, ensuring fairness and preventing one app from corrupting another.",
+    "difficulty": "easy",
+    "tags": ["resource-manager", "isolation", "beginner"]
+  },
+  {
+    "question": "Why must an OS enforce strict isolation between running applications?",
+    "options": [
+      "So apps cannot communicate even via sockets",
+      "So a bug or malicious code in one app cannot read or overwrite another app's memory or crash the entire computer",
+      "Because RAM can only hold one app at a time",
+      "To make apps run slower"
+    ],
+    "answer": 1,
+    "description": "Without isolation, a single buggy pointer in a browser tab or game could overwrite your password manager's memory or corrupt the OS itself.",
+    "difficulty": "easy",
+    "tags": ["isolation", "user-space", "beginner"]
+  },
+  {
+    "question": "What is 'User Space'?",
+    "options": [
+      "The physical desk where the user sits",
+      "The restricted execution environment where normal applications (Chrome, Python, Spotify) run without direct access to hardware or other apps' memory",
+      "The privileged part of RAM reserved for device drivers",
+      "The BIOS chip on the motherboard"
+    ],
+    "answer": 1,
+    "description": "Normal applications run in unprivileged User Space, isolated from hardware and from each other; they must ask the Kernel for privileged operations.",
+    "difficulty": "easy",
+    "tags": ["user-space", "isolation", "beginner"]
+  },
+  {
+    "question": "If a User Space application (like a web browser or Python script) crashes due to a memory bug, what normally happens?",
+    "options": [
+      "The entire computer immediately shows a Blue Screen of Death / Kernel Panic",
+      "The OS terminates ONLY that crashed application while all other apps and the OS keep running normally",
+      "The SSD is wiped clean",
+      "The CPU permanently shuts down"
+    ],
+    "answer": 1,
+    "description": "Because User Space apps are isolated, a crash in one process is contained—the OS cleans up its resources and kills only that app.",
+    "difficulty": "easy",
+    "tags": ["user-space", "fault-isolation", "beginner"]
+  },
+  {
+    "question": "What is 'Kernel Space' (The Kernel)?",
+    "options": [
+      "A folder on your Desktop",
+      "The privileged core of the OS that has full, unrestricted access to CPU, RAM, and hardware devices",
+      "The browser's JavaScript engine",
+      "A temporary cache for downloaded files"
+    ],
+    "answer": 1,
+    "description": "The Kernel is the heart of the OS running with full hardware privileges to manage memory, schedule processes, and drive hardware.",
+    "difficulty": "easy",
+    "tags": ["kernel-space", "kernel", "beginner"]
+  },
+  {
+    "question": "What happens when a fatal bug occurs in Kernel Space (such as a buggy device driver)?",
+    "options": [
+      "Only the desktop wallpaper disappears",
+      "The entire operating system crashes (BSOD on Windows / Kernel Panic on Linux & macOS) to prevent silent data corruption",
+      "Only Chrome closes",
+      "The OS automatically moves the driver to User Space"
+    ],
+    "answer": 1,
+    "description": "Because Kernel Space has unrestricted access to all memory and hardware, an unhandled fault there cannot be safely isolated—so the OS halts the whole machine (BSOD / Kernel Panic).",
+    "difficulty": "easy",
+    "tags": ["kernel-space", "bsod", "kernel-panic", "beginner"]
+  },
+  {
+    "question": "Why do most hardware device drivers (GPU, Wi-Fi, NVMe SSD) traditionally run inside Kernel Space rather than User Space?",
+    "options": [
+      "Because User Space programs cannot use variables",
+      "Because drivers need direct, low-latency access to hardware registers, interrupts, and DMA memory buffers",
+      "Because device drivers are written in HTML",
+      "Because User Space cannot run C code"
+    ],
+    "answer": 1,
+    "description": "Hardware drivers must talk directly to physical devices, handle hardware interrupts, and manage DMA—capabilities restricted to Kernel Space (which is also why a buggy driver can BSOD the OS).",
+    "difficulty": "medium",
+    "tags": ["device-drivers", "kernel-space", "beginner"]
+  },
+  {
+    "question": "Which ordering correctly stacks the layers of a computer system from top (least privileged) to bottom (physical)?",
+    "options": [
+      "Kernel Space -> User Space -> Hardware",
+      "User Space (Apps) -> Kernel Space (OS Kernel & Drivers) -> Hardware (CPU, RAM, SSD, NIC)",
+      "Hardware -> User Space -> Kernel Space",
+      "User Space -> Hardware -> Kernel Space"
+    ],
+    "answer": 1,
+    "description": "User Space apps sit at the top, calling into the privileged Kernel Space (OS + drivers), which directly controls the physical Hardware underneath.",
+    "difficulty": "easy",
+    "tags": ["architecture", "user-space", "kernel-space", "beginner"]
+  },
+  {
+    "question": "Why doesn't an OS allow a normal User Space app (like a text editor) to read and write raw SSD sectors directly?",
+    "options": [
+      "Because SSDs only store images",
+      "Because raw disk access would let any buggy or malicious app read other users' private files or overwrite the OS and filesystem metadata",
+      "Because text editors are too fast for SSDs",
+      "Because SSDs are part of User Space"
+    ],
+    "answer": 1,
+    "description": "Allowing arbitrary User Space apps to touch raw disk sectors would destroy both security (file permissions) and reliability (filesystem integrity).",
+    "difficulty": "medium",
+    "tags": ["abstraction", "security", "isolation", "beginner"]
+  },
+  {
+    "question": "Two User Space apps (Spotify and a Video Editor) try to read from the same SSD at the exact same time. How does the OS prevent them from colliding on the hardware?",
+    "options": [
+      "It crashes the second app",
+      "The OS Kernel acts as Resource Manager—queuing, scheduling, and routing each app's I/O requests safely through the filesystem and disk driver",
+      "It forces Spotify to use the NIC instead of the SSD",
+      "Both apps talk to the SSD directly without the OS"
+    ],
+    "answer": 1,
+    "description": "Apps never touch the SSD directly; the Kernel arbitrates all disk requests, schedules them fairly, and returns each app's data to its own isolated memory.",
+    "difficulty": "easy",
+    "tags": ["resource-manager", "io", "beginner"]
+  },
+  {
+    "question": "Which of the following runs in User Space rather than Kernel Space?",
+    "options": [
+      "The CPU process scheduler",
+      "The Chrome web browser and Windows Explorer / bash shell",
+      "The NVMe SSD device driver",
+      "The virtual memory page-fault handler"
+    ],
+    "answer": 1,
+    "description": "Web browsers, shells (bash, PowerShell), and file managers (Explorer) are all User Space programs. Scheduling, drivers, and memory management live in the Kernel.",
+    "difficulty": "medium",
+    "tags": ["user-space", "kernel-space", "examples", "beginner"]
+  },
+  {
+    "question": "A cloud server runs Linux with no monitor, no keyboard, and no desktop GUI installed. Is it still running a full Operating System?",
+    "options": [
+      "No, without a GUI it is just a BIOS",
+      "Yes—a GUI is optional User Space software; the OS Kernel still performs full resource management, isolation, and hardware abstraction",
+      "Only if a web browser is installed",
+      "No, Linux requires a desktop environment to manage RAM"
+    ],
+    "answer": 1,
+    "description": "Most servers worldwide run headless (no GUI). The OS's core job—managing CPU, RAM, storage, and networking for programs—needs no graphical desktop.",
+    "difficulty": "easy",
+    "tags": ["operating-system", "linux", "abstraction", "beginner"]
+  },
+  {
+    "question": "A buggy C program in User Space tries to write to memory address 0x0 (NULL pointer). What stops it from corrupting the OS Kernel?",
+    "options": [
+      "The C compiler automatically fixes the bug at runtime",
+      "User Space isolation & hardware memory protection—the OS catches the illegal access and kills only that program (Segmentation Fault)",
+      "The monitor turns off",
+      "The router drops the packet"
+    ],
+    "answer": 1,
+    "description": "CPU hardware + OS memory protection enforce User Space boundaries, trapping the invalid access and terminating only the offending process with a segfault.",
+    "difficulty": "medium",
+    "tags": ["user-space", "isolation", "segfault", "beginner"]
+  },
+  {
+    "question": "After updating a third-party webcam or GPU driver, a user's laptop crashes to a Blue Screen (BSOD). Why didn't Windows just close a single window?",
+    "options": [
+      "Because Windows has no User Space",
+      "Because hardware drivers run in privileged Kernel Space, so a driver crash compromises the entire Kernel and forces a system halt",
+      "Because the webcam is connected to the Internet",
+      "Because BSOD only happens when RAM is full"
+    ],
+    "answer": 1,
+    "description": "Unlike a User Space app crash that affects only one process, a fault inside Kernel Space driver code threatens global kernel memory, triggering a BSOD/Kernel Panic.",
+    "difficulty": "medium",
+    "tags": ["kernel-space", "bsod", "device-drivers", "scenario", "beginner"]
+  },
+  {
+    "question": "Which one-liner best summarizes what an Operating System is and does?",
+    "options": [
+      "An OS is a desktop GUI that lets humans click icons",
+      "An OS is an abstraction layer and resource manager that isolates untrusted User Space apps from privileged Kernel Space hardware access",
+      "An OS is a hardware chip soldered next to the CPU",
+      "An OS is a web server running on port 80"
+    ],
+    "answer": 1,
+    "description": "At its core, an OS abstracts raw hardware into clean interfaces and safely manages/isolates shared resources across User Space and Kernel Space.",
+    "difficulty": "easy",
+    "tags": ["operating-system", "summary", "beginner"]
+  }
+]
+
+---
+# Beginner #2: System Calls & Traps (User/Kernel Mode, Interrupts)
+---
+
+[
+  {
+    "question": "How does a modern CPU physically enforce the boundary between User Mode and Kernel Mode?",
+    "options": [
+      "By having the compiler insert runtime privilege checks before every assembly instruction",
+      "Via a hardware CPU mode bit that blocks privileged instructions in User Mode",
+      "By isolating User Mode processes onto separate secondary CPU cores from the Kernel",
+      "By checking an OS-level permission table stored in the root directory on disk"
+    ],
+    "answer": 1,
+    "description": "The CPU itself maintains a hardware privilege mode bit (e.g., Ring 3 vs. Ring 0). In User Mode, attempts to execute privileged instructions or touch kernel memory are blocked directly by hardware.",
+    "difficulty": "easy",
+    "tags": [
+      "user-mode",
+      "kernel-mode",
+      "cpu",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What happens if a User Mode process attempts to execute a privileged hardware instruction directly?",
+    "options": [
+      "The OS pauses the process until an administrator approves the instruction",
+      "The CPU triggers a protection trap to the Kernel, killing the process",
+      "The CPU silently skips the instruction and advances the program counter",
+      "The CPU temporarily elevates the process to Kernel Mode for that single instruction"
+    ],
+    "answer": 1,
+    "description": "Hardware protection traps illegal privileged instructions to the Kernel, which typically sends a fatal signal (like SIGILL/SIGSEGV) and terminates the offending process.",
+    "difficulty": "easy",
+    "tags": [
+      "user-mode",
+      "protection",
+      "traps",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What is the primary purpose of a System Call (syscall)?",
+    "options": [
+      "To give User Mode apps a controlled gate to request Kernel services",
+      "To let applications bypass the CPU mode bit and access hardware directly",
+      "To allow Kernel threads to invoke functions inside User Mode apps",
+      "To provide a fast user-space library for math and string manipulation"
+    ],
+    "answer": 0,
+    "description": "Since User Mode apps cannot touch hardware directly, syscalls (open, read, write, fork, socket) act as a controlled gate for requesting privileged OS services.",
+    "difficulty": "easy",
+    "tags": [
+      "syscall",
+      "kernel-mode",
+      "beginner"
+    ]
+  },
+  {
+    "question": "During a System Call, how does execution safely transition from User Space into the Kernel?",
+    "options": [
+      "The app loads registers and traps to a fixed OS entry point",
+      "The app sends an IPC message over loopback to a user-space kernel daemon",
+      "The app clears the CPU mode bit and jumps directly to the target kernel function pointer",
+      "The app disables hardware interrupts and calls the device driver function directly"
+    ],
+    "answer": 0,
+    "description": "The app places the syscall number and arguments in registers and executes a trap instruction; the CPU flips to Kernel Mode and jumps only to a fixed, OS-registered entry point.",
+    "difficulty": "medium",
+    "tags": [
+      "syscall",
+      "trap",
+      "mode-switch",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Why does the trap instruction jump to a FIXED OS-controlled entry point rather than an address chosen by the calling app?",
+    "options": [
+      "Because fixed entry points eliminate the need to save CPU registers",
+      "To prevent apps from bypassing kernel checks and validation",
+      "Because only one system call exists in modern operating systems",
+      "Because User Mode instructions cannot encode 64-bit memory addresses"
+    ],
+    "answer": 1,
+    "description": "If User Mode could jump to arbitrary kernel addresses, a malicious app could skip security checks and execute privileged kernel code directly.",
+    "difficulty": "medium",
+    "tags": [
+      "syscall",
+      "security",
+      "trap-table",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Why is a System Call typically 10x to 100x slower than a normal User Space function call?",
+    "options": [
+      "It pays mode-switch overhead to save state and validate args",
+      "Syscalls always put the calling thread to sleep for at least 10 ms",
+      "Normal function calls run on the GPU while syscalls run on the CPU",
+      "Every syscall must flush all dirty pages from RAM to the SSD"
+    ],
+    "answer": 0,
+    "description": "Crossing the User/Kernel boundary requires saving/restoring registers, switching CPU privilege state, and validating user arguments\u2014costing hundreds to thousands of cycles.",
+    "difficulty": "easy",
+    "tags": [
+      "syscall",
+      "mode-switch",
+      "performance",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Why do standard I/O libraries (like C stdio or Python file objects) buffer small writes in User Space?",
+    "options": [
+      "Because disk controllers can only write ASCII characters in 4 KB blocks",
+      "To batch small writes into fewer write() syscalls",
+      "Because the OS kernel rejects write() syscalls smaller than 4 KB",
+      "To prevent timer interrupts from firing during file writes"
+    ],
+    "answer": 1,
+    "description": "Buffering in User Space turns thousands of 1-byte writes into a single write() syscall, avoiding thousands of expensive User <-> Kernel mode switches.",
+    "difficulty": "medium",
+    "tags": [
+      "syscall",
+      "buffering",
+      "performance",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which operation executes completely in User Space with ZERO system calls?",
+    "options": [
+      "Sorting an already-allocated array of integers in memory",
+      "Reading 64 bytes from standard input via read()",
+      "Allocating a new 100 MB memory region from the OS via mmap()",
+      "Creating a new TCP socket endpoint via socket()"
+    ],
+    "answer": 0,
+    "description": "Pure computation on memory the process already owns requires zero OS intervention. Memory mapping, sockets, and I/O all require Kernel syscalls.",
+    "difficulty": "easy",
+    "tags": [
+      "syscall",
+      "user-space",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What distinguishes a Software Trap (Syscall) from a Hardware Interrupt?",
+    "options": [
+      "Traps run in User Mode; Hardware Interrupts run in Kernel Mode",
+      "Traps are caused by external devices; Hardware Interrupts are caused by CPU instructions",
+      "Traps are synchronous from code; Interrupts are async from devices",
+      "Traps cannot be handled by the OS; Hardware Interrupts are handled by apps"
+    ],
+    "answer": 2,
+    "description": "A trap/syscall occurs synchronously at a specific instruction executed by software, whereas a hardware interrupt is raised asynchronously by external hardware.",
+    "difficulty": "easy",
+    "tags": [
+      "traps",
+      "interrupts",
+      "syscall",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which event is an example of an asynchronous Hardware Interrupt?",
+    "options": [
+      "An SSD signaling a completed disk read",
+      "A program calling malloc() inside a user-space heap allocator",
+      "A process invoking fork() to spawn a child process",
+      "An instruction attempting integer division by zero"
+    ],
+    "answer": 0,
+    "description": "Disk completion, keyboard presses, NIC packet arrivals, and timer ticks are asynchronous hardware interrupts. fork() is a syscall, and divide-by-zero is a synchronous exception.",
+    "difficulty": "easy",
+    "tags": [
+      "interrupts",
+      "hardware",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What is the primary role of the hardware Timer Interrupt in a multitasking OS?",
+    "options": [
+      "To flush user-space file buffers to disk every millisecond",
+      "To periodically return CPU control to the Kernel scheduler",
+      "To verify that User Mode pointers do not point into Kernel memory",
+      "To synchronize the system clock with NTP servers over the network"
+    ],
+    "answer": 1,
+    "description": "The Timer Interrupt fires every few milliseconds, forcibly preempting the running process back into Kernel Mode so the scheduler can switch tasks.",
+    "difficulty": "easy",
+    "tags": [
+      "timer-interrupt",
+      "preemption",
+      "scheduler",
+      "beginner"
+    ]
+  },
+  {
+    "question": "If a user-space program enters an infinite loop (while True: pass), why does the OS remain responsive?",
+    "options": [
+      "User Mode processes are automatically killed after running for 10 ms",
+      "The compiler inserts automatic sleep() calls inside every loop",
+      "The Timer Interrupt preempts the loop so other apps can run",
+      "The CPU detects infinite loops in hardware and halts the thread"
+    ],
+    "answer": 2,
+    "description": "Even an uncooperative infinite loop cannot block the periodic hardware Timer Interrupt, which hands control back to the Kernel Scheduler.",
+    "difficulty": "easy",
+    "tags": [
+      "timer-interrupt",
+      "preemption",
+      "scenario",
+      "beginner"
+    ]
+  },
+  {
+    "question": "How does the CPU handle a synchronous fault like Divide-by-Zero or an invalid memory access in User Mode?",
+    "options": [
+      "It delegates error handling directly to the parent shell without entering Kernel Mode",
+      "It waits for the next Timer Interrupt before notifying the OS",
+      "It ignores the instruction and sets the result register to zero",
+      "It raises a synchronous exception into Kernel Mode to handle it"
+    ],
+    "answer": 3,
+    "description": "Faults like divide-by-zero or illegal memory access trigger synchronous CPU exceptions into Kernel Mode, where the OS delivers signals like SIGFPE or SIGSEGV.",
+    "difficulty": "medium",
+    "tags": [
+      "traps",
+      "exceptions",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Why must the Kernel validate every user-supplied pointer passed to a syscall like read(fd, buf, count)?",
+    "options": [
+      "To ensure the buffer is already sorted before writing data",
+      "To avoid triggering a User <-> Kernel mode switch during the read",
+      "To stop apps from tricking the Kernel into overwriting itself",
+      "To convert 32-bit user pointers into 16-bit kernel pointers"
+    ],
+    "answer": 2,
+    "description": "Because the Kernel runs with full privileges, trusting an unvalidated pointer could let a User Mode app trick the Kernel into reading or corrupting Kernel memory.",
+    "difficulty": "medium",
+    "tags": [
+      "syscall",
+      "security",
+      "validation",
+      "beginner"
+    ]
+  },
+  {
+    "question": "When a User Mode app calls read() on a cold file on disk, how do syscalls and hardware interrupts cooperate?",
+    "options": [
+      "The syscall busy-waits in Kernel Mode until the disk finishes spinning",
+      "The syscall sleeps the app; a Disk Interrupt later wakes it",
+      "The Timer Interrupt copies the file blocks directly into User Space",
+      "The app reads the disk directly and sends a syscall only after completion"
+    ],
+    "answer": 1,
+    "description": "read() traps into the Kernel, which issues the disk request, puts the process to sleep, and schedules other work until the Disk Hardware Interrupt signals completion.",
+    "difficulty": "medium",
+    "tags": [
+      "syscall",
+      "interrupts",
+      "io",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What is the difference between the C library function open() (e.g., in glibc) and the CPU syscall instruction?",
+    "options": [
+      "The CPU syscall instruction is a C function compiled into every application binary",
+      "glibc open() executes in Kernel Mode, while the syscall instruction runs in User Mode",
+      "glibc open() bypasses the Kernel completely for cached files",
+      "glibc open() is a User Space wrapper that invokes the CPU trap"
+    ],
+    "answer": 3,
+    "description": "Standard library functions like open() and read() are User Space wrappers that place arguments in ABI registers and execute the hardware trap/syscall opcode.",
+    "difficulty": "medium",
+    "tags": [
+      "syscall",
+      "glibc",
+      "user-space",
+      "beginner"
+    ]
+  },
+  {
+    "question": "In older cooperative multitasking systems (which lacked Timer Interrupt preemption), what happened when one app hung in an infinite loop?",
+    "options": [
+      "The system froze because the app never yielded the CPU",
+      "The Kernel moved the hung app into User Space",
+      "Other apps ran normally on the same core at half speed",
+      "The OS automatically killed the app after one time slice"
+    ],
+    "answer": 0,
+    "description": "Cooperative multitasking depended on apps calling yield(). Without hardware Timer Interrupt preemption, one hung app starved the entire machine.",
+    "difficulty": "medium",
+    "tags": [
+      "timer-interrupt",
+      "preemption",
+      "cooperative-multitasking",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Program A calls unbuffered os.write() 10,000 times (1 byte each). Program B buffers 10,000 bytes and calls os.write() once. Why is Program B much faster?",
+    "options": [
+      "Program B pays mode-switch overhead once instead of 10,000 times",
+      "Program B bypasses User Space memory protection checks",
+      "Program B writes directly to the SSD without using the filesystem",
+      "os.write() disables the CPU cache on 1-byte writes"
+    ],
+    "answer": 0,
+    "description": "Each raw syscall incurs a costly mode switch. Batching 10,000 bytes into 1 syscall eliminates 9,999 mode switches.",
+    "difficulty": "easy",
+    "tags": [
+      "syscall",
+      "buffering",
+      "mode-switch",
+      "scenario",
+      "beginner"
+    ]
+  },
+  {
+    "question": "While a single-threaded game is saturating 100% of a CPU core, you press Ctrl+C. How does the OS detect the keypress immediately?",
+    "options": [
+      "The OS waits until the game finishes or calls read()",
+      "The keyboard writes the keystroke directly into the game process stack",
+      "A keyboard Hardware Interrupt preempts the game for the Kernel ISR",
+      "The game polls the keyboard driver between every frame"
+    ],
+    "answer": 2,
+    "description": "Hardware interrupts are asynchronous and preempt running User Mode code immediately so the Kernel Interrupt Service Routine (ISR) can handle input.",
+    "difficulty": "easy",
+    "tags": [
+      "interrupts",
+      "hardware",
+      "scenario",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which statement accurately summarizes how System Calls, Traps, and Interrupts work together?",
+    "options": [
+      "Syscalls are zero-cost jumps to any kernel address, while traps run in User Mode",
+      "Mode bits isolate spaces; syscalls trap to a fixed gate; interrupts preempt",
+      "Hardware interrupts are synchronous software calls, while syscalls are asynchronous device signals",
+      "Buffering in User Space increases syscall frequency to improve disk throughput"
+    ],
+    "answer": 1,
+    "description": "Hardware mode bits enforce isolation, syscalls provide a controlled synchronous gate into the Kernel, and hardware/timer interrupts keep the OS responsive and preemptive.",
+    "difficulty": "easy",
+    "tags": [
+      "syscall",
+      "traps",
+      "interrupts",
+      "summary",
+      "beginner"
+    ]
+  }
+]
+
+---
+# Beginner #3: Processes & PCB (Memory Layout, Process States)
+---
+
+[
+  {
+    "question": "What is the fundamental difference between a Program and a Process?",
+    "options": [
+      "A Program is passive code on disk; a Process is a running instance in RAM",
+      "A Program is an active execution in RAM; a Process is a passive binary on disk",
+      "A Program runs in Kernel Mode with full rights; a Process runs in User Mode",
+      "A Program uses Stack memory; a Process uses only Heap and Data memory"
+    ],
+    "answer": 0,
+    "description": "A program is a passive executable file stored on disk, while a process is an active instance of that program loaded into RAM with its own execution state.",
+    "difficulty": "easy",
+    "tags": [
+      "process",
+      "program",
+      "beginner"
+    ]
+  },
+  {
+    "question": "If you open two separate Google Chrome windows (with separate OS processes) from the same installed browser binary, what do you have?",
+    "options": [
+      "One program on disk running as two processes in RAM",
+      "One process managing two separate executable binaries on disk",
+      "Two user threads inside one single kernel-only process",
+      "Two separate programs on disk sharing one single OS process"
+    ],
+    "answer": 0,
+    "description": "One program binary on disk can be launched multiple times, creating multiple independent processes in RAM\u2014each with its own PID and memory.",
+    "difficulty": "easy",
+    "tags": [
+      "process",
+      "program",
+      "beginner"
+    ]
+  },
+  {
+    "question": "In a process memory layout (from low addresses to high addresses), which order is standard?",
+    "options": [
+      "Stack -> Heap -> Data -> Text",
+      "Heap -> Text -> Stack -> Data",
+      "Text -> Data -> Heap -> Stack",
+      "Data -> Text -> Stack -> Heap"
+    ],
+    "answer": 2,
+    "description": "Compiled code (Text) sits at the lowest addresses, followed by globals/statics (Data), dynamic allocations (Heap, growing up), and call frames (Stack, growing down).",
+    "difficulty": "medium",
+    "tags": [
+      "memory-layout",
+      "process",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which segment of a process memory layout stores the compiled machine instructions and is typically marked read-only?",
+    "options": [
+      "The Text segment",
+      "The Data segment",
+      "The Heap segment",
+      "The Stack segment"
+    ],
+    "answer": 0,
+    "description": "The Text segment holds the compiled executable instructions and is marked read-only so a program cannot accidentally overwrite its own code.",
+    "difficulty": "easy",
+    "tags": [
+      "memory-layout",
+      "text-segment",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Where are global variables and static variables stored in a process address space?",
+    "options": [
+      "Inside the CPU Program Counter",
+      "In the Text segment",
+      "In the Stack segment",
+      "In the Data segment"
+    ],
+    "answer": 3,
+    "description": "Global and static variables live in the Data segment (initialized globals in .data and zero-initialized globals in .bss), persisting for the process lifetime.",
+    "difficulty": "easy",
+    "tags": [
+      "memory-layout",
+      "data-segment",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which memory segment holds function call frames, return addresses, and local variables, and in which direction does it grow?",
+    "options": [
+      "The Stack, growing downward toward low addresses",
+      "The Text segment, growing upward toward the Heap",
+      "The Data segment, growing downward toward zero",
+      "The Heap, growing upward toward high addresses"
+    ],
+    "answer": 0,
+    "description": "Each function call pushes a frame with local variables and its return address onto the Stack, which grows downward toward the upward-growing Heap.",
+    "difficulty": "medium",
+    "tags": [
+      "memory-layout",
+      "stack",
+      "beginner"
+    ]
+  },
+  {
+    "question": "When a program calls malloc() in C or creates a dynamic object in Python/Java, where is that memory allocated?",
+    "options": [
+      "In the read-only Text segment",
+      "Inside the Kernel PCB",
+      "In the Stack call frame",
+      "In the Heap segment"
+    ],
+    "answer": 3,
+    "description": "Dynamic memory whose lifetime outlives a single function call is allocated on the Heap, which grows upward toward higher addresses.",
+    "difficulty": "easy",
+    "tags": [
+      "memory-layout",
+      "heap",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What happens if recursive function calls never hit a base case and push frames indefinitely?",
+    "options": [
+      "The Text segment overwrites the Data segment in RAM",
+      "The OS converts the running process into a Ready thread",
+      "The Heap shrinks to zero and turns into a kernel PCB",
+      "The Stack exceeds its limit, causing a Stack Overflow"
+    ],
+    "answer": 3,
+    "description": "Infinite recursion keeps pushing Stack frames until the Stack hits its guard page/size limit, triggering a Stack Overflow (segfault).",
+    "difficulty": "easy",
+    "tags": [
+      "stack",
+      "stack-overflow",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What is the Process Control Block (PCB)?",
+    "options": [
+      "A Kernel struct storing OS metadata for a process",
+      "A hardware CPU cache that stores compiled Text instructions",
+      "A user-space memory allocator for dynamic Heap objects",
+      "A binary file on disk containing the source code of a program"
+    ],
+    "answer": 0,
+    "description": "The PCB is the Kernel bookkeeping record for each process\u2014acting as its bookmark so the OS can pause, schedule, and resume it.",
+    "difficulty": "easy",
+    "tags": [
+      "pcb",
+      "kernel",
+      "process",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which set of fields is stored inside a process PCB?",
+    "options": [
+      "Only the executable filename and its desktop shortcut icon path",
+      "Local DNS cache entries, routing tables, and Ethernet MAC addresses",
+      "PID, State, Program Counter, Registers, and Open Files",
+      "Source code comments, compiler optimization flags, and HTML templates"
+    ],
+    "answer": 2,
+    "description": "A PCB tracks the PID, current state, Program Counter, saved CPU registers, memory pointers/page tables, scheduling info, and open file descriptors.",
+    "difficulty": "easy",
+    "tags": [
+      "pcb",
+      "process",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Where does the PCB live in memory, and why?",
+    "options": [
+      "In the process Heap so the app can update its own PID quickly",
+      "Inside the SSD controller firmware flash memory chip",
+      "In the read-only Text segment alongside compiled machine code",
+      "In Kernel Space so apps cannot forge state or permissions"
+    ],
+    "answer": 3,
+    "description": "PCBs are stored strictly in Kernel Space; if a process could edit its own PCB, it could spoof its UID, priority, or memory limits.",
+    "difficulty": "medium",
+    "tags": [
+      "pcb",
+      "kernel-space",
+      "security",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Why must the PCB save the Program Counter (PC) and CPU Registers when a process is paused?",
+    "options": [
+      "So the compiler can recompile the binary before resuming execution",
+      "So it resumes at the exact next instruction with state intact",
+      "So the OS can assign a brand-new PID on every CPU turn",
+      "So the SSD knows which file sectors to defragment during idle time"
+    ],
+    "answer": 1,
+    "description": "Saving the Program Counter and registers lets the OS restore the exact CPU execution context later as if the process had never been interrupted.",
+    "difficulty": "easy",
+    "tags": [
+      "pcb",
+      "program-counter",
+      "context-switch",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What are the 5 classic Process States in an OS lifecycle?",
+    "options": [
+      "Init, Compile, Execute, Sleep, Delete",
+      "User, Kernel, Trap, Interrupt, Exit",
+      "Idle, Active, Cached, Swapped, Closed",
+      "New, Ready, Running, Waiting, Terminated"
+    ],
+    "answer": 3,
+    "description": "A process is created (New), waits for a core (Ready), executes on a core (Running), sleeps for an event/I/O (Waiting), and finishes (Terminated).",
+    "difficulty": "easy",
+    "tags": [
+      "process-states",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What is the difference between the Ready state and the Waiting (Blocked) state?",
+    "options": [
+      "Ready processes are waiting for disk I/O; Waiting processes are running on CPU",
+      "Both terms refer to the exact same kernel scheduler queue",
+      "Ready processes have finished main(); Waiting processes are newly created",
+      "Ready processes need a CPU core; Waiting processes wait on I/O"
+    ],
+    "answer": 3,
+    "description": "A Ready process is fully runnable and just waiting in the scheduler queue for a CPU core, whereas a Waiting process cannot run even if a core is free until its I/O/event completes.",
+    "difficulty": "medium",
+    "tags": [
+      "process-states",
+      "ready",
+      "waiting",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which event triggers the state transition Running -> Ready?",
+    "options": [
+      "The process returns from main() or calls the exit() syscall",
+      "A hardware disk interrupt signals that an I/O read finished",
+      "A Timer Interrupt preempts the process after its quantum",
+      "The process calls read() on an uncached file on the SSD"
+    ],
+    "answer": 2,
+    "description": "When the Timer Interrupt preempts a Running process (or a higher-priority process arrives), it is still runnable, so it moves from Running back to Ready.",
+    "difficulty": "medium",
+    "tags": [
+      "process-states",
+      "timer-interrupt",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which event triggers the state transition Running -> Waiting (Blocked)?",
+    "options": [
+      "The scheduler assigns the process a fresh CPU time quantum",
+      "The process finishes executing its final machine instruction",
+      "The process allocates dynamic memory on its own Heap",
+      "The process issues blocking I/O (like read()) or lock wait"
+    ],
+    "answer": 3,
+    "description": "When a Running process issues a blocking syscall (disk read, network recv, sleep) whose result is not ready, the OS moves it to Waiting so the CPU can run someone else.",
+    "difficulty": "easy",
+    "tags": [
+      "process-states",
+      "blocking-io",
+      "beginner"
+    ]
+  },
+  {
+    "question": "When a Waiting process finishes its disk I/O (signaled by a Disk Interrupt), which state does it transition to?",
+    "options": [
+      "Terminated, because the I/O operation completed",
+      "New, as if the program had just been launched",
+      "Ready, waiting in the scheduler queue for a CPU",
+      "Running directly on the CPU core immediately"
+    ],
+    "answer": 2,
+    "description": "Another process may currently be using the CPU, so I/O completion moves the process from Waiting -> Ready (not directly to Running).",
+    "difficulty": "medium",
+    "tags": [
+      "process-states",
+      "io",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Can a process ever transition directly from Ready -> Waiting without passing through Running?",
+    "options": [
+      "No, a process must be Running to issue a blocking call",
+      "No, because Ready processes do not yet have any RAM",
+      "Yes, whenever the Stack grows downward past the Heap",
+      "Yes, whenever a hardware disk interrupt fires on the system"
+    ],
+    "answer": 0,
+    "description": "Only a currently executing (Running) process can execute a syscall like read() or sleep() that blocks it into the Waiting state.",
+    "difficulty": "hard",
+    "tags": [
+      "process-states",
+      "transitions",
+      "beginner"
+    ]
+  },
+  {
+    "question": "On a single-core CPU, how many processes can be in the Running, Ready, and Waiting states at the same instant?",
+    "options": [
+      "Zero Running whenever any process is in Waiting",
+      "Many Running, 1 Ready, 1 Waiting simultaneously",
+      "At most 1 Running, many Ready, and many Waiting",
+      "At most 1 process in each of the three states"
+    ],
+    "answer": 2,
+    "description": "One CPU core can execute at most 1 process at a time (Running), while dozens of other runnable processes sit in the Ready queue and I/O-bound ones sit in Waiting.",
+    "difficulty": "easy",
+    "tags": [
+      "process-states",
+      "cpu",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which summary accurately captures Processes, Memory Layout, and the PCB?",
+    "options": [
+      "Stack grows upward toward high addresses while Heap grows downward toward Text",
+      "A process has Text/Data/Heap/Stack and a kernel PCB",
+      "A PCB lives in User Space so programs can jump directly from Waiting to Running",
+      "A process shares its Stack with disk files and stores its Text segment in the PCB"
+    ],
+    "answer": 1,
+    "description": "Each process is a running program with Text/Data/Heap/Stack segments and a protected kernel PCB storing its PID, state, PC, and registers.",
+    "difficulty": "easy",
+    "tags": [
+      "process",
+      "pcb",
+      "memory-layout",
+      "summary",
+      "beginner"
+    ]
+  }
+]
+
+---
+# Beginner #4: Threads & Concurrency Basics (Process vs. Thread, Context Switch)
+---
+
+[
+  {
+    "question": "What is a Thread in an Operating System?",
+    "options": [
+      "The smallest unit of CPU execution scheduled inside a process",
+      "A hardware interrupt line connecting the SSD to the CPU",
+      "A user-space library for compressing network packets",
+      "A separate isolated address space with its own Heap and open files"
+    ],
+    "answer": 0,
+    "description": "A thread is an independent execution stream (like one chef) running inside a process (the kitchen), scheduled onto CPU cores by the OS.",
+    "difficulty": "easy",
+    "tags": [
+      "threads",
+      "concurrency",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which set of resources is SHARED across all threads belonging to the same process?",
+    "options": [
+      "Only the Text segment and the CPU Registers",
+      "Stack, CPU Registers, and Program Counter",
+      "Text, Data, Heap, and Open Files",
+      "Private Stacks and the Kernel Timer Interrupt"
+    ],
+    "answer": 2,
+    "description": "Threads in one process share the same virtual address space (Text code, Data globals, Heap) and open file descriptors.",
+    "difficulty": "easy",
+    "tags": [
+      "threads",
+      "shared-memory",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which set of resources MUST remain PRIVATE to each individual thread?",
+    "options": [
+      "Heap allocations and the Process ID (PID)",
+      "Global variables, Static variables, and Memory Mappings",
+      "Text segment, Heap, and Open File Descriptors",
+      "Stack, CPU Registers, and Program Counter"
+    ],
+    "answer": 3,
+    "description": "Each thread executes its own function call chain independently, so it must have its own private Stack, CPU Registers, and Program Counter (PC).",
+    "difficulty": "easy",
+    "tags": [
+      "threads",
+      "private-state",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Why must every thread in a process have its own private Stack instead of sharing one Stack?",
+    "options": [
+      "So concurrent function calls and local variables do not collide",
+      "Because Stacks are stored inside the CPU L1 instruction cache",
+      "So threads can share global variables without using locks",
+      "Because the OS Kernel forbids threads from calling C functions"
+    ],
+    "answer": 0,
+    "description": "If two threads shared one Stack, calling different functions simultaneously would overwrite each other's local variables and return addresses.",
+    "difficulty": "medium",
+    "tags": [
+      "threads",
+      "stack",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Why does each thread need its own Program Counter (PC) and CPU Registers?",
+    "options": [
+      "To assign a separate public IP address to each thread",
+      "To pause and resume each thread at its own instruction",
+      "To prevent threads from accessing the shared Heap",
+      "To keep separate copies of the compiled Text instructions"
+    ],
+    "answer": 1,
+    "description": "Different threads execute different parts of the program at different speeds, so each needs its own PC (next instruction) and register snapshot.",
+    "difficulty": "easy",
+    "tags": [
+      "threads",
+      "program-counter",
+      "registers",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Thread A modifies a global variable (Data) or an object allocated with malloc()/new (Heap). What does Thread B in the same process see?",
+    "options": [
+      "The updated value, since Data and Heap are shared",
+      "Nothing, because every thread gets a private copy of Data and Heap",
+      "The old value until Thread A exits main()",
+      "A Segmentation Fault unless Thread B called fork()"
+    ],
+    "answer": 0,
+    "description": "Because Data and Heap are shared across all threads in a process, changes made by one thread are immediately visible to siblings\u2014which is why synchronization is needed.",
+    "difficulty": "easy",
+    "tags": [
+      "threads",
+      "heap",
+      "data-segment",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Thread A modifies a local integer variable inside its own function. How does this affect Thread B running the same function?",
+    "options": [
+      "Thread B sees the new value because all variables are shared",
+      "The OS locks the Heap until Thread A returns",
+      "Both threads crash with a Stack Overflow immediately",
+      "Thread B is unaffected; each thread has a private Stack"
+    ],
+    "answer": 3,
+    "description": "Local variables live on each thread's own private Stack, so Thread A's local variables are completely separate from Thread B's.",
+    "difficulty": "easy",
+    "tags": [
+      "threads",
+      "stack",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Why is a context switch between two threads of the SAME process significantly faster than switching between two different processes?",
+    "options": [
+      "Process switches must recompile the Text segment from disk",
+      "Thread switches run in User Mode without saving CPU registers",
+      "Thread switches keep the same address space and page tables",
+      "Threads do not have a Program Counter or Stack pointer"
+    ],
+    "answer": 2,
+    "description": "Switching threads only swaps registers, PC, and Stack pointer. Switching processes also swaps virtual memory mappings (page tables) and impacts the TLB/caches.",
+    "difficulty": "medium",
+    "tags": [
+      "context-switch",
+      "threads",
+      "processes",
+      "beginner"
+    ]
+  },
+  {
+    "question": "How does a Thread Control Block (TCB) differ from a Process Control Block (PCB)?",
+    "options": [
+      "Modern OSes use a TCB only for single-threaded programs",
+      "TCB stores open files and memory maps; PCB stores only the Stack",
+      "TCB holds per-thread execution state; PCB holds shared process state",
+      "TCB lives in User Space; PCB lives on the SSD"
+    ],
+    "answer": 2,
+    "description": "The PCB tracks process-wide resources (address space, PID, open files), while each thread's TCB tracks its private PC, registers, stack pointer, and scheduling state.",
+    "difficulty": "medium",
+    "tags": [
+      "tcb",
+      "pcb",
+      "threads",
+      "beginner"
+    ]
+  },
+  {
+    "question": "In a 10-thread process, Thread 3 dereferences a NULL pointer and triggers a Segmentation Fault. What happens to the other 9 threads?",
+    "options": [
+      "The OS moves the other 9 threads into a backup process",
+      "Only Thread 3 exits while the other 9 keep running normally",
+      "The OS kills the entire process, terminating all 10 threads",
+      "Thread 3 automatically restarts inside Kernel Space"
+    ],
+    "answer": 2,
+    "description": "Threads share a single address space and fault boundary; a fatal memory error in one thread brings down the entire process.",
+    "difficulty": "medium",
+    "tags": [
+      "threads",
+      "fault-isolation",
+      "segfault",
+      "beginner"
+    ]
+  },
+  {
+    "question": "How much memory protection exists between two threads inside the same process?",
+    "options": [
+      "Zero isolation; any thread can read or corrupt shared memory",
+      "Only the main thread can read global variables",
+      "Full hardware isolation enforced by separate page tables",
+      "Threads can read each other's Heap, but hardware blocks writes"
+    ],
+    "answer": 0,
+    "description": "All threads in a process share one virtual address space, so a stray pointer or malicious code in one thread can access everything in that process.",
+    "difficulty": "easy",
+    "tags": [
+      "threads",
+      "isolation",
+      "security",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Why do modern browsers like Google Chrome isolate tabs into separate PROCESSES rather than running every tab as a thread in one process?",
+    "options": [
+      "For fault and security isolation so one tab cannot crash or spy on others",
+      "Because OS kernels only allow 4 threads per process",
+      "To make switching between tabs slower and use less CPU",
+      "Because threads cannot share code or read network sockets"
+    ],
+    "answer": 0,
+    "description": "Process-per-tab ensures a crashed webpage only kills that tab and untrusted JavaScript in one tab cannot read passwords or cookies in another tab's memory.",
+    "difficulty": "easy",
+    "tags": [
+      "processes",
+      "threads",
+      "isolation",
+      "chrome",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What is the core difference between Concurrency and Parallelism?",
+    "options": [
+      "Concurrency requires multiple cores; Parallelism runs on 1 core",
+      "Concurrency is only for processes; Parallelism is only for threads",
+      "Both words mean executing two instructions at the exact same instant",
+      "Concurrency interleaves tasks; Parallelism runs them simultaneously"
+    ],
+    "answer": 3,
+    "description": "Concurrency is about structuring/managing multiple tasks making progress (even by time-slicing on 1 core); Parallelism is physically running tasks at the exact same instant on multiple cores.",
+    "difficulty": "medium",
+    "tags": [
+      "concurrency",
+      "parallelism",
+      "beginner"
+    ]
+  },
+  {
+    "question": "On a single-core CPU, which statement is true about Concurrency and Parallelism?",
+    "options": [
+      "Both Concurrency and Parallelism work identically on 1 core",
+      "Concurrency works via time-slicing; true Parallelism is impossible",
+      "Neither Concurrency nor Parallelism is possible on 1 core",
+      "Parallelism works via threads, while Concurrency needs processes"
+    ],
+    "answer": 1,
+    "description": "A single core can interleave multiple threads rapidly (Concurrency), but cannot execute two instructions at the exact same physical instant (Parallelism).",
+    "difficulty": "medium",
+    "tags": [
+      "concurrency",
+      "parallelism",
+      "cpu",
+      "beginner"
+    ]
+  },
+  {
+    "question": "In a modern OS using 1:1 kernel-managed threads (like Linux or Windows), what happens when Thread A calls a blocking read() syscall?",
+    "options": [
+      "The CPU converts read() into a non-blocking busy loop",
+      "The OS kills Thread A and promotes Thread B to Kernel Mode",
+      "The entire process and all sibling threads freeze immediately",
+      "Only Thread A blocks; the OS can run Thread B on the CPU"
+    ],
+    "answer": 3,
+    "description": "Because the Kernel schedules each 1:1 thread independently, blocking one thread on I/O leaves sibling threads runnable on available CPU cores.",
+    "difficulty": "medium",
+    "tags": [
+      "threads",
+      "kernel-threads",
+      "blocking-io",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What is the main drawback of pure User-Level Threads (M:1 model) where the OS Kernel only sees 1 process thread?",
+    "options": [
+      "Context switching between user threads requires a full Kernel trap",
+      "One blocking syscall freezes the whole process, and it uses only 1 core",
+      "User-level threads cannot share Heap memory or global variables",
+      "Each user-level thread requires its own separate page table"
+    ],
+    "answer": 1,
+    "description": "In an M:1 user-thread model, the Kernel only knows about one execution stream\u2014so a single blocking syscall halts every user thread and multiple cores cannot be utilized.",
+    "difficulty": "hard",
+    "tags": [
+      "threads",
+      "user-level-threads",
+      "m-to-1",
+      "beginner"
+    ]
+  },
+  {
+    "question": "When sharing a large 2 GB in-memory graph between workers, why are Threads often simpler and faster than separate Processes?",
+    "options": [
+      "Threads never need locks or atomic operations on shared data",
+      "Processes cannot allocate more than 64 MB of Heap memory",
+      "Threads automatically replicate the 2 GB graph over TCP sockets",
+      "Threads share the same Heap directly without IPC copying"
+    ],
+    "answer": 3,
+    "description": "Threads access the exact same Heap pointers directly, whereas separate processes must copy data through IPC (pipes/sockets) or explicitly map shared memory.",
+    "difficulty": "easy",
+    "tags": [
+      "threads",
+      "processes",
+      "shared-memory",
+      "beginner"
+    ]
+  },
+  {
+    "question": "You run a CPU-heavy, single-threaded server on a 4-core machine. How much of the machine's CPU capacity can that single process utilize?",
+    "options": [
+      "0 cores unless the process opens a network socket",
+      "All 4 cores (100%) because the OS splits 1 thread across 4 cores",
+      "2 cores via automatic Hyper-Threading in the Kernel",
+      "At most 1 core (25% total CPU); parallel cores need more threads"
+    ],
+    "answer": 3,
+    "description": "One thread executes sequentially on at most one CPU core at a time; utilizing multiple cores requires multiple threads or processes.",
+    "difficulty": "easy",
+    "tags": [
+      "threads",
+      "multi-core",
+      "parallelism",
+      "scenario",
+      "beginner"
+    ]
+  },
+  {
+    "question": "A process has 3 threads and an open file descriptor FD #3. If Thread 1 calls close(3), what happens when Thread 2 tries to read from FD #3?",
+    "options": [
+      "The OS creates a separate copy of the file for Thread 2",
+      "Thread 2 fails with bad file descriptor; open files are shared",
+      "Thread 2 automatically reopens FD #3 inside Kernel Space",
+      "Thread 2 reads normally because each thread has its own file table"
+    ],
+    "answer": 1,
+    "description": "The open file descriptor table belongs to the process, not individual threads\u2014so closing an FD in one thread closes it for all threads in that process.",
+    "difficulty": "medium",
+    "tags": [
+      "threads",
+      "open-files",
+      "scenario",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which summary accurately captures Threads vs. Processes?",
+    "options": [
+      "Processes share page tables and Stacks, crashing together on segfaults",
+      "Threads share code/Heap/files and keep private Stacks/registers, trading isolation for speed",
+      "Threads always run faster than processes even on 1-core CPUs with no I/O",
+      "Threads have private Heaps and shared Stacks, making switches slower"
+    ],
+    "answer": 1,
+    "description": "Threads share the process address space and files while keeping private Stacks, Registers, and PCs\u2014enabling fast context switches at the cost of shared crash/security risk.",
+    "difficulty": "easy",
+    "tags": [
+      "threads",
+      "processes",
+      "summary",
+      "beginner"
+    ]
+  }
+]
+
+---
+# Beginner #5: CPU Scheduling Basics (FCFS, SJF, Round Robin, Metrics)
+---
+
+[
+  {
+    "question": "What distinguishes Preemptive CPU scheduling from Non-Preemptive scheduling?",
+    "options": [
+      "Preemptive scheduling can pause a running job via Timer Interrupt",
+      "Non-preemptive scheduling always finishes processes in reverse arrival order",
+      "Preemptive scheduling only runs after a process blocks on disk I/O",
+      "Non-preemptive scheduling uses Round Robin with a small time quantum"
+    ],
+    "answer": 0,
+    "description": "In non-preemptive scheduling, a running process holds the CPU until it finishes or blocks; preemptive scheduling can forcibly pause it via interrupts.",
+    "difficulty": "easy",
+    "tags": [
+      "scheduling",
+      "preemption",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What is the correct formula for Turnaround Time of a process?",
+    "options": [
+      "Burst Time - Waiting Time in the OS",
+      "First Run Time - Burst Time",
+      "Completion Time - Arrival Time",
+      "Completion Time + Arrival Time"
+    ],
+    "answer": 2,
+    "description": "Turnaround Time measures the total wall-clock time from when a process enters the system (Arrival) until it finishes (Completion).",
+    "difficulty": "easy",
+    "tags": [
+      "scheduling",
+      "metrics",
+      "turnaround-time",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What is the correct formula for Waiting Time of a process?",
+    "options": [
+      "Burst Time + Response Time",
+      "Turnaround Time - Burst Time",
+      "Completion Time - Burst Time",
+      "Arrival Time - First Run Time"
+    ],
+    "answer": 1,
+    "description": "Waiting Time is the total time a process spent sitting in the Ready queue, which equals its total Turnaround Time minus the time it actually spent running (Burst Time).",
+    "difficulty": "easy",
+    "tags": [
+      "scheduling",
+      "metrics",
+      "waiting-time",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What does Response Time measure, and why is it critical for interactive UI apps?",
+    "options": [
+      "Time spent blocked on SSD reads; it reduces context switches",
+      "Total time until process exit; it maximizes batch throughput",
+      "Total CPU burst duration; it prevents disk fragmentation",
+      "Time from arrival until first run; it keeps UIs snappy"
+    ],
+    "answer": 3,
+    "description": "Response Time (First Run Time - Arrival Time) measures how quickly a user sees initial feedback after clicking or typing.",
+    "difficulty": "easy",
+    "tags": [
+      "scheduling",
+      "metrics",
+      "response-time",
+      "beginner"
+    ]
+  },
+  {
+    "question": "A process arrives at t = 2 ms, needs 6 ms of CPU burst, and finishes at t = 12 ms. What are its Turnaround Time and Waiting Time?",
+    "options": [
+      "Turnaround = 8 ms, Waiting = 2 ms in the OS",
+      "Turnaround = 12 ms, Waiting = 6 ms",
+      "Turnaround = 10 ms, Waiting = 4 ms",
+      "Turnaround = 10 ms, Waiting = 6 ms"
+    ],
+    "answer": 2,
+    "description": "Turnaround = Completion (12) - Arrival (2) = 10 ms. Waiting = Turnaround (10) - Burst (6) = 4 ms.",
+    "difficulty": "medium",
+    "tags": [
+      "scheduling",
+      "metrics",
+      "calculation",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which statement accurately describes FCFS (First-Come, First-Served) scheduling?",
+    "options": [
+      "It is preemptive and guarantees the lowest possible average waiting time",
+      "It is non-preemptive FIFO, simple to implement, and free of starvation",
+      "It always runs the shortest CPU burst in the Ready queue first",
+      "It gives every process an equal 10 ms time slice in rotation"
+    ],
+    "answer": 1,
+    "description": "FCFS runs processes strictly in arrival order until each finishes or blocks\u2014so every job eventually runs (no starvation), though short jobs may wait behind long ones.",
+    "difficulty": "easy",
+    "tags": [
+      "fcfs",
+      "scheduling",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What is the Convoy Effect in FCFS scheduling?",
+    "options": [
+      "Long jobs starving forever because short jobs keep arriving",
+      "Too many short jobs causing constant Timer Interrupt context switches",
+      "One long CPU-bound job stalling many short jobs behind it",
+      "Multiple cores executing the exact same process in lockstep"
+    ],
+    "answer": 2,
+    "description": "Just like slow trucks on a one-lane road, a single long CPU-bound process in FCFS delays all short interactive jobs queued behind it, spiking average waiting time.",
+    "difficulty": "easy",
+    "tags": [
+      "fcfs",
+      "convoy-effect",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Three jobs arrive at t = 0 in order P1 (burst=24), P2 (burst=3), P3 (burst=3). Under FCFS, what is the average waiting time?",
+    "options": [
+      "3.0 ms in the OS",
+      "27.0 ms",
+      "10.0 ms",
+      "17.0 ms"
+    ],
+    "answer": 3,
+    "description": "P1 waits 0, P2 waits 24, P3 waits 27. Average waiting time = (0 + 24 + 27) / 3 = 17.0 ms (compared to 3.0 ms if P2 and P3 ran first!).",
+    "difficulty": "medium",
+    "tags": [
+      "fcfs",
+      "convoy-effect",
+      "calculation",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which scheduling algorithm is provably optimal for minimizing average Waiting Time (when all burst lengths are known)?",
+    "options": [
+      "Last-Come, First-Served (LCFS)",
+      "Shortest Job First (SJF)",
+      "First-Come, First-Served (FCFS)",
+      "Round Robin (RR) with a 1 ms quantum"
+    ],
+    "answer": 1,
+    "description": "Moving shorter jobs ahead of longer ones reduces total waiting time across all queued jobs; SJF achieves the mathematical minimum average waiting time.",
+    "difficulty": "easy",
+    "tags": [
+      "sjf",
+      "scheduling",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What is the preemptive counterpart of Shortest Job First (SJF) called?",
+    "options": [
+      "First-Come, First-Served (FCFS) in the OS",
+      "Longest Job First (LJF)",
+      "Shortest Remaining Time First (SRTF)",
+      "Round Robin (RR)"
+    ],
+    "answer": 2,
+    "description": "In SRTF, if a newly arrived process has a shorter remaining burst than the currently running process, the OS preempts the current process.",
+    "difficulty": "easy",
+    "tags": [
+      "sjf",
+      "srtf",
+      "scheduling",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What are the TWO major practical drawbacks of SJF / SRTF scheduling?",
+    "options": [
+      "High context-switch overhead and inability to use multiple cores",
+      "Potential starvation of long jobs and unknown future burst lengths",
+      "Convoy Effect on short jobs and excessive Timer Interrupts",
+      "Zero support for I/O-bound processes and broken Turnaround formulas"
+    ],
+    "answer": 1,
+    "description": "Continuous short arrivals can starve long jobs indefinitely, and an OS cannot read the future to know exact CPU burst durations in advance.",
+    "difficulty": "medium",
+    "tags": [
+      "sjf",
+      "starvation",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Since an OS cannot know a process's exact next CPU burst duration in advance, how does SJF approximate it?",
+    "options": [
+      "By asking the user to type the expected runtime at launch in the OS",
+      "By predicting from past burst lengths using exponential averaging",
+      "By counting the number of lines in the source code",
+      "By running the process once in User Mode to time it first"
+    ],
+    "answer": 1,
+    "description": "Operating systems predict the next CPU burst using an exponential moving average of the process's recent CPU burst history.",
+    "difficulty": "hard",
+    "tags": [
+      "sjf",
+      "burst-prediction",
+      "beginner"
+    ]
+  },
+  {
+    "question": "How does Round Robin (RR) CPU scheduling work?",
+    "options": [
+      "It executes jobs strictly in reverse order of their PIDs",
+      "It gives each ready job a fixed time quantum in cyclic rotation",
+      "It blocks long jobs permanently until all short jobs exit",
+      "It runs the shortest job to completion before starting the next"
+    ],
+    "answer": 1,
+    "description": "Round Robin places ready processes in a FIFO queue and gives each a fixed Time Quantum (q); if not finished when q expires, the Timer Interrupt moves it to the back.",
+    "difficulty": "easy",
+    "tags": [
+      "round-robin",
+      "time-quantum",
+      "beginner"
+    ]
+  },
+  {
+    "question": "In Round Robin scheduling, what happens if the Time Quantum (q) is set TOO SMALL (e.g., 10 microseconds)?",
+    "options": [
+      "Round Robin degenerates into FCFS and suffers the Convoy Effect",
+      "Interactive UI response time becomes worse than batch FCFS",
+      "Excessive context-switching overhead wastes significant CPU time",
+      "Long CPU-bound jobs starve forever without getting a turn"
+    ],
+    "answer": 2,
+    "description": "If q is comparable to or smaller than context-switch time, the CPU spends a large fraction of its time saving/restoring PCBs instead of doing useful work.",
+    "difficulty": "easy",
+    "tags": [
+      "round-robin",
+      "time-quantum",
+      "context-switch",
+      "beginner"
+    ]
+  },
+  {
+    "question": "In Round Robin scheduling, what happens if the Time Quantum (q) is set TOO LARGE (e.g., 10 seconds)?",
+    "options": [
+      "Short jobs immediately starve long jobs",
+      "The OS disables Timer Interrupts permanently",
+      "Context-switch overhead doubles on every tick",
+      "It degenerates into FCFS, bringing back the Convoy Effect"
+    ],
+    "answer": 3,
+    "description": "When q exceeds almost every CPU burst, jobs finish before their quantum expires\u2014making Round Robin behave identically to non-preemptive FCFS.",
+    "difficulty": "easy",
+    "tags": [
+      "round-robin",
+      "time-quantum",
+      "fcfs",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Two jobs P1 (burst=5) and P2 (burst=3) arrive at t = 0 (P1 first). Under Round Robin with quantum q = 2, at what times do P2 and P1 complete?",
+    "options": [
+      "P2 completes at t = 6, P1 completes at t = 8",
+      "P1 completes at t = 5, P2 completes at t = 8",
+      "P2 completes at t = 7, P1 completes at t = 8",
+      "P1 completes at t = 7, P2 completes at t = 8"
+    ],
+    "answer": 2,
+    "description": "Schedule: P1(0-2), P2(2-4), P1(4-6), P2(6-7, done!), P1(7-8, done!). So P2 finishes at t = 7 and P1 finishes at t = 8.",
+    "difficulty": "hard",
+    "tags": [
+      "round-robin",
+      "calculation",
+      "scenario",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which scheduling metric matters most for an interactive desktop UI versus a background overnight video renderer?",
+    "options": [
+      "Context-switch count for UI; zero preemption for video",
+      "Waiting Time only for both workloads equally",
+      "Turnaround Time for UI; Response Time for video renderer",
+      "Response Time for UI; Throughput and Turnaround for batch video"
+    ],
+    "answer": 3,
+    "description": "Interactive apps need low Response Time so clicks/keystrokes react instantly; batch jobs care about Throughput (jobs/hour) and total completion time.",
+    "difficulty": "easy",
+    "tags": [
+      "scheduling",
+      "metrics",
+      "interactive",
+      "batch",
+      "beginner"
+    ]
+  },
+  {
+    "question": "How do I/O-bound processes typically behave in a CPU scheduler compared to CPU-bound processes?",
+    "options": [
+      "I/O-bound processes hold the CPU for long bursts and rarely block",
+      "CPU-bound processes block on disk reads every few microseconds",
+      "I/O-bound processes never enter the Ready queue after launch",
+      "I/O-bound processes run short CPU bursts before blocking on I/O"
+    ],
+    "answer": 3,
+    "description": "I/O-bound jobs (like editors or web servers) compute briefly and yield for I/O, while CPU-bound jobs (like compilers) burn through their full time quantum.",
+    "difficulty": "medium",
+    "tags": [
+      "io-bound",
+      "cpu-bound",
+      "scheduling",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Does Round Robin scheduling suffer from starvation?",
+    "options": [
+      "No, every ready job gets a turn in cyclic order",
+      "Yes, whenever a long job arrives behind short jobs",
+      "Yes, if the Time Quantum q is smaller than 50 ms",
+      "No, because Round Robin is strictly non-preemptive"
+    ],
+    "answer": 0,
+    "description": "Because Round Robin rotates strictly through the FIFO ready queue, no ready process can be skipped indefinitely\u2014guaranteeing zero starvation.",
+    "difficulty": "easy",
+    "tags": [
+      "round-robin",
+      "starvation",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which summary accurately compares FCFS, SJF, and Round Robin?",
+    "options": [
+      "FCFS risks Convoy Effect; SJF risks starvation; RR ensures fairness",
+      "SJF is FIFO; Round Robin is non-preemptive; FCFS estimates burst times",
+      "All three algorithms guarantee identical average waiting and response times",
+      "FCFS minimizes waiting time; SJF uses time quanta; Round Robin causes starvation"
+    ],
+    "answer": 0,
+    "description": "FCFS is simple but suffers from the Convoy Effect, SJF minimizes average wait at the risk of starvation, and Round Robin trades slight overhead for fairness and snappy response.",
+    "difficulty": "easy",
+    "tags": [
+      "scheduling",
+      "fcfs",
+      "sjf",
+      "round-robin",
+      "summary",
+      "beginner"
+    ]
+  }
+]
+
+---
+# Beginner #6: Memory Basics (RAM vs. Disk, Contiguous Allocation, Fragmentation)
+---
+
+[
+  {
+    "question": "How do RAM and SSD/Disk compare in speed, volatility, and typical capacity?",
+    "options": [
+      "Both RAM and SSD are volatile and operate at identical speeds",
+      "RAM is fast and volatile; SSD is slower and non-volatile",
+      "RAM is slower and non-volatile; SSD is nanosecond-fast and volatile",
+      "RAM stores files permanently while SSDs only hold CPU registers"
+    ],
+    "answer": 1,
+    "description": "RAM operates in nanoseconds and loses data on power loss (volatile), while SSDs/disks retain data permanently (non-volatile) at microsecond-to-millisecond latency.",
+    "difficulty": "easy",
+    "tags": [
+      "ram",
+      "disk",
+      "memory",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Why must an executable program be loaded from Disk into RAM before the CPU runs it?",
+    "options": [
+      "Because RAM automatically encrypts instructions for User Mode",
+      "Because SSDs only support read-only Text segments in Kernel Mode",
+      "Because the CPU fetches instructions from RAM, not disk",
+      "Because disk drives cannot store compiled machine instructions"
+    ],
+    "answer": 2,
+    "description": "The CPU instruction fetch cycle reads directly from memory (L1/L2/L3 caches backed by RAM), which is orders of magnitude faster than disk.",
+    "difficulty": "easy",
+    "tags": [
+      "ram",
+      "cpu",
+      "memory",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What does Contiguous Memory Allocation mean?",
+    "options": [
+      "Splitting a process across scattered non-adjacent 4 KB frames in RAM",
+      "Storing the Stack on disk while keeping the Heap in physical RAM",
+      "Giving every running process the exact same physical base address",
+      "Assigning each process one unbroken, adjacent block of physical RAM"
+    ],
+    "answer": 3,
+    "description": "Under contiguous allocation, a process's entire address space must sit in one single continuous region of physical RAM.",
+    "difficulty": "easy",
+    "tags": [
+      "contiguous-allocation",
+      "memory",
+      "beginner"
+    ]
+  },
+  {
+    "question": "In Contiguous Allocation, what are the roles of the hardware Base and Limit registers?",
+    "options": [
+      "Base sets CPU clock speed; Limit sets maximum open file count",
+      "Base stores the process PID; Limit stores the scheduling time quantum",
+      "Base sets the start address; Limit sets the block size",
+      "Base points to the SSD; Limit tracks the number of child threads"
+    ],
+    "answer": 2,
+    "description": "Base marks where the process starts in physical RAM and Limit specifies its length, letting hardware isolate each process.",
+    "difficulty": "easy",
+    "tags": [
+      "base-limit",
+      "memory-protection",
+      "beginner"
+    ]
+  },
+  {
+    "question": "If a process has Base = 4000 and Limit = 1000, what happens when it tries to read logical offset 1200?",
+    "options": [
+      "Hardware translates it to physical address 5200 and succeeds",
+      "The OS automatically expands Limit to 2000 in User Mode",
+      "Hardware wraps the address back around to physical address 4200",
+      "Hardware traps to the Kernel and kills the process"
+    ],
+    "answer": 3,
+    "description": "Since offset 1200 >= Limit (1000), the CPU triggers an out-of-bounds memory protection trap and the OS terminates the offending process.",
+    "difficulty": "medium",
+    "tags": [
+      "base-limit",
+      "memory-protection",
+      "calculation",
+      "beginner"
+    ]
+  },
+  {
+    "question": "With Base = 4000 and Limit = 1000, what physical RAM address does logical offset 250 translate to?",
+    "options": [
+      "1250",
+      "4250",
+      "5000",
+      "3750"
+    ],
+    "answer": 1,
+    "description": "Because 0 <= 250 < 1000 (valid), the hardware adds Base + offset = 4000 + 250 = 4250.",
+    "difficulty": "easy",
+    "tags": [
+      "base-limit",
+      "address-translation",
+      "calculation",
+      "beginner"
+    ]
+  },
+  {
+    "question": "How does the First-Fit memory allocation strategy choose a free hole for a new process?",
+    "options": [
+      "It always picks the largest free hole available in RAM",
+      "It splits the process across multiple small holes simultaneously",
+      "It scans every hole to pick the smallest one that still fits",
+      "It picks the first free hole that fits the request"
+    ],
+    "answer": 3,
+    "description": "First-Fit stops searching as soon as it finds the first hole >= requested size, making it fast in practice.",
+    "difficulty": "easy",
+    "tags": [
+      "first-fit",
+      "memory-allocation",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What is the main downside of the Best-Fit allocation strategy?",
+    "options": [
+      "It always picks the largest hole and wastes huge amounts upfront",
+      "It requires disabling the Base and Limit hardware registers",
+      "It is slower (scans all holes) and leaves tiny unusable slivers",
+      "It causes Internal Fragmentation inside variable-sized blocks"
+    ],
+    "answer": 2,
+    "description": "Best-Fit searches the entire free list for the tightest fit, which often leaves minuscule leftover holes (e.g., 2 MB) too small for future processes.",
+    "difficulty": "medium",
+    "tags": [
+      "best-fit",
+      "fragmentation",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Why does the Worst-Fit strategy deliberately pick the LARGEST available free hole?",
+    "options": [
+      "Because First-Fit cannot allocate memory above 100 MB",
+      "To avoid having to update the process PCB or Base register",
+      "To leave a leftover hole large enough to still be useful later",
+      "To maximize Internal Fragmentation inside the allocated block"
+    ],
+    "answer": 2,
+    "description": "Instead of creating tiny unusable slivers like Best-Fit, Worst-Fit carves from the biggest hole so the remainder stays big enough for another process (at the risk of blocking a future giant job).",
+    "difficulty": "medium",
+    "tags": [
+      "worst-fit",
+      "memory-allocation",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Free RAM holes in order are [100 MB, 500 MB, 200 MB, 300 MB, 600 MB]. A 212 MB process arrives. Which hole does First-Fit pick?",
+    "options": [
+      "500 MB",
+      "200 MB",
+      "300 MB",
+      "600 MB"
+    ],
+    "answer": 0,
+    "description": "100 MB is too small, and 500 MB is the first hole large enough (>= 212 MB), so First-Fit chooses 500 MB.",
+    "difficulty": "easy",
+    "tags": [
+      "first-fit",
+      "calculation",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Using the same free holes [100 MB, 500 MB, 200 MB, 300 MB, 600 MB], which hole does Best-Fit pick for a 212 MB process?",
+    "options": [
+      "300 MB",
+      "600 MB",
+      "500 MB",
+      "200 MB"
+    ],
+    "answer": 0,
+    "description": "The holes >= 212 MB are 500, 300, and 600. The smallest one that fits is 300 MB (leaving an 88 MB sliver).",
+    "difficulty": "easy",
+    "tags": [
+      "best-fit",
+      "calculation",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Using the same free holes [100 MB, 500 MB, 200 MB, 300 MB, 600 MB], which hole does Worst-Fit pick for a 212 MB process?",
+    "options": [
+      "100 MB",
+      "600 MB",
+      "300 MB",
+      "500 MB"
+    ],
+    "answer": 1,
+    "description": "Worst-Fit selects the largest available hole (600 MB), leaving a 388 MB leftover hole.",
+    "difficulty": "easy",
+    "tags": [
+      "worst-fit",
+      "calculation",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What is External Fragmentation?",
+    "options": [
+      "Total free RAM suffices, but is split into small holes",
+      "Memory leaked by a C program that forgot to call free()",
+      "Corrupted sectors on an external USB flash drive",
+      "Unused space wasted inside a process's own fixed-size block"
+    ],
+    "answer": 0,
+    "description": "External Fragmentation happens when total free memory exceeds a request, yet no single contiguous hole is large enough to satisfy it.",
+    "difficulty": "easy",
+    "tags": [
+      "external-fragmentation",
+      "fragmentation",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What is Internal Fragmentation?",
+    "options": [
+      "Free holes scattered between different running processes in RAM",
+      "When an SSD runs out of free inodes for new files",
+      "Unused space wasted inside an allocated fixed block",
+      "When a process's Stack collides with its own Heap"
+    ],
+    "answer": 2,
+    "description": "Internal Fragmentation occurs when memory is handed out in fixed-size chunks (like 4 KB pages or fixed partitions) and a process doesn't use all of its assigned chunk.",
+    "difficulty": "easy",
+    "tags": [
+      "internal-fragmentation",
+      "fragmentation",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which allocation scheme suffers primarily from External Fragmentation versus Internal Fragmentation?",
+    "options": [
+      "Fixed-size blocks -> External; Variable-size contiguous -> Internal",
+      "Both suffer exclusively from Internal Fragmentation",
+      "Variable-size contiguous -> External; Fixed-size blocks -> Internal",
+      "Both suffer exclusively from External Fragmentation"
+    ],
+    "answer": 2,
+    "description": "Variable-size contiguous allocation leaves scattered gaps *between* blocks (External), while fixed-size blocks leave unused leftovers *inside* blocks (Internal).",
+    "difficulty": "medium",
+    "tags": [
+      "fragmentation",
+      "comparison",
+      "beginner"
+    ]
+  },
+  {
+    "question": "RAM has two free holes of 150 MB and 200 MB separated by a running process (350 MB total free). A 300 MB process fails to load under Contiguous Allocation. What is this?",
+    "options": [
+      "External Fragmentation",
+      "Stack Overflow",
+      "Internal Fragmentation",
+      "Cache Thrashing"
+    ],
+    "answer": 0,
+    "description": "350 MB is free in total, but because it is split into two non-adjacent holes (150 MB and 200 MB), a contiguous 300 MB block cannot fit.",
+    "difficulty": "easy",
+    "tags": [
+      "external-fragmentation",
+      "scenario",
+      "beginner"
+    ]
+  },
+  {
+    "question": "A system allocates memory in fixed 64 KB partitions. A process only needs 40 KB, leaving 24 KB unused inside its partition. What is that wasted 24 KB?",
+    "options": [
+      "Virtual Memory Overhead",
+      "External Fragmentation",
+      "A Memory Leak",
+      "Internal Fragmentation"
+    ],
+    "answer": 3,
+    "description": "Because the 24 KB sits unused *inside* the process's own allocated 64 KB partition and cannot be given to another process, it is Internal Fragmentation.",
+    "difficulty": "easy",
+    "tags": [
+      "internal-fragmentation",
+      "scenario",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What is Memory Compaction, and why do modern OSes avoid relying on it for RAM?",
+    "options": [
+      "Doubling the Limit register; it disables memory protection",
+      "Moving the Heap to SSD; it causes Internal Fragmentation",
+      "Compressing RAM data with zip; it breaks CPU instruction decoding",
+      "Sliding processes in RAM to merge holes; copying GBs is too slow"
+    ],
+    "answer": 3,
+    "description": "Compaction pauses processes and physically copies their memory together to coalesce free holes\u2014far too slow for gigabytes of RAM, which is why modern OSes use Paging instead.",
+    "difficulty": "medium",
+    "tags": [
+      "compaction",
+      "external-fragmentation",
+      "beginner"
+    ]
+  },
+  {
+    "question": "How does Paging (used by all modern OSes) eliminate External Fragmentation?",
+    "options": [
+      "By splitting memory into fixed frames so processes use scattered RAM",
+      "By forcing every program to fit inside a single 64 KB block",
+      "By doubling the Base register whenever a free hole is too small",
+      "By running all User Space applications directly on the SSD"
+    ],
+    "answer": 0,
+    "description": "Paging breaks the requirement for contiguous physical RAM: a process's virtual pages can map to any scattered physical frames, eliminating External Fragmentation.",
+    "difficulty": "medium",
+    "tags": [
+      "paging",
+      "external-fragmentation",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which summary accurately captures Memory Basics?",
+    "options": [
+      "RAM is non-volatile; Base/Limit prevent Internal Fragmentation",
+      "Fixed-size blocks cause External Fragmentation; Worst-Fit picks smallest",
+      "Best-Fit is always fastest and never leaves unusable memory slivers",
+      "Contiguous RAM uses Base/Limit and risks External Fragmentation"
+    ],
+    "answer": 3,
+    "description": "Contiguous allocation relies on Base/Limit registers for protection and suffers from External Fragmentation, whereas fixed-size blocks trade External for Internal Fragmentation.",
+    "difficulty": "easy",
+    "tags": [
+      "memory",
+      "fragmentation",
+      "summary",
+      "beginner"
+    ]
+  }
+]
+
+---
+# Beginner #7: File Systems & I/O Basics (Files, Directories, Inodes, Blocking I/O)
+---
+
+[
+  {
+    "question": "What physical complexity does the OS File abstraction hide from applications?",
+    "options": [
+      "TCP sequence numbers and Ethernet MAC addresses",
+      "Thread context switches inside the kernel scheduler",
+      "CPU register allocation during function calls",
+      "Scattered 4 KB disk blocks across the storage device"
+    ],
+    "answer": 3,
+    "description": "A file gives apps a clean contiguous byte-stream view, hiding how the file system actually scatters data across 4 KB blocks on an SSD or HDD.",
+    "difficulty": "easy",
+    "tags": [
+      "file-systems",
+      "abstraction",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which metadata is stored inside a Unix-style Inode (Index Node)?",
+    "options": [
+      "Only the human-readable filename and creation timestamp",
+      "The file path, directory tree, and file extension",
+      "Size, owner, permissions, link count, and block pointers",
+      "The cached contents of the file in User Space RAM"
+    ],
+    "answer": 2,
+    "description": "An inode is a file's metadata card: size, UID/GID, permissions, timestamps, hard-link count, and pointers to its data blocks on disk.",
+    "difficulty": "easy",
+    "tags": [
+      "inode",
+      "file-systems",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which piece of information is deliberately NOT stored inside an Inode?",
+    "options": [
+      "The human-readable filename",
+      "The file size in bytes",
+      "The hard-link reference count",
+      "Pointers to the file's data blocks"
+    ],
+    "answer": 0,
+    "description": "Filenames are stored in Directories, not in Inodes\u2014which is why one inode can have multiple filenames (hard links).",
+    "difficulty": "easy",
+    "tags": [
+      "inode",
+      "directory",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What is a Directory in a Unix-like file system?",
+    "options": [
+      "A contiguous partition reserved for the OS Kernel binary",
+      "A physical folder that copies all child file bytes inside itself",
+      "A lookup table mapping Filenames to Inode numbers",
+      "A special CPU cache for storing recently opened sockets"
+    ],
+    "answer": 2,
+    "description": "A directory is simply a special file containing a table of (Filename -> Inode #) pairs.",
+    "difficulty": "easy",
+    "tags": [
+      "directory",
+      "inode",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Why is renaming a 10 GB video file within the same file system (mv big.mp4 movie.mp4) instantaneous?",
+    "options": [
+      "Because the OS deletes the old inode and skips permissions",
+      "Because the OS compresses the 10 GB file in RAM first",
+      "Because only the directory entry text changes; blocks stay put",
+      "Because SSDs copy 10 GB in under one nanosecond"
+    ],
+    "answer": 2,
+    "description": "Since the inode and data blocks never move, renaming only updates the Filename string in the directory table.",
+    "difficulty": "easy",
+    "tags": [
+      "directory",
+      "inode",
+      "rename",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What is a Hard Link?",
+    "options": [
+      "A network mount connecting two separate file systems",
+      "A shortcut file storing a text path to another filename",
+      "A read-only backup copy of a file on an external SSD",
+      "Another directory entry pointing to the exact same Inode"
+    ],
+    "answer": 3,
+    "description": "A hard link adds a new Filename -> Inode # entry in a directory, sharing the exact same inode and underlying data blocks.",
+    "difficulty": "easy",
+    "tags": [
+      "hard-link",
+      "inode",
+      "beginner"
+    ]
+  },
+  {
+    "question": "A file has two hard links (a.txt and b.txt), so its inode link count is 2. If you run rm a.txt, what happens to b.txt and the data?",
+    "options": [
+      "The OS copies the data blocks into a new inode for b.txt",
+      "Both a.txt and b.txt lose their data immediately",
+      "b.txt turns into a broken dangling symbolic link",
+      "Only a.txt is unlinked (count becomes 1); data stays intact"
+    ],
+    "answer": 3,
+    "description": "Deleting a.txt only removes its directory entry and decrements link count from 2 to 1; b.txt still accesses the exact same data.",
+    "difficulty": "medium",
+    "tags": [
+      "hard-link",
+      "unlink",
+      "inode",
+      "beginner"
+    ]
+  },
+  {
+    "question": "When does the OS actually free a file's data blocks back to the file system's free list?",
+    "options": [
+      "As soon as the file is renamed to a hidden dotfile",
+      "Immediately when the first hard link is deleted by rm",
+      "Whenever the process calls read() to reach end-of-file",
+      "When link count reaches 0 and no process has it open"
+    ],
+    "answer": 3,
+    "description": "Disk blocks are reclaimed only when both references drop to zero: zero directory links AND zero open file descriptors.",
+    "difficulty": "medium",
+    "tags": [
+      "unlink",
+      "inode",
+      "file-descriptors",
+      "beginner"
+    ]
+  },
+  {
+    "question": "A running web server has server.log open, and an admin runs rm server.log. Why does df still show the disk space as used?",
+    "options": [
+      "Because the server still holds an open FD to that inode",
+      "Because log files are stored in the read-only Text segment",
+      "Because link count only decrements after a system reboot",
+      "Because rm only moves files into a hidden trash directory"
+    ],
+    "answer": 0,
+    "description": "Even with link count = 0 (unlinked from the directory), the kernel keeps the inode and data blocks alive until the server closes the FD or exits.",
+    "difficulty": "hard",
+    "tags": [
+      "inode",
+      "file-descriptors",
+      "scenario",
+      "beginner"
+    ]
+  },
+  {
+    "question": "How does a Symbolic (Soft) Link differ from a Hard Link when the original target file is deleted?",
+    "options": [
+      "A symlink breaks (dangling path); a hard link still works",
+      "A hard link breaks immediately; a symlink preserves the data",
+      "Both keep working identically because both point to the inode",
+      "Deleting the target automatically deletes all symlinks too"
+    ],
+    "answer": 0,
+    "description": "A symlink is a separate inode containing a target path string, so deleting the target leaves it dangling; a hard link points directly to the data inode.",
+    "difficulty": "medium",
+    "tags": [
+      "symlink",
+      "hard-link",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Why can a Symbolic Link cross from one file system/partition to another, whereas a Hard Link cannot?",
+    "options": [
+      "Because symlinks bypass Kernel Space permission checks",
+      "Because hard links only work on directories, not regular files",
+      "Because inode numbers are unique only within one file system",
+      "Because hard links require the same filename in both folders"
+    ],
+    "answer": 2,
+    "description": "Inode #42 on Partition A is unrelated to Inode #42 on Partition B, so hard links are confined to one file system; symlinks store paths and span mounts.",
+    "difficulty": "hard",
+    "tags": [
+      "hard-link",
+      "symlink",
+      "inode",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What is a File Descriptor (FD) in a process's PCB?",
+    "options": [
+      "A 64-bit physical disk sector address exposed to User Mode",
+      "The human-readable filename stored inside the inode",
+      "A hardware interrupt number assigned to the SSD controller",
+      "A small integer indexing the process's open file table"
+    ],
+    "answer": 3,
+    "description": "File descriptors are small integers (0, 1, 2, 3...) maintained per-process in the Kernel to reference open files, pipes, and sockets.",
+    "difficulty": "easy",
+    "tags": [
+      "file-descriptors",
+      "pcb",
+      "beginner"
+    ]
+  },
+  {
+    "question": "By Unix/POSIX convention, what do File Descriptors 0, 1, and 2 represent for a newly started process?",
+    "options": [
+      "0 = stdin, 1 = stdout, 2 = stderr",
+      "0 = root dir, 1 = swap file, 2 = kernel log",
+      "0 = stderr, 1 = stdin, 2 = stdout",
+      "0 = network socket, 1 = stdin, 2 = stdout"
+    ],
+    "answer": 0,
+    "description": "Standard streams are always FD 0 (standard input), FD 1 (standard output), and FD 2 (standard error).",
+    "difficulty": "easy",
+    "tags": [
+      "file-descriptors",
+      "stdin",
+      "stdout",
+      "stderr",
+      "beginner"
+    ]
+  },
+  {
+    "question": "A freshly started process (with only FDs 0, 1, 2 open) calls open(notes.txt, O_RDONLY). Which FD number does the OS typically return?",
+    "options": [
+      "0",
+      "1024",
+      "3",
+      "1"
+    ],
+    "answer": 2,
+    "description": "POSIX guarantees open() returns the lowest-numbered unused file descriptor, which is 3 after 0 (stdin), 1 (stdout), and 2 (stderr).",
+    "difficulty": "medium",
+    "tags": [
+      "file-descriptors",
+      "open",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What happens to a process when it performs a BLOCKING read() on a socket or disk file whose data is not yet available?",
+    "options": [
+      "The OS terminates the process with a Segmentation Fault",
+      "The OS moves it from Running to Waiting, freeing the CPU",
+      "The process spins in User Mode checking the hardware in a loop",
+      "The syscall returns EWOULDBLOCK immediately without sleeping"
+    ],
+    "answer": 1,
+    "description": "Blocking I/O puts the calling thread/process to sleep (Waiting) until data arrives, letting the scheduler run other ready tasks.",
+    "difficulty": "easy",
+    "tags": [
+      "blocking-io",
+      "process-states",
+      "beginner"
+    ]
+  },
+  {
+    "question": "How does a NON-BLOCKING read() behave when no bytes are currently ready in the kernel buffer?",
+    "options": [
+      "It returns immediately with EWOULDBLOCK / EAGAIN",
+      "It pads the user buffer with zeros and returns success",
+      "It sleeps in the Waiting queue until at least 1 byte arrives",
+      "It blocks the entire OS Kernel until the disk spins up"
+    ],
+    "answer": 0,
+    "description": "A non-blocking socket/FD never suspends the calling thread; if empty, it returns -1 with errno set to EWOULDBLOCK/EAGAIN.",
+    "difficulty": "easy",
+    "tags": [
+      "non-blocking-io",
+      "ewouldblock",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Why does a normal write() syscall often return immediately in microseconds even on a slow hard drive?",
+    "options": [
+      "Because hard drives are faster than RAM for sequential writes",
+      "Because write() skips the file system and writes to CPU cache only",
+      "Because write() deletes the data unless fsync() was called prior",
+      "Because the Kernel buffers writes in RAM (Page Cache) first"
+    ],
+    "answer": 3,
+    "description": "write() copies data into the Kernel's RAM Page Cache and flushes it to disk asynchronously\u2014unless the app explicitly calls fsync() for durability.",
+    "difficulty": "medium",
+    "tags": [
+      "io",
+      "page-cache",
+      "fsync",
+      "beginner"
+    ]
+  },
+  {
+    "question": "What does the Unix design principle Everything-is-a-file mean in practice?",
+    "options": [
+      "Files, pipes, sockets, and devices share open/read/write/close",
+      "Users cannot run programs unless they have a .txt extension",
+      "Every network packet is permanently saved onto the SSD before sending",
+      "The OS Kernel stores all CPU registers inside /etc/passwd"
+    ],
+    "answer": 0,
+    "description": "Uniform FD syscalls (open, read, write, close) work across regular files, pipes, terminals, sockets, and devices like /dev/null.",
+    "difficulty": "easy",
+    "tags": [
+      "unix",
+      "file-descriptors",
+      "abstraction",
+      "beginner"
+    ]
+  },
+  {
+    "question": "A disk still has 100 GB of free space, yet creating a new 10-byte file fails with No-space-left-on-device. What file-system limit was likely hit?",
+    "options": [
+      "The CPU ran out of 4 KB virtual memory frames",
+      "External Fragmentation split the 100 GB into 4 KB blocks",
+      "The file system ran out of free Inodes from millions of tiny files",
+      "The process exceeded its Stack limit during open()"
+    ],
+    "answer": 2,
+    "description": "Every file consumes one inode. Millions of tiny files can exhaust the file system's inode table even when plenty of data-block GBs remain free.",
+    "difficulty": "hard",
+    "tags": [
+      "inode",
+      "file-systems",
+      "troubleshooting",
+      "scenario",
+      "beginner"
+    ]
+  },
+  {
+    "question": "Which summary accurately captures File Systems and I/O Basics?",
+    "options": [
+      "Blocking read() returns EWOULDBLOCK; non-blocking read() sleeps",
+      "Inodes store filenames; directories store block pointers and permissions",
+      "Directories map names to inodes; blocks free at link count zero",
+      "Deleting one hard link immediately erases data for all other links"
+    ],
+    "answer": 2,
+    "description": "Directories map filenames to inodes (which store metadata and block pointers), blocks are freed when link count and open FDs hit 0, and blocking I/O sleeps while non-blocking returns immediately.",
+    "difficulty": "easy",
+    "tags": [
+      "file-systems",
+      "inode",
+      "io",
+      "summary",
+      "beginner"
+    ]
+  }
+]
+
+---
+# Intermediate #1: Process Creation & IPC (fork/exec/wait, Pipes, Shared Memory, Signals)
+---
+
+[
+  {
+    "question": "In Unix/Linux, what does a successful fork() system call return to the Parent process versus the Child process?",
+    "options": [
+      "The parent PID to both Parent and Child",
+      "child_pid to Parent; 0 to Child",
+      "1 to both Parent and Child",
+      "0 to the Parent; child_pid (> 0) to the Child"
+    ],
+    "answer": 1,
+    "description": "fork() is called once and returns twice: the Child gets 0 (so it knows it is the child), and the Parent gets the new Child's positive PID (so it can track or wait() on it).",
+    "difficulty": "easy",
+    "tags": [
+      "fork",
+      "process-creation",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Immediately after fork() returns, which process runs first\u2014the Parent or the Child?",
+    "options": [
+      "Always the Child process first",
+      "Non-deterministic; the OS Scheduler decides who runs first",
+      "Always the Parent process first",
+      "Both always execute on the exact same CPU core simultaneously"
+    ],
+    "answer": 1,
+    "description": "After fork(), both Parent and Child are Ready; the OS Scheduler determines which runs first, making their execution order non-deterministic unless synchronized.",
+    "difficulty": "easy",
+    "tags": [
+      "fork",
+      "concurrency",
+      "scheduler",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "If a C program executes fork(); fork(); sequentially without checking return values (assuming no errors), how many total processes exist?",
+    "options": [
+      "2 processes",
+      "4 processes",
+      "8 processes",
+      "3 processes"
+    ],
+    "answer": 1,
+    "description": "Initially 1 process; the first fork() creates 2 processes; both then execute the second fork(), producing 4 total processes (1 original + 3 children).",
+    "difficulty": "medium",
+    "tags": [
+      "fork",
+      "calculation",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What does the exec() family of system calls (such as execvp) do to the calling process?",
+    "options": [
+      "Creates a brand-new child process with a new PID",
+      "Copies the Stack segment into Kernel Space",
+      "Replaces the current program image while keeping the same PID",
+      "Suspends the parent process until the child finishes running"
+    ],
+    "answer": 2,
+    "description": "exec() wipes the calling process's Text, Data, Heap, and Stack and loads a new executable program into the exact same PID.",
+    "difficulty": "easy",
+    "tags": [
+      "exec",
+      "process-creation",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "If exec() succeeds inside a child process, what does it return to the line of code right after exec()?",
+    "options": [
+      "It returns the new process PID",
+      "It never returns; the old code image was replaced",
+      "It returns 0 on success",
+      "It returns -1 after the new program exits"
+    ],
+    "answer": 1,
+    "description": "A successful exec() overwrites the process's Text and Stack with the new program, so the old instructions after exec() are gone. It only returns (-1) on failure.",
+    "difficulty": "medium",
+    "tags": [
+      "exec",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Why does Unix split process creation into fork() followed by exec() instead of only offering a single CreateProcess() call?",
+    "options": [
+      "So the child can set up pipes or I/O redirection before exec()",
+      "To double the number of PIDs used by every command",
+      "Because fork() is only used for Kernel threads",
+      "Because Unix kernels cannot pass command-line arguments"
+    ],
+    "answer": 0,
+    "description": "Between fork() and exec(), the shell (in the child) can close/dup file descriptors (like ls > out.txt or ls | grep) without affecting the parent shell.",
+    "difficulty": "hard",
+    "tags": [
+      "fork",
+      "exec",
+      "redirection",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What is the purpose of the wait() / waitpid() system call in a parent process?",
+    "options": [
+      "To send a SIGKILL signal to all background processes",
+      "To force the child process to switch to Kernel Mode",
+      "To clone the parent process into two identical children",
+      "To pause for child exit, read status, and reap its PCB"
+    ],
+    "answer": 3,
+    "description": "wait() suspends the parent until a child terminates, retrieves its exit status, and allows the Kernel to finally free the child's PCB and PID.",
+    "difficulty": "easy",
+    "tags": [
+      "wait",
+      "pcb",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What is a Zombie process in Unix/Linux?",
+    "options": [
+      "A background daemon stuck in an infinite while(1) loop",
+      "A process swapped out to disk due to low RAM",
+      "An exited child whose parent has not called wait() yet",
+      "A live child process whose parent died before it exited"
+    ],
+    "answer": 2,
+    "description": "A zombie has already terminated (freeing its RAM), but its PCB entry stays in the process table holding its exit code until the parent calls wait().",
+    "difficulty": "easy",
+    "tags": [
+      "zombie",
+      "wait",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Why does running kill -9 <zombie_pid> fail to remove a Zombie process from ps output?",
+    "options": [
+      "Because zombies run in privileged Kernel Mode",
+      "Because only root can send signals to child processes",
+      "Because SIGKILL is ignored by processes with open files",
+      "Because a zombie is already dead; parent wait() reaps it"
+    ],
+    "answer": 3,
+    "description": "You cannot kill a process that has already exited. To clear zombies, the parent must call wait() (or if the parent exits, init adopts and reaps them).",
+    "difficulty": "hard",
+    "tags": [
+      "zombie",
+      "sigkill",
+      "troubleshooting",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What happens to a running child process if its Parent process terminates before the child finishes (an Orphan process)?",
+    "options": [
+      "The Kernel immediately kills the child with SIGSEGV",
+      "The child's PID changes to 0",
+      "The child immediately turns into a Zombie while still running",
+      "init (PID 1) adopts and reaps it"
+    ],
+    "answer": 3,
+    "description": "An orphan is still alive! The OS reparents it to init/systemd (PID 1), which automatically calls wait() when the orphan eventually exits.",
+    "difficulty": "easy",
+    "tags": [
+      "orphan",
+      "init",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "How does a standard Unix Pipe (e.g., ls | grep txt) transfer data between two processes?",
+    "options": [
+      "As a 1-way byte stream copied twice through Kernel RAM",
+      "Via UDP packets sent over the loopback 127.0.0.1 interface",
+      "By writing a temporary file onto the SSD and renaming it",
+      "By mapping the same physical RAM page into both processes"
+    ],
+    "answer": 0,
+    "description": "A pipe is a unidirectional Kernel buffer: the writer copies bytes from User Space into Kernel RAM, and the reader copies them out to its own User Space.",
+    "difficulty": "medium",
+    "tags": [
+      "pipes",
+      "ipc",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What distinguishes an Anonymous Pipe from a Named Pipe (FIFO)?",
+    "options": [
+      "Anonymous pipes are bidirectional; Named pipes are 1-way",
+      "Anonymous pipes need a shared parent; FIFOs use a path",
+      "Named pipes bypass the Kernel using Shared Memory",
+      "Anonymous pipes preserve message boundaries while FIFOs do not"
+    ],
+    "answer": 1,
+    "description": "Anonymous pipes only exist as inherited FDs between related processes (created via pipe() before fork()), whereas a FIFO has a filesystem name any process can open().",
+    "difficulty": "medium",
+    "tags": [
+      "pipes",
+      "fifo",
+      "ipc",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "In a pipe P1 | P2, what happens if P2 (the reader) closes its read end and exits while P1 is still trying to write()?",
+    "options": [
+      "P1 automatically switches to Shared Memory IPC",
+      "The Kernel sends SIGPIPE to P1 (write fails with EPIPE)",
+      "P1's write() silently buffers data until P2 restarts",
+      "The Kernel converts the pipe into a broadcast socket"
+    ],
+    "answer": 1,
+    "description": "Writing to a broken pipe with no readers triggers SIGPIPE (which terminates P1 by default) or returns EPIPE if SIGPIPE is ignored.",
+    "difficulty": "hard",
+    "tags": [
+      "pipes",
+      "sigpipe",
+      "ipc",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What advantage do OS Message Queues have over raw Pipes for IPC?",
+    "options": [
+      "Zero kernel copying\u2014faster than Shared Memory",
+      "They keep message boundaries & priority",
+      "They automatically execute exec() on the receiving process",
+      "They do not require any system calls to send or receive"
+    ],
+    "answer": 1,
+    "description": "Pipes are unstructured byte streams (two writes can merge into one read), whereas Message Queues keep each message distinct and support typed/priority reads.",
+    "difficulty": "medium",
+    "tags": [
+      "message-queue",
+      "ipc",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Why is Shared Memory (e.g., shm_open + mmap) the fastest IPC mechanism for large data transfers?",
+    "options": [
+      "Because Shared Memory runs in Kernel Mode without syscalls",
+      "Because it uses DMA to copy bytes through the SSD",
+      "Because the Kernel compresses pages with LZ4 between copies",
+      "Both processes map the same RAM pages with zero copying"
+    ],
+    "answer": 3,
+    "description": "Once the Kernel maps the same physical RAM frames into both processes' virtual address spaces, reads and writes happen directly in User Space with zero kernel copies.",
+    "difficulty": "easy",
+    "tags": [
+      "shared-memory",
+      "ipc",
+      "performance",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What major hazard must developers handle manually when using Shared Memory IPC?",
+    "options": [
+      "Broken pipe SIGPIPE errors on every write",
+      "Data corruption from missing locks/synchronization",
+      "Creation of Zombie processes on every memory read",
+      "Automatic encryption key expiration every 60 seconds"
+    ],
+    "answer": 1,
+    "description": "Pipes and message queues synchronize reads/writes inside the Kernel, whereas Shared Memory exposes raw shared RAM\u2014requiring explicit mutexes or semaphores to prevent race conditions.",
+    "difficulty": "easy",
+    "tags": [
+      "shared-memory",
+      "race-condition",
+      "synchronization",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What are POSIX Signals (like SIGINT, SIGKILL, SIGSEGV) designed for?",
+    "options": [
+      "Allocating contiguous physical memory blocks in RAM",
+      "Transferring gigabytes of streaming video between processes",
+      "Tiny async event/control alerts",
+      "Replacing the 3-way TCP handshake over loopback"
+    ],
+    "answer": 2,
+    "description": "Signals are lightweight asynchronous interrupts delivered by the Kernel to notify a process of events (Ctrl+C, segfault, child exit, termination)\u2014not for bulk data.",
+    "difficulty": "easy",
+    "tags": [
+      "signals",
+      "ipc",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What is the key operational difference between SIGTERM (15) and SIGKILL (9)?",
+    "options": [
+      "SIGKILL only works on Zombies; SIGTERM works on Orphans",
+      "SIGTERM kills immediately; SIGKILL asks the app to clean up",
+      "Both can be caught and ignored equally by any process",
+      "SIGTERM can be caught for cleanup; SIGKILL kills immediately"
+    ],
+    "answer": 3,
+    "description": "A process can install a handler for SIGTERM to flush files and close sockets gracefully; SIGKILL cannot be caught, blocked, or ignored by User Space.",
+    "difficulty": "medium",
+    "tags": [
+      "signals",
+      "sigterm",
+      "sigkill",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "A parent process forks 500 short-lived worker children in a loop and never calls wait() or handles SIGCHLD. What bug will appear over time?",
+    "options": [
+      "The parent's PID will wrap around to 0",
+      "500 Orphan processes will adopt the parent",
+      "Shared Memory pages will leak into the Text segment",
+      "500 Zombie PCBs accumulate, risking PID exhaustion"
+    ],
+    "answer": 3,
+    "description": "Unreaped exited children remain as Zombies in the kernel process table; leaking thousands of them can eventually exhaust the system's PID limit.",
+    "difficulty": "medium",
+    "tags": [
+      "zombie",
+      "wait",
+      "scenario",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Which summary accurately captures Process Creation and IPC?",
+    "options": [
+      "fork() swaps the program; exec() clones; Pipes beat Shared Memory",
+      "fork() clones; exec() swaps code; wait() reaps; Shared Memory is fastest",
+      "Signals transfer bulk streams while Pipes only send integer alerts",
+      "Zombies are live orphans; Orphans are dead children awaiting wait()"
+    ],
+    "answer": 1,
+    "description": "fork() clones (0 to child, child_pid to parent), exec() replaces the program, wait() reaps zombies, and Shared Memory avoids kernel copies at the cost of needing locks.",
+    "difficulty": "easy",
+    "tags": [
+      "fork",
+      "exec",
+      "ipc",
+      "summary",
+      "intermediate"
+    ]
+  }
+]
