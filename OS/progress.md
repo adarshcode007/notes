@@ -2,9 +2,9 @@
 
 - **Subject:** Operating Systems (OS)
 - **Current Level:** Advanced
-- **Current Topic:** 1. Multi-Level Page Tables, Copy-on-Write & mmap
-- **Last Session Date:** 2026-12-17
-- **Overall Completion:** 67% (14 / 21 topics)
+- **Current Topic:** 4. File System Internals & Crash Consistency
+- **Last Session Date:** 2026-12-18
+- **Overall Completion:** 81% (17 / 21 topics)
 
 ---
 
@@ -41,9 +41,9 @@
 
 | # | Topic | Status | Quiz | Code demo | Notes |
 |---|---|---|---|---|---|
-| 1 | Multi-Level Page Tables, Copy-on-Write & mmap | ⬜ Not started | — | — | — |
-| 2 | Kernel Locks & Lock-Free Concurrency (Spinlocks, Priority Inversion, Futex, RCU) | ⬜ Not started | — | — | — |
-| 3 | Linux CFS & Real-Time Scheduling (vruntime, RB-Tree, cgroups) | ⬜ Not started | — | — | — |
+| 1 | Multi-Level Page Tables, Copy-on-Write & mmap | ✅ Done | 3/3 (100%) | — | [notes.md](notes.md#15-multi-level-page-tables-cow--mmap-advanced) |
+| 2 | Kernel Locks & Lock-Free Concurrency (Spinlocks, Priority Inversion, Futex, RCU) | ✅ Done | 2.5/3 (83%) | — | [notes.md](notes.md#16-kernel-locks--lock-free-concurrency-advanced) |
+| 3 | Linux CFS & Real-Time Scheduling (vruntime, RB-Tree, cgroups) | ✅ Done | 3/3 (100%) | — | [notes.md](notes.md#17-linux-cfs--real-time-scheduling-advanced) |
 | 4 | File System Internals & Crash Consistency (Inodes, Journaling/WAL, SSDs) | ⬜ Not started | — | — | — |
 | 5 | I/O Subsystem & Page Cache (DMA, Page Cache, fsync, Zero-Copy sendfile) | ⬜ Not started | — | — | — |
 | 6 | Virtualization & Containers (Hypervisors, Namespaces, cgroups) | ⬜ Not started | — | — | — |
@@ -71,6 +71,9 @@
 | 2026-12-17 | Intermediate #6: Virtual Memory & Paging | 2/3 (67%) | Intermediate #7: Page Replacement & Thrashing |
 | 2026-12-17 | Intermediate #7: Page Replacement & Thrashing | 2.5/3 (83%) | Take OS Intermediate Exit Quiz (10 Qs, >= 75%) |
 | 2026-12-17 | OS Intermediate Exit Quiz (10 Qs) — PASSED | 9.0/10 (90%) | Start Advanced #1: Multi-Level Page Tables, CoW & mmap |
+| 2026-12-17 | Advanced #1: Multi-Level Page Tables, CoW & mmap | 3/3 (100%) | Advanced #2: Kernel Locks & Lock-Free Concurrency |
+| 2026-12-18 | Advanced #2: Kernel Locks & Lock-Free Concurrency | 2.5/3 (83%) | Advanced #3: Linux CFS & Real-Time Scheduling |
+| 2026-12-18 | Advanced #3: Linux CFS & Real-Time Scheduling | 3/3 (100%) | Advanced #4: File System Internals & Crash Consistency |
 
 ---
 
@@ -85,3 +88,4 @@
 - **Virtual-to-Physical translation math** (Q17) — `p = addr // size`, `d = addr % size`, `phys = (frame * size) + d`.
 - **Counting cold-miss page faults** (Q18) — Initial empty-frame loads count as page faults too.
 - **FIFO hit does not refresh age** (Q21) — Unlike LRU, a page hit in FIFO never changes queue order.
+- **RCU vs. Readers–Writers lock** (Q24) — In RCU, Readers never block on a Writer because the Writer edits a separate copy and swaps the pointer atomically.

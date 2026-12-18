@@ -237,3 +237,45 @@ Hardware:     [   CPU   |   RAM   |   SSD   |   NIC  ]
 - **Common mistakes:** Forgetting to count initial empty-frame loads as page faults, or thinking Clock needs timestamps (it only needs 1 `Ref` bit!).
 - **Code demo:** [14_page_replacement_belady.py](file:///d:/Notes/CoreCS/OS/code/14_page_replacement_belady.py)
 - **Interview/exam one-liner:** *"Demand paging faults in missing pages on demand; real OSes approximate LRU with the Clock algorithm (`Ref` bit) to avoid FIFO's Belady's Anomaly, and recover from Thrashing (`Working Set > RAM`) by suspending processes."*
+
+---
+
+## 15. Multi-Level Page Tables, Copy-on-Write & `mmap` (Advanced)
+
+- **Multi-Level Page Tables (x86-64: 4 levels):** Flat page tables on 64-bit (`48-bit` virtual space) would take **512 GB per process**. A 4-level sparse tree (`PML4 → PDPT → PD → PT`) leaves unused regions as `NULL` pointers, saving huge RAM.
+  - *Trade-off:* A **TLB Miss** costs 4 RAM reads instead of 1 (making TLB hits even more critical).
+- **Copy-on-Write (`CoW`):** On `fork()`, Parent & Child share the exact same physical frames marked **Read-Only** (0 data copied!). The first write triggers a Page Fault → Kernel copies *only* that 1 `4 KB` page into a fresh writable frame.
+- **`mmap` (Memory-Mapped Files):** Maps a file (or shared memory) directly into Virtual Address Space:
+  - Avoids `read()`/`write()` Kernel↔User buffer copies and loads pages on demand.
+  - Lets 50 processes share **1 physical RAM copy** of shared libraries like `libc` (read-only).
+
+- **Common mistakes:** Thinking `fork()` copies all of a process's RAM upfront (it uses **CoW**!), or forgetting that 4-level page tables make **TLB misses** 4× more expensive in RAM walks.
+- **Interview/exam one-liner:** *"64-bit OSes use 4-level sparse page tables to avoid 512 GB tables per process, Copy-on-Write to make `fork()` instant, and `mmap` to map files and shared libraries directly into virtual memory without extra buffer copies."*
+
+---
+
+## 16. Kernel Locks & Lock-Free Concurrency (Advanced)
+
+- **Spinlock vs. Blocking Mutex:**
+  - **Spinlock:** Spins in a `CAS` loop without sleeping. Good for **multi-core + ultra-short CS** (< context-switch time) or inside **interrupt handlers** (where sleeping is illegal). Disastrous on **1-core** CPUs (hogs the only core!).
+  - **Blocking Mutex:** Sleeps (`Running → Waiting`) when busy; good for longer CS.
+- **Futex (Fast Userspace Mutex):** Uncontended lock = 1 atomic `CAS` on a User Space integer (**0 syscalls!**). Only calls `futex()` syscall to sleep on contention.
+- **Priority Inversion & Inheritance:** High-priority `H` waits on lock held by Low `L`, while Medium `M` keeps preempting `L` → `H` starves behind `M`. Fixed by **Priority Inheritance** (temporarily boost `L`'s priority to `H`'s until `L` unlocks).
+- **RCU (Read-Copy-Update):** Readers take **ZERO locks and NEVER wait** even during writes. Writer modifies a **Copy** on the side, atomically swaps the pointer (**Update**), and frees the old copy after pre-existing readers finish.
+
+- **Common mistakes:** Confusing **RCU** with a Readers–Writers lock (in RCU, readers never block on a writer!), or using a Spinlock on a 1-core CPU.
+- **Interview/exam one-liner:** *"Spinlocks avoid sleep overhead for tiny multi-core critical sections, Futexes skip syscalls unless contended, Priority Inheritance prevents medium-priority starvation, and RCU lets readers run lock-free by updating copies atomically."*
+
+---
+
+## 17. Linux CFS & Real-Time Scheduling (Advanced)
+
+- **CFS (`vruntime`):** Tracks virtual CPU time used by each runnable task; always picks the task with the **smallest `vruntime`**.
+- **Why I/O apps stay responsive:** Sleeping tasks don't accumulate `vruntime`, so when an I/O app wakes up, its `vruntime` is smallest and it preempts CPU hogs immediately.
+- **Red-Black Tree:** Self-balancing BST sorted by `vruntime` → **O(1)** cached leftmost pick, **O(log N)** insert/update.
+- **`nice` (`-20` highest to `+19` lowest, default `0`):** High-priority (`-20`) tasks' `vruntime` ticks **slower**, giving them more real CPU time.
+- **Real-Time (`SCHED_FIFO`, `SCHED_RR`):** Always preempt normal CFS tasks.
+- **`cgroups` (Control Groups):** Prevents 100 threads in Container A from stealing 99% CPU from 1 thread in Container B by enforcing **group-level CPU & RAM quotas**.
+
+- **Common mistakes:** Thinking a lower `nice` value means lower priority (`-20` is **highest**, `+19` is lowest!), or thinking `vruntime` increases while a process is sleeping.
+- **Interview/exam one-liner:** *"Linux CFS picks the leftmost (lowest `vruntime`) task from a Red-Black Tree in O(1), scales `vruntime` speed via `nice`, and uses `cgroups` to enforce CPU/RAM quotas across containers."*

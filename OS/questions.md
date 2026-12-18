@@ -1,6 +1,6 @@
 # Operating Systems — Question Log
 
-Total: 22 | 🔴 21 | 🟡 1 | 🟢 0
+Total: 25 | 🔴 24 | 🟡 1 | 🟢 0
 
 ---
 
@@ -221,5 +221,35 @@ Total: 22 | 🔴 21 | 🟡 1 | 🟢 0
 - **My answer:** (1) Circular list with a `Ref` bit: if `1`, set to `0` and move forward; if `0`, evict. (2) Total working set exceeds RAM so OS spends all its time resolving page faults; OS suspends/removes some processes so others fit in RAM.
 - **Correct answer:** (1) **Clock** scans a circular list of frames: if `Ref == 1`, clear to `0` and advance (second chance); if `Ref == 0`, evict. (2) **Thrashing** happens when `sum(Working Sets) > RAM`; OS recovers by suspending/swapping out processes (or OOM Killer) and ensuring active working sets fit in RAM.
 - **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* Clock = `Ref`-bit second chance; Thrashing = suspend processes to restore `Working Set <= RAM`.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q23 — Kernel Locks & Lock-Free Concurrency — Advanced
+- **Date:** 2026-12-18
+- **Why logged:** flagged by me
+- **Question:** Why is a Spinlock disastrous on a 1-core CPU, yet faster than a Blocking Mutex on an 8-core CPU for a 10 ns critical section?
+- **My answer:** On 1-core, the spinning thread burns CPU waiting; for 10 ns on multi-core, putting a thread to sleep and waking it adds way more latency than just spinning briefly.
+- **Correct answer:** On a **1-core** CPU, the spinning thread hogs the *only* core so the lock-holder can't even run to release the lock until the next Timer Interrupt. On **multi-core** for a **10 ns** CS, sleeping + context switching costs **microseconds** (100×–1000× slower), so brief spinning wins.
+- **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* Spin when `wait_time < 2 * context_switch_time` (multi-core only!).
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q24 — Kernel Locks & Lock-Free Concurrency — Advanced
+- **Date:** 2026-12-18
+- **Why logged:** partial, flagged by me
+- **Question:** (1) Why is Linux's Futex fast when uncontended? (2) In RCU, how can Readers read with zero locks while a Writer is updating?
+- **My answer:** (1) Futex uses a user-space integer (no syscall when uncontended). (2) In RCU, when a writer updates, no reader or writer can enter.
+- **Correct answer:** (1) Uncontended Futex acquires/releases purely in **User Space** via atomic `CAS` (**0 syscalls**), falling back to the kernel only on contention. (2) In **RCU**, Readers **NEVER wait** for a Writer! The Writer modifies a **new Copy** on the side while Readers read the untouched old version, then atomically swaps the pointer (**Update**) and frees the old copy after existing readers finish.
+- **Why I got it wrong / key insight:** Confused **RCU** with a regular **Readers–Writers lock**—in RCU, Readers never block even during writes!
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q25 — Linux CFS & Real-Time Scheduling — Advanced
+- **Date:** 2026-12-18
+- **Why logged:** flagged by me
+- **Question:** Container A has 100 threads and Container B has 1 thread on the same host. Why would A steal ~99% CPU under plain CFS, and how do `cgroups` fix it?
+- **My answer:** CFS gives each thread equal CPU time, so 100 threads vs 1 gives A ~99%; `cgroups` group threads and enforce CPU quotas per group/container.
+- **Correct answer:** Plain CFS schedules **per-thread**, so 100 threads get 100× the CPU of 1 thread. **`cgroups` (Control Groups)** group processes by container and enforce **group-level CPU/RAM quotas & shares**, keeping Container A from starving Container B.
+- **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* `cgroups` = resource isolation/quotas (CPU, RAM) for containers.
 - **Status:** 🔴 To revise
 - **Revision history:** *(none yet)*
