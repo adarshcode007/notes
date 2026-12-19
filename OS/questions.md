@@ -1,6 +1,6 @@
 # Operating Systems — Question Log
 
-Total: 25 | 🔴 24 | 🟡 1 | 🟢 0
+Total: 31 | 🔴 30 | 🟡 1 | 🟢 0
 
 ---
 
@@ -251,5 +251,65 @@ Total: 25 | 🔴 24 | 🟡 1 | 🟢 0
 - **My answer:** CFS gives each thread equal CPU time, so 100 threads vs 1 gives A ~99%; `cgroups` group threads and enforce CPU quotas per group/container.
 - **Correct answer:** Plain CFS schedules **per-thread**, so 100 threads get 100× the CPU of 1 thread. **`cgroups` (Control Groups)** group processes by container and enforce **group-level CPU/RAM quotas & shares**, keeping Container A from starving Container B.
 - **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* `cgroups` = resource isolation/quotas (CPU, RAM) for containers.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q26 — File System Internals & Crash Consistency — Advanced
+- **Date:** 2026-12-18
+- **Why logged:** wrong, flagged by me
+- **Question:** What is the job of the Superblock vs. the Data Bitmap on an Ext4 file system?
+- **My answer:** *(Didn't know)*
+- **Correct answer:** **Superblock** = master metadata header for the whole file system (FS type, block size, total inodes/blocks, table offsets, clean/dirty mount flag). **Data Bitmap** = compact array of 1 bit per data block (`0 = free`, `1 = used`) so the OS can quickly find and allocate free blocks when writing files.
+- **Why I got it wrong / key insight:** Superblock describes the **entire partition layout**; Data Bitmap tracks **which individual blocks are free vs. used**.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q27 — I/O Subsystem & Page Cache — Advanced
+- **Date:** 2026-12-19
+- **Why logged:** flagged by me
+- **Question:** Why can a power cut 1s after `write()` returns `"OK"` lose data, which syscall fixes it, and what is the trade-off?
+- **My answer:** `write()` only updates the OS Page Cache in RAM while disk is still old; `fsync()` flushes dirty pages and blocks until the disk confirms, trading speed for durability.
+- **Correct answer:** `write()` only copies data to the **OS Page Cache (RAM)** (marking pages dirty) and returns immediately; the OS flushes to disk lazily later. **`fsync()`** blocks until dirty pages are physically persisted on SSD, trading write latency/throughput for **durability**.
+- **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* `write()` = in RAM Page Cache; `fsync()` = forced to physical disk.
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q28 — I/O Subsystem & Page Cache — Advanced
+- **Date:** 2026-12-19
+- **Why logged:** flagged by me
+- **Question:** Why is `sendfile()` so much faster than `read()` + `write()` when Nginx serves a 2 GB video file?
+- **My answer:** `read()` + `write()` does 4 data copies (`SSD → kernel → user → socket → NIC`), whereas `sendfile()` sends directly from Page Cache to NIC, eliminating 2 CPU copies.
+- **Correct answer:** Traditional `read()` + `write()` performs **4 mode switches** (`User ↔ Kernel` × 2) and **4 data transfers** (`2 DMA` + `2 wasted CPU copies` into User Space and back into Socket Buffer). **`sendfile()`** uses only **2 mode switches** (1 syscall) and **0 CPU copies**, streaming directly from Kernel Page Cache → NIC via DMA.
+- **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* Zero-Copy (`sendfile`) = never touches User Space (0 CPU copies, fewer mode switches).
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q29 — Virtualization & Containers — Advanced
+- **Date:** 2026-12-19
+- **Why logged:** flagged by me
+- **Question:** (1) Why do cloud providers isolate untrusted customer workloads in VMs instead of shared-kernel containers? (2) Why can you run a Windows VM on Linux, while a Linux container needs a Linux kernel?
+- **My answer:** (1) VMs give each customer their own isolated machine so they can't modify each other. (2) A VM abstracts hardware and brings its own Windows kernel, while a Linux container is just an isolated process relying on the host Linux kernel.
+- **Correct answer:** (1) **Stronger security boundary:** each VM has its own **separate Guest OS kernel** enforced by CPU hardware (VT-x/AMD-V), so a kernel exploit inside VM A cannot compromise VM B or the host; in containers, all containers share **one Host Kernel** (a single kernel bug breaks isolation). (2) VMs virtualize hardware so *any* OS kernel can boot inside; containers make syscalls directly to the **Host Linux Kernel** (that's why Docker on Mac/Windows secretly runs a tiny Linux VM underneath!).
+- **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* VMs = hardware virtualization + separate kernels (strongest isolation); Containers = process isolation + shared kernel (fast/light).
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q30 — Virtualization & Containers — Advanced
+- **Date:** 2026-12-19
+- **Why logged:** wrong
+- **Question:** Difference between Type 1 (Bare-Metal) and Type 2 (Hosted) hypervisors, and which one do cloud data centers (AWS/GCP) use?
+- **My answer:** Type 1 needs no guest OS and runs on bare hardware; Type 2 needs guest OS; cloud uses Type 2.
+- **Correct answer:** **Type 1 (Bare-Metal)** runs directly on physical hardware with no **Host OS** (KVM, ESXi, Hyper-V) — **used by AWS/GCP/Azure** for speed & security. **Type 2 (Hosted)** runs as an app on top of a **Host OS** (VirtualBox on Windows/macOS). *(Both run **Guest OSes** inside VMs!)*
+- **Why I got it wrong / key insight:** Mixed up **Host OS** vs **Guest OS**, and flipped which one clouds use (clouds always use **Type 1** bare-metal!).
+- **Status:** 🔴 To revise
+- **Revision history:** *(none yet)*
+
+### Q31 — OS Performance & Debugging — Advanced
+- **Date:** 2026-12-19
+- **Why logged:** flagged by me
+- **Question:** Why does Linux allow `malloc` overcommit, what triggers the OOM Killer, and how does it pick & kill a process?
+- **My answer:** `malloc` allocates virtual space (not physical frames) assuming apps won't use all of it; if actual usage exceeds physical RAM, OOM Killer scores processes via `oom_score` (RAM used) and sends `SIGKILL` to the biggest hog.
+- **Correct answer:** Linux allows **memory overcommit** because `malloc()` only reserves **virtual** address space (physical frames are faulted in lazily on write). When actual touched memory exceeds **`Physical RAM + Swap`**, the kernel invokes the **OOM Killer** to avoid crashing, picks the process with the highest **`oom_score`** (primarily % of RAM used), and sends **`SIGKILL` (`kill -9`)** (logged in `dmesg`).
+- **Why I got it wrong / key insight:** *(Answered correctly — flagged for revision)* Overcommit works via lazy Demand Paging; OOM Killer = `oom_score` + `SIGKILL`.
 - **Status:** 🔴 To revise
 - **Revision history:** *(none yet)*

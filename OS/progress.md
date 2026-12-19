@@ -1,10 +1,10 @@
 # Operating Systems — Progress
 
 - **Subject:** Operating Systems (OS)
-- **Current Level:** Advanced
-- **Current Topic:** 4. File System Internals & Crash Consistency
-- **Last Session Date:** 2026-12-18
-- **Overall Completion:** 81% (17 / 21 topics)
+- **Current Level:** Completed (Beginner, Intermediate & Advanced)
+- **Current Topic:** All 21 topics & Exit Quizzes passed!
+- **Last Session Date:** 2026-12-19
+- **Overall Completion:** 100% (21 / 21 topics)
 
 ---
 
@@ -44,10 +44,10 @@
 | 1 | Multi-Level Page Tables, Copy-on-Write & mmap | ✅ Done | 3/3 (100%) | — | [notes.md](notes.md#15-multi-level-page-tables-cow--mmap-advanced) |
 | 2 | Kernel Locks & Lock-Free Concurrency (Spinlocks, Priority Inversion, Futex, RCU) | ✅ Done | 2.5/3 (83%) | — | [notes.md](notes.md#16-kernel-locks--lock-free-concurrency-advanced) |
 | 3 | Linux CFS & Real-Time Scheduling (vruntime, RB-Tree, cgroups) | ✅ Done | 3/3 (100%) | — | [notes.md](notes.md#17-linux-cfs--real-time-scheduling-advanced) |
-| 4 | File System Internals & Crash Consistency (Inodes, Journaling/WAL, SSDs) | ⬜ Not started | — | — | — |
-| 5 | I/O Subsystem & Page Cache (DMA, Page Cache, fsync, Zero-Copy sendfile) | ⬜ Not started | — | — | — |
-| 6 | Virtualization & Containers (Hypervisors, Namespaces, cgroups) | ⬜ Not started | — | — | — |
-| 7 | OS Performance & Debugging (Syscall Tracing, vmstat, OOM Killer, Load Avg) | ⬜ Not started | — | — | — |
+| 4 | File System Internals & Crash Consistency (Inodes, Journaling/WAL, SSDs) | ✅ Done | 2/3 (67%) | — | [notes.md](notes.md#18-file-system-internals--crash-consistency-advanced) |
+| 5 | I/O Subsystem & Page Cache (DMA, Page Cache, fsync, Zero-Copy sendfile) | ✅ Done | 3/3 (100%) | — | [notes.md](notes.md#19-io-subsystem--page-cache-advanced) |
+| 6 | Virtualization & Containers (Hypervisors, Namespaces, cgroups) | ✅ Done | 2/3 (67%) | — *(architecture)* | [notes.md](notes.md#20-virtualization--containers-advanced) |
+| 7 | OS Performance & Debugging (Syscall Tracing, vmstat, OOM Killer, Load Avg) | ✅ Done | 3/3 (100%) | — | [notes.md](notes.md#21-os-performance--debugging-advanced) |
 
 ---
 
@@ -74,6 +74,11 @@
 | 2026-12-17 | Advanced #1: Multi-Level Page Tables, CoW & mmap | 3/3 (100%) | Advanced #2: Kernel Locks & Lock-Free Concurrency |
 | 2026-12-18 | Advanced #2: Kernel Locks & Lock-Free Concurrency | 2.5/3 (83%) | Advanced #3: Linux CFS & Real-Time Scheduling |
 | 2026-12-18 | Advanced #3: Linux CFS & Real-Time Scheduling | 3/3 (100%) | Advanced #4: File System Internals & Crash Consistency |
+| 2026-12-18 | Advanced #4: File System Internals & Crash Consistency | 2/3 (67%) | Advanced #5: I/O Subsystem & Page Cache |
+| 2026-12-19 | Advanced #5: I/O Subsystem & Page Cache | 3/3 (100%) | Advanced #6: Virtualization & Containers |
+| 2026-12-19 | Advanced #6: Virtualization & Containers | 2/3 (67%) | Advanced #7: OS Performance & Debugging (Final Topic!) |
+| 2026-12-19 | Advanced #7: OS Performance & Debugging | 3/3 (100%) | Take OS Advanced Exit Quiz (10 Qs, >= 80%) |
+| 2026-12-19 | OS Advanced Exit Quiz (10 Qs) — PASSED | 10/10 (100%) | OS Roadmap Complete! Revise 🔴 questions or start next subject |
 
 ---
 
@@ -89,3 +94,5 @@
 - **Counting cold-miss page faults** (Q18) — Initial empty-frame loads count as page faults too.
 - **FIFO hit does not refresh age** (Q21) — Unlike LRU, a page hit in FIFO never changes queue order.
 - **RCU vs. Readers–Writers lock** (Q24) — In RCU, Readers never block on a Writer because the Writer edits a separate copy and swaps the pointer atomically.
+- **Superblock vs. Data Bitmap** (Q26) — Superblock = whole-partition master header; Data Bitmap = free/used bit per block.
+- **Type 1 vs. Type 2 Hypervisors** (Q30) — Clouds use **Type 1** (bare-metal, no **Host OS**); Type 2 runs on a Host OS.

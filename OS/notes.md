@@ -279,3 +279,64 @@ Hardware:     [   CPU   |   RAM   |   SSD   |   NIC  ]
 
 - **Common mistakes:** Thinking a lower `nice` value means lower priority (`-20` is **highest**, `+19` is lowest!), or thinking `vruntime` increases while a process is sleeping.
 - **Interview/exam one-liner:** *"Linux CFS picks the leftmost (lowest `vruntime`) task from a Red-Black Tree in O(1), scales `vruntime` speed via `nice`, and uses `cgroups` to enforce CPU/RAM quotas across containers."*
+
+---
+
+## 18. File System Internals & Crash Consistency (Advanced)
+
+- **Ext4 On-Disk Layout:** `[ Superblock | Inode Bitmap | Data Bitmap | Inode Table | Data Blocks ]`.
+  - **Superblock:** Master FS metadata (FS type, block size, total inodes/blocks, table offsets, clean/dirty flag).
+  - **Bitmaps:** `1` bit per inode/block (`0 = free`, `1 = used`) for fast allocation.
+- **Crash Consistency & Journaling (WAL):** Updating a file writes Data Block + Data Bitmap + Inode. A power cut mid-update leaves garbage pointers or leaked blocks.
+  - **Journaling (WAL):** Write changes to sequential **Journal** + **Commit** record first, then **Checkpoint** to Bitmap & Inode. On crash reboot, replay committed journal entries in ~1s instead of scanning the whole disk (`fsck`).
+- **SSDs & FTL (Flash Translation Layer):** NAND flash can't overwrite 4 KB pages in place (must erase ~256 KB blocks, limited erase cycles).
+  - **Out-of-Place Writes:** Write to a fresh page, mark old page stale, update FTL map.
+  - **Wear Leveling:** Spreads writes evenly across blocks.
+  - **TRIM:** OS notifies SSD of deleted files so it can pre-erase blocks in the background.
+
+- **Common mistakes:** Confusing the **Superblock** (whole-partition metadata) with an **Inode** (single-file metadata), or thinking SSDs overwrite pages in place like HDDs.
+- **Interview/exam one-liner:** *"Ext4 tracks free blocks via Bitmaps and uses WAL Journaling for fast crash recovery, while SSDs use an FTL for out-of-place writes, wear leveling, and TRIM."*
+
+---
+
+## 19. I/O Subsystem & Page Cache (Advanced)
+
+- **DMA (Direct Memory Access):** Device controllers (SSD, NIC) copy data straight to/from RAM without CPU intervention, firing **1 interrupt** when done—freeing the CPU for other work.
+- **OS Page Cache:** Uses spare RAM to cache disk blocks (2nd read hits RAM 100× faster).
+- **`write()` vs. `fsync()`:** `write()` only updates the Page Cache in RAM (marks page *dirty*) and returns immediately. **`fsync()`** blocks until dirty pages are physically persisted to SSD—trading write speed for **durability**.
+- **Zero-Copy (`sendfile()`):**
+  - `read()` + `write()` = 4 mode switches + 2 wasted CPU copies through User Space.
+  - `sendfile()` = 2 mode switches + **0 CPU copies** (Kernel Page Cache → NIC directly via DMA). Powers Nginx & Kafka.
+
+- **Common mistakes:** Assuming `write()` returning `0` means data is safely on physical disk (it's only in RAM Page Cache until `fsync()`), or thinking Zero-Copy bypasses DMA (it still uses DMA, just skips CPU copies through User Space!).
+- **Interview/exam one-liner:** *"DMA frees the CPU from copying device bytes, Page Cache speeds up reads while requiring `fsync()` for write durability, and `sendfile()` achieves zero-copy networking by streaming straight from Page Cache to NIC."*
+
+---
+
+## 20. Virtualization & Containers (Advanced)
+
+- **Virtual Machines (Hypervisors + VT-x/AMD-V):** Virtualize hardware so each VM boots its own **Guest OS Kernel**.
+  - **Type 1 (Bare-Metal):** Runs directly on physical hardware (no **Host OS** — KVM, ESXi, Hyper-V). Used by **AWS/GCP/Azure**.
+  - **Type 2 (Hosted):** Runs as an app on top of a **Host OS** (VirtualBox on Windows/Mac).
+- **Containers (Docker):** Just isolated Linux processes sharing **1 Host Linux Kernel** (no Guest Kernel → boots in ms, MBs of RAM):
+  1. **Namespaces ("What you see"):** Private PIDs (`PID 1`), Network (`127.0.0.1`/IP), Mounts/FS, Hostname.
+  2. **`cgroups` ("How much you use"):** Caps CPU, RAM, and Disk I/O per container.
+- **Security Trade-off:** VMs have hardware-enforced separate kernels (strongest multi-tenant isolation); containers share one kernel (a kernel bug breaks isolation).
+
+- **Common mistakes:** Saying clouds use Type 2 hypervisors (they use **Type 1** bare-metal!), or confusing **Host OS** (absent in Type 1) with **Guest OS** (what runs inside the VM).
+- **Interview/exam one-liner:** *"Type 1 hypervisors (used in clouds) virtualize hardware with separate Guest Kernels per VM, while Containers share the Host Linux Kernel using Namespaces for isolation and `cgroups` for resource limits."*
+
+---
+
+## 21. OS Performance & Debugging (Advanced)
+
+- **Load Average vs. CPU %:** Load Average counts **Runnable (Ready/Running)** processes **plus** processes in **Uninterruptible Sleep (`D` state — waiting on Disk/NFS I/O)**.
+  - High Load (`28.5`) + Low CPU (`6%`) + High `iowait` (`90%`) = **Disk/I/O bottleneck**, not CPU!
+- **Triage Tools:**
+  - **`top` / `htop`:** CPU %, RAM (`RES`), Load Avg, process states (`R`, `S`, `D` disk-wait, `Z` zombie).
+  - **`vmstat 1`:** Context switches (`cs`), **swap in/out (`si`/`so` — spikes during Thrashing!)**, `iowait` (`wa`).
+  - **`strace -p <PID>`:** Live trace of every **system call** (`read`, `futex`, `connect`)—reveals what a hung process is blocked on.
+- **Memory Overcommit & OOM Killer:** `malloc()` only reserves **virtual** address space (physical frames are faulted in lazily). When touched memory exceeds **`RAM + Swap`**, the **OOM Killer** scores processes (`oom_score` based on RAM used) and sends **`SIGKILL` (`kill -9`)** to the biggest hog.
+
+- **Common mistakes:** Assuming high **Load Average** always means 100% CPU usage (it also counts `D`-state disk waits!), or thinking `malloc()` immediately consumes physical RAM.
+- **Interview/exam one-liner:** *"Load Average includes both runnable and `D`-state disk-wait processes; `strace` traces hung syscalls, `vmstat` catches Thrashing via `si`/`so`, and the OOM Killer sends `SIGKILL` to the highest `oom_score` process when overcommitted RAM+Swap runs out."*

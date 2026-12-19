@@ -2771,3 +2771,4734 @@
     ]
   }
 ]
+
+---
+# Intermediate #2: Advanced CPU Scheduling (Priority, Starvation/Aging, MLFQ)
+---
+
+[
+  {
+    "question": "What is the primary risk of strict Priority Scheduling without any safeguard?",
+    "options": [
+      "High-priority jobs suffer from the Convoy Effect behind low-priority jobs",
+      "Low-priority jobs can starve indefinitely if high-priority jobs keep arriving",
+      "All jobs are forced into Round Robin regardless of priority",
+      "Context switches happen faster than Timer Interrupts allow"
+    ],
+    "answer": 1,
+    "description": "If higher-priority tasks continuously enter the Ready queue, lower-priority tasks may never get scheduled\u2014a condition called starvation.",
+    "difficulty": "easy",
+    "tags": [
+      "priority-scheduling",
+      "starvation",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "How does Aging solve the starvation problem in Priority Scheduling?",
+    "options": [
+      "By gradually raising a job's priority the longer it waits",
+      "By running all waiting jobs on a secondary I/O-only core",
+      "By killing low-priority jobs after they wait for 10 seconds",
+      "By lowering the time quantum of every CPU-bound process"
+    ],
+    "answer": 0,
+    "description": "Aging increments a waiting process's effective priority over time so even the lowest-priority job eventually rises high enough to run.",
+    "difficulty": "easy",
+    "tags": [
+      "aging",
+      "starvation",
+      "priority-scheduling",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "How does Preemptive Priority Scheduling behave when a higher-priority job arrives while a lower-priority job is running?",
+    "options": [
+      "It places the new job at the back of the lowest queue",
+      "It pauses the running job and dispatches the higher-priority job",
+      "It waits for the running job to finish its full CPU burst",
+      "It runs both jobs on the same core simultaneously"
+    ],
+    "answer": 1,
+    "description": "In preemptive priority scheduling, a newly arrived higher-priority ready process immediately preempts a lower-priority running process.",
+    "difficulty": "easy",
+    "tags": [
+      "priority-scheduling",
+      "preemption",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Why can Shortest Job First (SJF) be viewed as a special case of Priority Scheduling?",
+    "options": [
+      "Because SJF uses Aging on every single Timer Interrupt",
+      "Because SJF assigns higher priority to older arrival times",
+      "Because priority equals the inverse of predicted CPU burst length",
+      "Because SJF always runs interactive jobs at priority zero"
+    ],
+    "answer": 2,
+    "description": "In Priority Scheduling, if each job's priority is set inversely proportional to its predicted next CPU burst, the scheduler selects the shortest burst\u2014identical to SJF.",
+    "difficulty": "medium",
+    "tags": [
+      "sjf",
+      "priority-scheduling",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What problem is MLFQ (Multi-Level Feedback Queue) specifically designed to solve?",
+    "options": [
+      "Minimizing response and turnaround times without knowing bursts ahead",
+      "Running single-threaded apps across 16 CPU cores simultaneously",
+      "Eliminating External Fragmentation inside physical RAM frames",
+      "Replacing hardware Timer Interrupts with User Mode traps"
+    ],
+    "answer": 0,
+    "description": "MLFQ learns from past behavior\u2014keeping short/interactive jobs responsive and approximating SJF\u2014without needing prior knowledge of future burst lengths.",
+    "difficulty": "easy",
+    "tags": [
+      "mlfq",
+      "scheduling",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "In MLFQ, how does the scheduler pick the next job when multiple queues contain Ready jobs?",
+    "options": [
+      "It runs the highest non-empty queue (Round Robin within it)",
+      "It picks randomly across all queues using weighted probabilities",
+      "It merges all queues into a single FCFS list every millisecond",
+      "It alternates between the top queue and the bottom queue"
+    ],
+    "answer": 0,
+    "description": "MLFQ strictly prefers higher-priority non-empty queues, and uses Round Robin among jobs sharing the same priority level.",
+    "difficulty": "easy",
+    "tags": [
+      "mlfq",
+      "scheduling",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "In an MLFQ with Q3 (high), Q2 (mid), and Q1 (low), suppose Q3 and Q2 are empty/sleeping and a job sits in Q1. What happens?",
+    "options": [
+      "The job must first be promoted back up to Q3 before running",
+      "The CPU stays idle until a new job arrives in Q3",
+      "The job runs directly from Q1 until finished or preempted",
+      "The OS terminates the Q1 job to free the queue"
+    ],
+    "answer": 2,
+    "description": "A common misconception is that jobs must climb back to Q3 to run. In reality, whenever higher queues have no runnable jobs, the scheduler runs jobs straight out of Q1.",
+    "difficulty": "medium",
+    "tags": [
+      "mlfq",
+      "misconceptions",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "In standard MLFQ, which queue does a brand-new job enter when it first arrives?",
+    "options": [
+      "The lowest-priority queue (Q1) until it proves itself",
+      "The middle queue (Q2) regardless of its type",
+      "A random queue chosen by its PID hash",
+      "The highest-priority queue (Q3) with a small quantum"
+    ],
+    "answer": 3,
+    "description": "MLFQ optimistically assumes a new job might be short/interactive and places it in the top queue so it gets immediate response time.",
+    "difficulty": "easy",
+    "tags": [
+      "mlfq",
+      "scheduling",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "In MLFQ, what happens to a job in Q3 if it uses up its entire time quantum without blocking for I/O?",
+    "options": [
+      "It is demoted one level down (e.g., Q3 -> Q2)",
+      "It is promoted above Q3 into a real-time queue",
+      "It is moved to the Waiting state until a boost occurs",
+      "It stays in Q3 and receives double the time quantum"
+    ],
+    "answer": 0,
+    "description": "Consuming the full quantum signals a CPU-heavy burst, so MLFQ demotes the job to a lower priority queue (moving CPU hogs down).",
+    "difficulty": "easy",
+    "tags": [
+      "mlfq",
+      "demotion",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "In MLFQ, what happens if a job in Q3 voluntarily yields the CPU for I/O before its time quantum expires?",
+    "options": [
+      "It is demoted to Q1 as a penalty for blocking early",
+      "It loses its Processor Affinity on all CPU cores",
+      "It stays in Q3 at the same high priority level",
+      "It is killed and restarted from main() on wakeup"
+    ],
+    "answer": 2,
+    "description": "Yielding early for I/O is the signature of an interactive/I/O-bound job, so MLFQ keeps it in the high-priority queue for snappy future wakeups.",
+    "difficulty": "easy",
+    "tags": [
+      "mlfq",
+      "io-bound",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Why do MLFQ implementations typically assign SMALLER time quanta to top queues (Q3) and LARGER quanta to bottom queues (Q1)?",
+    "options": [
+      "Because Q1 jobs are interactive and need 1 ms response times",
+      "Because Q3 jobs need fast turns; Q1 hogs need fewer switches",
+      "Because Timer Interrupts cannot fire while Q1 is running",
+      "To force Q3 jobs to exhaust their quantum faster than Q1"
+    ],
+    "answer": 1,
+    "description": "Top queues serve latency-sensitive interactive jobs in quick bursts; bottom queues hold long CPU-bound jobs that benefit from longer quanta and lower context-switch overhead.",
+    "difficulty": "medium",
+    "tags": [
+      "mlfq",
+      "time-quantum",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What are the TWO reasons MLFQ performs a Periodic Priority Boost (moving all jobs back to Q3 every S seconds)?",
+    "options": [
+      "To force all I/O-bound jobs down into Q1 permanently",
+      "To flush disk caches and reset every process's PID",
+      "To eliminate page faults and prevent race conditions",
+      "To prevent Q1 starvation and adapt to phase changes"
+    ],
+    "answer": 3,
+    "description": "A periodic boost guarantees starved Q1 jobs get CPU turns AND lets a job that finished a CPU-heavy phase become responsive again if it turns interactive.",
+    "difficulty": "medium",
+    "tags": [
+      "mlfq",
+      "priority-boost",
+      "starvation",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "In basic MLFQ (without CPU-time accounting), how could a clever CPU-bound program exploit the scheduler to stay in Q3 forever?",
+    "options": [
+      "By disabling Timer Interrupts from User Space",
+      "By calling fork() every 5 milliseconds in a tight loop",
+      "By issuing a dummy I/O call right before its quantum ends",
+      "By allocating 10 GB on the Heap right before its quantum ends"
+    ],
+    "answer": 2,
+    "description": "If MLFQ only checks whether a job yielded before the single quantum ended, a malicious job could do 99% CPU work + a tiny dummy I/O to reset its quantum and stay in Q3.",
+    "difficulty": "hard",
+    "tags": [
+      "mlfq",
+      "gaming",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "How do modern MLFQ designs prevent a job from gaming the scheduler with tiny dummy I/O calls right before each quantum ends?",
+    "options": [
+      "By tracking cumulative CPU time used at each level",
+      "By running all jobs strictly with non-preemptive FCFS",
+      "By lowering priority whenever a job calls read()",
+      "By banning all I/O syscalls for jobs in Q3"
+    ],
+    "answer": 0,
+    "description": "Instead of resetting the quantum budget on every I/O yield, the OS sums total CPU time spent at a priority level and demotes the job once that allotment is spent.",
+    "difficulty": "hard",
+    "tags": [
+      "mlfq",
+      "accounting",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What is Processor Affinity in multi-core CPU scheduling?",
+    "options": [
+      "Giving higher priority to threads with smaller Stack sizes",
+      "Sharing one L1 cache physically across all CPU sockets",
+      "Binding all processes to Core 0 and leaving other cores idle",
+      "Preferring to keep a thread running on the same CPU core"
+    ],
+    "answer": 3,
+    "description": "Processor affinity tries to reschedule a thread back onto the same core it recently ran on rather than migrating it across cores unnecessarily.",
+    "difficulty": "easy",
+    "tags": [
+      "processor-affinity",
+      "multi-core",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Why does maintaining Processor Affinity significantly improve a thread's execution speed?",
+    "options": [
+      "It prevents the thread from ever blocking on disk I/O",
+      "It doubles the clock frequency of that CPU core",
+      "It removes the need for a PCB or Kernel mode switches",
+      "It keeps the thread's L1/L2 caches and TLB warm"
+    ],
+    "answer": 3,
+    "description": "Moving a thread to a different core forces expensive cold cache misses as its working set must be reloaded into the new core's private L1/L2 cache and TLB.",
+    "difficulty": "easy",
+    "tags": [
+      "processor-affinity",
+      "cache",
+      "tlb",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What is the main trade-off between strict Processor Affinity and multi-core Load Balancing?",
+    "options": [
+      "Affinity causes deadlocks while load balancing causes starvation",
+      "Migrating threads balances idle cores but loses warm cache state",
+      "Load balancing warms up L1 caches; affinity cools them down",
+      "Both always improve L1 cache hit rates equally"
+    ],
+    "answer": 1,
+    "description": "If Core 0 has 10 queued threads and Core 1 is idle, migrating a thread to Core 1 improves overall CPU utilization at the one-time cost of cold cache misses.",
+    "difficulty": "medium",
+    "tags": [
+      "processor-affinity",
+      "load-balancing",
+      "multi-core",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "A video editor spends 30 seconds rendering (sinks to Q1), then switches to waiting for user mouse clicks. Without MLFQ's Periodic Priority Boost, what happens?",
+    "options": [
+      "It converts into a Kernel-only thread",
+      "It stays stuck in Q1 with sluggish interactive response",
+      "It immediately jumps back to Q3 on the first mouse click",
+      "The OS terminates it for changing behavior mid-run"
+    ],
+    "answer": 1,
+    "description": "Without a periodic boost, a job that transitions from a CPU-bound phase to an interactive phase remains trapped at low priority.",
+    "difficulty": "medium",
+    "tags": [
+      "mlfq",
+      "priority-boost",
+      "scenario",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What is the key difference between Soft Affinity and Hard Affinity?",
+    "options": [
+      "Soft affinity is for threads; Hard affinity is for SSDs",
+      "Hard affinity allows migration whenever another core is idle",
+      "Soft affinity prefers one core; Hard affinity strictly pins it",
+      "Soft affinity disables L1 cache; Hard affinity disables L2 cache"
+    ],
+    "answer": 2,
+    "description": "By default OSes use soft affinity (preferring the last core, but migrating if load is unbalanced); hard affinity (like taskset/sched_setaffinity) forbids running on other cores.",
+    "difficulty": "hard",
+    "tags": [
+      "processor-affinity",
+      "linux",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Which summary accurately captures Advanced CPU Scheduling?",
+    "options": [
+      "Periodic boosts demote interactive jobs; affinity clears L1 caches",
+      "Priority scheduling eliminates starvation; MLFQ needs known bursts",
+      "MLFQ runs Q1 jobs only by promoting them to Q3 first",
+      "Aging prevents starvation; MLFQ adapts; affinity keeps caches warm"
+    ],
+    "answer": 3,
+    "description": "Aging fixes priority starvation, MLFQ dynamically separates interactive vs. CPU-heavy jobs with periodic boosts, and Processor Affinity preserves warm core caches.",
+    "difficulty": "easy",
+    "tags": [
+      "mlfq",
+      "aging",
+      "processor-affinity",
+      "summary",
+      "intermediate"
+    ]
+  }
+]
+
+---
+# Intermediate #3: Race Conditions & Critical Sections (Mutual Exclusion, Atomics/CAS)
+---
+
+[
+  {
+    "question": "Why does a single line of high-level code like count += 1 fail when two threads run it concurrently without a lock?",
+    "options": [
+      "Because the CPU only supports atomic increments on Stack variables",
+      "It compiles to separate LOAD/ADD/STORE ops",
+      "Because Timer Interrupts automatically reset integer registers to zero",
+      "Because compilers forbid two threads from reading the same global variable"
+    ],
+    "answer": 1,
+    "description": "count += 1 is a non-atomic read-modify-write sequence (LOAD -> ADD -> STORE). A context switch between LOAD and STORE lets two threads overwrite each other.",
+    "difficulty": "easy",
+    "tags": [
+      "race-condition",
+      "atomicity",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Suppose count = 5. Thread A executes LOAD (gets 5) and pauses. Thread B runs LOAD (5), ADD (6), STORE (6). Thread A resumes and runs ADD (6), STORE (6). What is this bug called?",
+    "options": [
+      "Priority Inversion",
+      "External Fragmentation",
+      "Deadlock",
+      "Lost Update (Race Condition)"
+    ],
+    "answer": 3,
+    "description": "Both threads incremented 5 to 6, so one increment was completely overwritten\u2014a classic lost-update race condition.",
+    "difficulty": "easy",
+    "tags": [
+      "race-condition",
+      "lost-update",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What defines a Race Condition in concurrent programming?",
+    "options": [
+      "An OS scheduler running Round Robin with a 1 ms quantum",
+      "Two threads competing to finish a read-only loop first",
+      "A process running faster on 4 cores than on 1 core",
+      "Output depends on unpredictable thread timing"
+    ],
+    "answer": 3,
+    "description": "A race condition occurs when multiple threads access shared mutable state concurrently and the outcome varies depending on how the scheduler interleaves them.",
+    "difficulty": "easy",
+    "tags": [
+      "race-condition",
+      "concurrency",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What is a Critical Section (CS)?",
+    "options": [
+      "The Kernel boot routine that initializes hardware timers",
+      "The read-only Text segment of a compiled binary",
+      "Any loop that runs for more than one time quantum",
+      "Code touching shared mutable state"
+    ],
+    "answer": 3,
+    "description": "A Critical Section is the segment of code where a thread reads/writes shared mutable resources that must not be accessed concurrently by other threads.",
+    "difficulty": "easy",
+    "tags": [
+      "critical-section",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Two threads concurrently read a shared immutable configuration dictionary without any locks or writes. Is this a Race Condition?",
+    "options": [
+      "No, because read-only variables live inside CPU registers",
+      "Yes, unless both threads share the exact same private Stack",
+      "Yes, because any shared memory access without locks is a race",
+      "No; concurrent reads of fixed data are safe"
+    ],
+    "answer": 3,
+    "description": "A race condition requires at least one writer (mutation). Pure concurrent reads of immutable data never corrupt state.",
+    "difficulty": "easy",
+    "tags": [
+      "race-condition",
+      "immutability",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Which three formal properties MUST any valid Critical Section solution satisfy?",
+    "options": [
+      "Confidentiality, Integrity, and Availability",
+      "Mutual Exclusion, Progress, and Bounded Waiting",
+      "Atomicity, Isolation, and Compaction",
+      "FCFS, SJF, and Round Robin"
+    ],
+    "answer": 1,
+    "description": "A safe Critical Section design guarantees Mutual Exclusion (at most 1 inside), Progress (no deadlock when empty), and Bounded Waiting (no starvation).",
+    "difficulty": "easy",
+    "tags": [
+      "critical-section",
+      "mutual-exclusion",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "In Critical Section theory, what does the Progress requirement guarantee?",
+    "options": [
+      "That two threads can enter the CS together if both are I/O-bound",
+      "That threads inside the CS finish in under 1 millisecond",
+      "Free CS lets waiting threads enter cleanly",
+      "That the CPU never runs idle threads while a process is Waiting"
+    ],
+    "answer": 2,
+    "description": "Progress ensures that if no thread is in the CS and one or more threads wish to enter, the decision of who enters next cannot be stalled indefinitely.",
+    "difficulty": "medium",
+    "tags": [
+      "critical-section",
+      "progress",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What does the Bounded Waiting requirement prevent in a Critical Section solution?",
+    "options": [
+      "Indefinite starvation of waiting threads",
+      "Out-of-order memory reads by the CPU",
+      "Two threads entering the Critical Section at the same time",
+      "Context switches during a system call"
+    ],
+    "answer": 0,
+    "description": "Bounded Waiting places a finite upper bound on how many times other threads may enter the CS after a thread requests entry, preventing starvation.",
+    "difficulty": "easy",
+    "tags": [
+      "critical-section",
+      "bounded-waiting",
+      "starvation",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Why does the naive software lock `while locked: pass; locked = True` fail Mutual Exclusion?",
+    "options": [
+      "Because setting locked = True takes 100 milliseconds",
+      "Both read locked == False before setting True",
+      "Because Python booleans are stored on the Heap",
+      "Because while loops always trigger a Timer Interrupt"
+    ],
+    "answer": 1,
+    "description": "Testing locked and setting locked = True are two separate steps; both threads can pass the while check simultaneously and enter the Critical Section together.",
+    "difficulty": "easy",
+    "tags": [
+      "locks",
+      "mutual-exclusion",
+      "atomicity",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Why can classic software-only algorithms like Peterson's Solution fail on modern multi-core CPUs unless memory barriers are added?",
+    "options": [
+      "Because Peterson's algorithm only works for 10+ threads",
+      "Because modern CPUs lack a program counter per core",
+      "CPU store buffers and reordering break flags",
+      "Because modern OSes disable shared Heap memory"
+    ],
+    "answer": 2,
+    "description": "Modern CPUs reorder independent loads/stores and buffer writes per core, violating the strict sequential memory order Peterson's algorithm assumes.",
+    "difficulty": "hard",
+    "tags": [
+      "petersons-algorithm",
+      "memory-barriers",
+      "reordering",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Why is 'disabling interrupts' NOT a viable Critical Section solution for User Space apps or multi-core CPUs?",
+    "options": [
+      "Disabling interrupts clears the process PCB and Stack",
+      "User Mode forbids it, and it only stops one CPU core",
+      "Timer Interrupts cannot be disabled even in Kernel Mode",
+      "Disabling interrupts is slower than copying 1 GB in RAM"
+    ],
+    "answer": 1,
+    "description": "Only Kernel Mode can mask interrupts, and masking interrupts on Core 0 does nothing to stop a thread running simultaneously on Core 1 from touching shared RAM.",
+    "difficulty": "medium",
+    "tags": [
+      "interrupts",
+      "multi-core",
+      "critical-section",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What does it mean for a CPU instruction (like Compare-and-Swap) to be Atomic?",
+    "options": [
+      "It executes in under one picosecond inside L1 cache",
+      "It automatically puts competing threads to sleep in the Kernel",
+      "It can only operate on 1-byte boolean flags",
+      "One indivisible step with no mid-state"
+    ],
+    "answer": 3,
+    "description": "An atomic operation completes entirely or not at all; hardware cache-coherency/bus locking ensures no other core can interleave between its read and write.",
+    "difficulty": "easy",
+    "tags": [
+      "atomics",
+      "cas",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What does the hardware instruction CAS(addr, expected, new) do in a single indivisible step?",
+    "options": [
+      "Puts the calling thread into the Waiting state until *addr changes",
+      "Checks *addr == expected; if true, writes new and returns true",
+      "Swaps two different memory addresses without checking their values",
+      "Unconditionally overwrites *addr with new and returns the old value"
+    ],
+    "answer": 1,
+    "description": "Compare-and-Swap compares *addr against expected; only if they match does it update *addr to new and return true\u2014otherwise it leaves *addr untouched and returns false.",
+    "difficulty": "medium",
+    "tags": [
+      "cas",
+      "atomics",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Initially lock = 0. Thread A and Thread B call CAS(&lock, 0, 1) on two CPU cores at the exact same instant. What happens?",
+    "options": [
+      "Both receive true and enter the Critical Section together",
+      "One gets true (sets 1); the other gets false",
+      "The CPU raises a hardware protection trap and kills both",
+      "Both receive false and lock stays 0 forever"
+    ],
+    "answer": 1,
+    "description": "Cache coherency serializes the two atomic CAS instructions: the winner sees 0 and sets 1 (returns true), while the loser sees 1 != 0 (returns false).",
+    "difficulty": "medium",
+    "tags": [
+      "cas",
+      "atomics",
+      "scenario",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "How does a Spinlock built on CAS or Test-and-Set behave when a thread fails to acquire the lock?",
+    "options": [
+      "It immediately yields the CPU and sleeps in a Kernel wait queue",
+      "It busy-waits in a tight loop retrying CAS until the lock is free",
+      "It elevates the thread priority using Aging",
+      "It aborts the Critical Section and throws an exception"
+    ],
+    "answer": 1,
+    "description": "A spinlock loops on the atomic check without sleeping\u2014burning 100% of that core while waiting, so it is only good for very short kernel critical sections.",
+    "difficulty": "medium",
+    "tags": [
+      "spinlock",
+      "cas",
+      "busy-waiting",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Why do operating systems need at least one hardware atomic primitive (like CAS or Test-and-Set) to build Mutexes and Semaphores?",
+    "options": [
+      "Because Mutexes cannot use Kernel wait queues without CAS",
+      "Because User Mode threads cannot allocate Heap memory otherwise",
+      "Because C compilers refuse to compile while loops without atomics",
+      "Because software-only flag checks suffer from check-then-set races"
+    ],
+    "answer": 3,
+    "description": "Without an indivisible hardware read-modify-write instruction, any lock's own acquire check would itself have a race condition on multi-core CPUs.",
+    "difficulty": "medium",
+    "tags": [
+      "atomics",
+      "mutex",
+      "semaphore",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What is the ABA problem in lock-free programming with CAS?",
+    "options": [
+      "Value changes A -> B -> A while paused, fooling CAS into succeeding",
+      "A CPU core switching from User Mode to Kernel Mode and back",
+      "A thread calling unlock() twice before calling lock()",
+      "Three threads A, B, and A deadlocking on three separate mutexes"
+    ],
+    "answer": 0,
+    "description": "If a shared pointer/value changes from A to B and back to A between a thread's read and its CAS, CAS sees A == A and succeeds even though underlying state changed (fixed via version counters).",
+    "difficulty": "hard",
+    "tags": [
+      "aba-problem",
+      "cas",
+      "lock-free",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Two threads each run count += 1 in a loop 100,000 times (starting from 0) without any lock or atomic. What is the most likely final value of count?",
+    "options": [
+      "Unpredictably below 200,000 (lost updates)",
+      "Greater than 200,000 due to duplicate additions",
+      "Always exactly 100,000",
+      "Always exactly 200,000"
+    ],
+    "answer": 0,
+    "description": "Interleaved LOAD/ADD/STORE sequences overwrite each other's increments, so the final sum is non-deterministic and usually well below 200,000.",
+    "difficulty": "easy",
+    "tags": [
+      "race-condition",
+      "lost-update",
+      "scenario",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "When should you use an atomic integer (e.g., atomic_fetch_add) instead of a full Mutex?",
+    "options": [
+      "Whenever a thread needs to sleep waiting for disk I/O",
+      "When protecting a 50-line critical section that sorts a list",
+      "For a single simple counter update where no multi-variable invariant exists",
+      "When protecting a multi-step transfer across two bank accounts"
+    ],
+    "answer": 2,
+    "description": "Hardware atomics are great for single-word counters/flags, whereas multi-step or multi-variable invariants (like debiting A and crediting B) require a Mutex.",
+    "difficulty": "medium",
+    "tags": [
+      "atomics",
+      "mutex",
+      "trade-offs",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Which summary accurately captures Race Conditions and Critical Sections?",
+    "options": [
+      "count += 1 is atomic in hardware; software flags satisfy Mutual Exclusion",
+      "Concurrent reads of immutable data always cause lost updates",
+      "Non-atomic steps race; CAS enables Mutual Exclusion, Progress, Bounded Wait",
+      "Disabling interrupts solves races across all multi-core User Mode apps"
+    ],
+    "answer": 2,
+    "description": "High-level read-modify-write lines race when interleaved; hardware atomics like CAS provide the indivisible step needed for Mutual Exclusion, Progress, and Bounded Waiting.",
+    "difficulty": "easy",
+    "tags": [
+      "race-condition",
+      "critical-section",
+      "cas",
+      "summary",
+      "intermediate"
+    ]
+  }
+]
+
+---
+# Intermediate #4: Synchronization Primitives (Mutex, Semaphore, CondVar, Classic Problems)
+---
+
+[
+  {
+    "question": "What is the defining ownership rule of a Mutex compared to a Semaphore?",
+    "options": [
+      "Only the thread that locked the Mutex can unlock it",
+      "A Mutex allows up to N threads inside a Critical Section",
+      "Any thread in the process can unlock a held Mutex at any time",
+      "Mutexes do not require any hardware atomic instructions"
+    ],
+    "answer": 0,
+    "description": "A Mutex enforces single-thread ownership: the thread that acquires it must be the one to release it, whereas Semaphores have no ownership concept.",
+    "difficulty": "easy",
+    "tags": [
+      "mutex",
+      "ownership",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "How does a standard blocking OS Mutex differ from a Spinlock when the lock is already held?",
+    "options": [
+      "A blocking Mutex spins at 100% CPU; a Spinlock sleeps in the Kernel",
+      "A blocking Mutex only works in User Mode without syscalls",
+      "A Spinlock allows multiple threads inside the Critical Section",
+      "Blocking Mutex sleeps waiters; Spinlock busy-waits"
+    ],
+    "answer": 3,
+    "description": "Blocking mutexes suspend waiting threads in a kernel wait queue (freeing the CPU), while spinlocks loop continuously checking the lock.",
+    "difficulty": "easy",
+    "tags": [
+      "mutex",
+      "spinlock",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What do the two operations wait() (P) and signal() (V) do on a Semaphore initialized to S?",
+    "options": [
+      "wait() decrements (sleeps at 0); signal() increments",
+      "Both operations busy-wait until S reaches a negative integer",
+      "wait() increments S; signal() decrements S and sleeps if zero",
+      "wait() unlocks a Mutex; signal() terminates the calling thread"
+    ],
+    "answer": 0,
+    "description": "wait() (P) consumes one permit (blocking if S == 0), while signal() (V) releases a permit and wakes a sleeping waiter if any exist.",
+    "difficulty": "easy",
+    "tags": [
+      "semaphore",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What is the key difference between a Binary Semaphore (S = 1) and a Mutex?",
+    "options": [
+      "Binary Semaphores can only synchronize processes, not threads",
+      "A Binary Semaphore counts up to 10; a Mutex counts up to 2",
+      "Binary Semaphores have no owner; any thread signals",
+      "A Mutex cannot put threads to sleep in the Kernel wait queue"
+    ],
+    "answer": 2,
+    "description": "Unlike a Mutex, a Semaphore is just a counter with no owner: Thread A can call wait() and Thread B can call signal() to coordinate events.",
+    "difficulty": "medium",
+    "tags": [
+      "semaphore",
+      "mutex",
+      "ownership",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "When is a Counting Semaphore (initialized to S = N, where N > 1) the ideal synchronization primitive?",
+    "options": [
+      "When replacing a Thread Control Block inside the Kernel",
+      "When capping concurrent access to a pool of N identical resources",
+      "When ensuring at most 1 thread mutates a shared bank balance",
+      "When waking up all waiting threads simultaneously on one event"
+    ],
+    "answer": 1,
+    "description": "Counting semaphores naturally model resource pools of capacity N (such as N database connections or N empty slots in a bounded buffer).",
+    "difficulty": "easy",
+    "tags": [
+      "semaphore",
+      "counting-semaphore",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Thread B must pause until Thread A finishes loading a config file. How is a Semaphore initialized to S = 0 used for this?",
+    "options": [
+      "B calls wait(S) to sleep; A calls signal(S) when done",
+      "Thread B calls signal(S) twice before loading the config",
+      "Thread A calls wait(S) first; Thread B calls signal(S) first",
+      "Both threads call wait(S) in a tight loop until S becomes 1"
+    ],
+    "answer": 0,
+    "description": "With S = 0, Thread B immediately sleeps on wait(S) if it arrives early; once Thread A finishes, signal(S) increments S to 1 (or wakes B directly).",
+    "difficulty": "medium",
+    "tags": [
+      "semaphore",
+      "signaling",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Why is a Condition Variable (CondVar) always paired with a Mutex?",
+    "options": [
+      "Because Mutexes do not support single-thread ownership",
+      "Because Condition Variables cannot wake up threads without two locks",
+      "To turn a blocking Mutex into a busy-waiting Spinlock",
+      "To guard the shared predicate check and prevent lost-wakeup races"
+    ],
+    "answer": 3,
+    "description": "The Mutex protects reading/modifying the condition variable's state (e.g., queue.is_empty()) so another thread cannot change state and signal between your check and sleep.",
+    "difficulty": "medium",
+    "tags": [
+      "condition-variable",
+      "mutex",
+      "lost-wakeup",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What does calling cond.wait(mutex) do atomically?",
+    "options": [
+      "Destroys the mutex and wakes all other waiting threads",
+      "Keeps the mutex locked while putting the thread to sleep",
+      "Locks the mutex, spins for 10 ms, and then unlocks it",
+      "Unlocks & sleeps; re-acquires mutex on wakeup"
+    ],
+    "answer": 3,
+    "description": "Atomically releasing the mutex and sleeping lets another thread enter to change the state and signal; before wait() returns, it safely re-acquires the mutex.",
+    "difficulty": "easy",
+    "tags": [
+      "condition-variable",
+      "mutex",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "A consumer locks a Mutex, sees the buffer is empty, and runs `while is_empty(): pass` while STILL holding the Mutex. What happens?",
+    "options": [
+      "The OS automatically unlocks the Mutex after one time quantum",
+      "The producer enters, adds an item, and wakes the consumer",
+      "Deadlock: producer cannot lock Mutex to push",
+      "Both threads read the buffer concurrently without issues"
+    ],
+    "answer": 2,
+    "description": "Spinning while holding a Mutex prevents the producer from ever acquiring that Mutex to make the buffer non-empty\u2014a classic deadlock.",
+    "difficulty": "medium",
+    "tags": [
+      "condition-variable",
+      "deadlock",
+      "mutex",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Why should cond.wait(mutex) ALWAYS be placed inside a `while (!condition)` loop instead of an `if (!condition)` statement?",
+    "options": [
+      "Because C compilers forbid if-statements inside Critical Sections",
+      "Guards against spurious wakeups & stolen state",
+      "To force the OS scheduler to run Round Robin",
+      "Because cond.wait() always returns false on the first call"
+    ],
+    "answer": 1,
+    "description": "OSes allow spurious wakeups, and another consumer may acquire the mutex first and drain the item before the woken thread runs\u2014so re-checking in a while loop is mandatory.",
+    "difficulty": "hard",
+    "tags": [
+      "condition-variable",
+      "spurious-wakeup",
+      "mesa-semantics",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "How does cond.signal() differ from cond.broadcast()?",
+    "options": [
+      "signal() is for Semaphores; broadcast() is for Spinlocks",
+      "signal() unlocks the Mutex; broadcast() destroys it",
+      "broadcast() bypasses the Mutex when threads wake up",
+      "signal() wakes one waiter; broadcast() wakes all"
+    ],
+    "answer": 3,
+    "description": "signal() wakes a single waiting thread (good when any 1 worker can handle 1 item), whereas broadcast() wakes all waiters (needed when multiple readers or different predicates may now hold).",
+    "difficulty": "easy",
+    "tags": [
+      "condition-variable",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "In the Producer-Consumer Bounded Buffer problem (capacity N) using 1 Mutex + 2 Semaphores, what are the initial values of (empty, full, mutex)?",
+    "options": [
+      "empty = 0, full = N, mutex = 1",
+      "empty = N, full = N, mutex = 0",
+      "empty = 1, full = 1, mutex = N",
+      "empty = N, full = 0, mutex = 1"
+    ],
+    "answer": 3,
+    "description": "Initially all N slots are empty (empty = N), 0 slots are full (full = 0), and the buffer lock is unlocked (mutex = 1).",
+    "difficulty": "medium",
+    "tags": [
+      "producer-consumer",
+      "semaphore",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "In Semaphore-based Producer-Consumer, what happens if a Producer calls wait(mutex) BEFORE wait(empty) when the buffer is already full?",
+    "options": [
+      "It runs slightly slower due to an extra context switch",
+      "The Consumer deletes an item without needing the mutex",
+      "Deadlock: Producer sleeps holding mutex",
+      "The OS automatically swaps the two wait() calls at runtime"
+    ],
+    "answer": 2,
+    "description": "If the Producer locks mutex first and then blocks on wait(empty), no Consumer can ever enter to remove an item and call signal(empty).",
+    "difficulty": "hard",
+    "tags": [
+      "producer-consumer",
+      "deadlock",
+      "semaphore",
+      "scenario",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What are the concurrency rules of the classic Readers-Writers problem?",
+    "options": [
+      "Readers must always wait until all Writers finish the whole program",
+      "Readers and Writers can both mutate the shared file simultaneously",
+      "Many Readers concurrently; Writers need exclusivity",
+      "Only 1 Reader at a time, but multiple Writers may write together"
+    ],
+    "answer": 2,
+    "description": "Concurrent reads never conflict, so many Readers can share access; a Writer mutates data and requires 0 active Readers and 0 other Writers.",
+    "difficulty": "easy",
+    "tags": [
+      "readers-writers",
+      "synchronization",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "In a simple Reader-preference Readers-Writers lock, what causes 'Writer Starvation'?",
+    "options": [
+      "Using a Mutex instead of a Spinlock for the Writer",
+      "Overlapping Readers keep read_count > 0",
+      "Writers holding the lock for too long without releasing it",
+      "Readers corrupting the shared data while reading concurrently"
+    ],
+    "answer": 1,
+    "description": "If new Readers keep arriving while existing Readers are still reading, read_count never drops to 0 and a waiting Writer can starve indefinitely.",
+    "difficulty": "medium",
+    "tags": [
+      "readers-writers",
+      "starvation",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "How can a Readers-Writers lock prevent Writer Starvation?",
+    "options": [
+      "By replacing the Readers-Writers lock with a global Spinlock",
+      "Queue new Readers behind any waiting Writer",
+      "By banning more than 1 Reader from ever reading concurrently",
+      "By letting Writers mutate data while Readers are still inside"
+    ],
+    "answer": 1,
+    "description": "Once a Writer arrives and waits, blocking newly arriving Readers behind it allows active Readers to finish so the Writer gets its turn.",
+    "difficulty": "hard",
+    "tags": [
+      "readers-writers",
+      "starvation",
+      "fairness",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "In the Dining Philosophers problem, what causes Deadlock when all 5 philosophers simultaneously pick up their left fork?",
+    "options": [
+      "They run out of food on the table",
+      "The OS Timer Interrupt stops firing during meals",
+      "Two philosophers share the exact same CPU register",
+      "Circular wait: each holds 1 fork, waits forever"
+    ],
+    "answer": 3,
+    "description": "Every philosopher holds their left fork and needs their neighbor's held fork to eat, creating a circular wait deadlock where nobody can proceed.",
+    "difficulty": "easy",
+    "tags": [
+      "dining-philosophers",
+      "deadlock",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Which fix cleanly prevents Deadlock in the Dining Philosophers problem?",
+    "options": [
+      "Have every philosopher pick up their left fork before checking right",
+      "Replace forks with non-blocking busy-wait spinlocks",
+      "Order forks globally or cap diners at N-1",
+      "Give every philosopher a Condition Variable without any Mutex"
+    ],
+    "answer": 2,
+    "description": "Enforcing a global lock order (always acquire lower-numbered fork first) breaks circular wait; limiting to N-1 seated philosophers guarantees at least one can eat.",
+    "difficulty": "medium",
+    "tags": [
+      "dining-philosophers",
+      "deadlock",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What happens if a thread holding a standard (non-recursive) Mutex calls lock() on that SAME Mutex a second time before unlocking?",
+    "options": [
+      "Self-deadlock\u2014the thread sleeps forever waiting on itself",
+      "It increments an ownership counter and continues normally",
+      "The OS automatically unlocks the first lock and grants the second",
+      "The Mutex converts into a Counting Semaphore"
+    ],
+    "answer": 0,
+    "description": "A non-recursive Mutex sees the lock is already held and puts the calling thread to sleep\u2014creating an immediate self-deadlock (recursive/reentrant mutexes exist to allow this).",
+    "difficulty": "medium",
+    "tags": [
+      "mutex",
+      "deadlock",
+      "reentrant",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Which summary accurately captures Synchronization Primitives?",
+    "options": [
+      "Mutexes own; Semaphores count; CondVars sleep",
+      "Readers-Writers locks forbid multiple Readers from reading together",
+      "Semaphores enforce ownership; Mutexes count N identical resources",
+      "Spinning while holding a Mutex is safe for Producer-Consumer buffers"
+    ],
+    "answer": 0,
+    "description": "Mutexes enforce single-thread ownership, Semaphores provide ownerless resource counting/signaling, and Condition Variables atomically release a mutex and sleep until signaled.",
+    "difficulty": "easy",
+    "tags": [
+      "mutex",
+      "semaphore",
+      "condition-variable",
+      "summary",
+      "intermediate"
+    ]
+  }
+]
+
+---
+# Intermediate #5: Deadlocks (Coffman Conditions, Prevention, Banker's, Detection)
+---
+
+[
+  {
+    "question": "What is a Deadlock in an Operating System?",
+    "options": [
+      "A process whose parent exited before calling wait()",
+      "A runnable thread repeatedly skipped by a priority scheduler",
+      "Processes blocked waiting on each other's held locks",
+      "Two threads racing to increment a shared counter without a lock"
+    ],
+    "answer": 2,
+    "description": "In a deadlock, every process in a cycle holds at least one resource and waits indefinitely for another resource held by the next process in the cycle.",
+    "difficulty": "easy",
+    "tags": [
+      "deadlock",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "How does Livelock differ from Deadlock?",
+    "options": [
+      "Livelock only occurs on single-core CPUs; Deadlock needs multi-core",
+      "In Livelock, threads sleep in the Kernel; in Deadlock, they spin",
+      "Threads actively retry/change state without progress",
+      "Livelock permanently corrupts the Heap; Deadlock only affects Stack"
+    ],
+    "answer": 2,
+    "description": "Unlike Deadlock (threads are blocked/sleeping), Livelock threads are actively running\u2014for example, politely backing off and retrying in lockstep forever (like two people stepping side-to-side in a hallway).",
+    "difficulty": "medium",
+    "tags": [
+      "deadlock",
+      "livelock",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Which four Coffman Conditions must ALL hold simultaneously for a Deadlock to occur?",
+    "options": [
+      "Blocking I/O, Paging, Context Switching, and Thrashing",
+      "Atomicity, Progress, Bounded Waiting, and Isolation",
+      "Starvation, Aging, Preemption, and Circular Wait",
+      "Mutual Exclusion, Hold & Wait, No Preemption, Circular Wait"
+    ],
+    "answer": 3,
+    "description": "Coffman's 4 necessary conditions are: Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait. Breaking any single one prevents deadlock.",
+    "difficulty": "easy",
+    "tags": [
+      "deadlock",
+      "coffman-conditions",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Which Coffman Condition is usually IMPOSSIBLE to break for resources like Mutexes or Printers?",
+    "options": [
+      "No Preemption",
+      "Hold and Wait",
+      "Circular Wait",
+      "Mutual Exclusion"
+    ],
+    "answer": 3,
+    "description": "Some resources are inherently non-shareable (two threads cannot safely mutate a mutex-protected structure or print on the same page at once), so Mutual Exclusion must hold.",
+    "difficulty": "easy",
+    "tags": [
+      "deadlock",
+      "coffman-conditions",
+      "mutual-exclusion",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "How does an OS or program break the 'Hold and Wait' Coffman condition?",
+    "options": [
+      "Require acquiring all needed locks atomically upfront",
+      "By assigning a global numeric ID to every lock in the program",
+      "By disabling Timer Interrupts while holding any resource",
+      "By allowing multiple threads inside the Critical Section at once"
+    ],
+    "answer": 0,
+    "description": "If a thread must request all resources at once before starting (or release all held ones before asking for more), it never holds one resource while waiting for another.",
+    "difficulty": "medium",
+    "tags": [
+      "deadlock",
+      "hold-and-wait",
+      "prevention",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What does breaking the 'No Preemption' Coffman condition require when a thread holding Lock A fails to get Lock B?",
+    "options": [
+      "It keeps holding Lock A and sleeps until Lock B becomes free",
+      "It elevates its own CPU scheduling priority via Aging",
+      "It releases Lock A immediately and retries later",
+      "It forcibly kills the thread currently holding Lock B"
+    ],
+    "answer": 2,
+    "description": "Forcibly (or voluntarily via trylock) releasing already-held resources when a new request cannot be satisfied immediately breaks No Preemption.",
+    "difficulty": "medium",
+    "tags": [
+      "deadlock",
+      "no-preemption",
+      "prevention",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Which Deadlock Prevention technique is most widely used in real-world software to break 'Circular Wait'?",
+    "options": [
+      "Acquiring all locks in a global order",
+      "Replacing all Mutexes with busy-wait Spinlocks",
+      "Running all threads on a single CPU core with FCFS",
+      "Using Banker's Algorithm on every malloc() call"
+    ],
+    "answer": 0,
+    "description": "Imposing a total order on locks (always lock lower ID before higher ID) makes a cycle mathematically impossible, cleanly preventing Circular Wait.",
+    "difficulty": "easy",
+    "tags": [
+      "deadlock",
+      "circular-wait",
+      "lock-ordering",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Thread 1 runs lock(A); lock(B) while Thread 2 runs lock(B); lock(A). What simple change eliminates the deadlock risk?",
+    "options": [
+      "Increase the Round Robin time quantum for both threads",
+      "Add a Condition Variable before Thread 2 calls lock(B)",
+      "Replace both Mutexes with a single Binary Semaphore",
+      "Make Thread 2 lock(A) first, then lock(B)"
+    ],
+    "answer": 3,
+    "description": "Enforcing a consistent global lock order (A before B) across both threads breaks the Circular Wait condition.",
+    "difficulty": "easy",
+    "tags": [
+      "deadlock",
+      "lock-ordering",
+      "scenario",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "How does Deadlock Avoidance (e.g., Banker's Algorithm) differ from Deadlock Prevention?",
+    "options": [
+      "Avoidance only works for 1 resource; Prevention needs 4 CPUs",
+      "Prevention detects cycles after they happen; Avoidance ignores them",
+      "Both terms mean killing deadlocked processes at random",
+      "Prevention breaks Coffman; Avoidance checks safety"
+    ],
+    "answer": 3,
+    "description": "Prevention statically rules out one of the 4 Coffman conditions, while Avoidance dynamically evaluates each resource request to ensure a Safe State remains.",
+    "difficulty": "medium",
+    "tags": [
+      "deadlock",
+      "avoidance",
+      "prevention",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "In Banker's Algorithm, what defines a 'Safe State'?",
+    "options": [
+      "A state where zero processes are currently holding any resources",
+      "A state where all processes are blocked in the Waiting queue",
+      "A state where Available resources exceed the sum of all Max needs",
+      "At least one safe completion sequence exists"
+    ],
+    "answer": 3,
+    "description": "A state is Safe if there is at least one execution order <P1, P2, ..., Pn> where each process can get its remaining max resources, finish, and return resources to the pool.",
+    "difficulty": "medium",
+    "tags": [
+      "bankers-algorithm",
+      "safe-state",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "If Banker's Algorithm classifies the current system state as UNSAFE, does that mean the system is already deadlocked?",
+    "options": [
+      "No; an unsafe state means deadlock can never happen",
+      "Yes, unless the CPU immediately disables Timer Interrupts",
+      "No; deadlock is only possible, not certain",
+      "Yes, an unsafe state is identical to an active deadlock"
+    ],
+    "answer": 2,
+    "description": "An unsafe state simply means the OS can no longer *guarantee* avoiding deadlock if every process demands its maximum remaining claim\u2014processes may still release early and finish fine.",
+    "difficulty": "hard",
+    "tags": [
+      "bankers-algorithm",
+      "unsafe-state",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Available = 3 units. P1 holds 2 (needs 2 more), P2 holds 3 (needs 4 more), P3 holds 1 (needs 5 more). Which safe sequence lets all three finish?",
+    "options": [
+      "<P1, P2, P3>",
+      "No safe sequence exists (Unsafe State)",
+      "<P3, P2, P1>",
+      "<P2, P1, P3>"
+    ],
+    "answer": 0,
+    "description": "P1 needs 2 <= 3 (finishes, Available becomes 3+2=5). Next P2 needs 4 <= 5 (finishes, Available becomes 5+3=8). Finally P3 needs 5 <= 8 (finishes). Safe sequence: <P1, P2, P3>.",
+    "difficulty": "medium",
+    "tags": [
+      "bankers-algorithm",
+      "calculation",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Why is Banker's Algorithm rarely used in general-purpose OSes like Linux or Windows?",
+    "options": [
+      "Because modern CPUs lack hardware support for Banker's checks",
+      "Because it causes External Fragmentation in physical RAM",
+      "Because it cannot handle more than two processes at once",
+      "Max future claims aren't known in advance"
+    ],
+    "answer": 3,
+    "description": "Real processes dynamically spawn, allocate memory, and open files without knowing their exact worst-case maximum resource demands upfront.",
+    "difficulty": "medium",
+    "tags": [
+      "bankers-algorithm",
+      "limitations",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "In a Resource Allocation Graph (RAG) where every resource type has only ONE instance, what does a cycle in the graph signify?",
+    "options": [
+      "A cycle means deadlock is impossible",
+      "A cycle requires Banker's Algorithm to check safety",
+      "A cycle is both necessary and sufficient for deadlock",
+      "A cycle means Starvation only, never Deadlock"
+    ],
+    "answer": 2,
+    "description": "With single-instance resources, a cycle in the Resource Allocation Graph guarantees a deadlock exists.",
+    "difficulty": "medium",
+    "tags": [
+      "resource-allocation-graph",
+      "deadlock",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "In a Resource Allocation Graph where resource types have MULTIPLE instances, what does a cycle mean?",
+    "options": [
+      "Deadlock is possible, not certain (multi-instance)",
+      "The system is guaranteed to be in a Safe State",
+      "Deadlock is 100% guaranteed immediately",
+      "All processes in the cycle are Orphans"
+    ],
+    "answer": 0,
+    "description": "With multiple instances per resource, a cycle is necessary but not sufficient\u2014a process outside the cycle might finish and free an instance that breaks the wait.",
+    "difficulty": "hard",
+    "tags": [
+      "resource-allocation-graph",
+      "deadlock",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "If an OS allows deadlocks to occur and uses Deadlock Detection, how does it find them?",
+    "options": [
+      "By running Round Robin with a smaller time quantum",
+      "Periodically run cycle detection on wait-for graph",
+      "By counting how many Zombie processes exist in ps",
+      "By checking if CPU usage is at 100% for 5 seconds"
+    ],
+    "answer": 1,
+    "description": "Deadlock detectors build a wait-for graph (or run Banker-like reduction) periodically and look for cycles or unfinishable blocked processes.",
+    "difficulty": "easy",
+    "tags": [
+      "deadlock",
+      "detection",
+      "wait-for-graph",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Once an OS or Database detects a Deadlock, what are the two standard recovery strategies?",
+    "options": [
+      "Apply Aging or disable Timer Interrupts",
+      "Abort a victim or preempt its resources",
+      "Move the deadlocked processes into User Mode",
+      "Increase RAM size or switch from TCP to UDP"
+    ],
+    "answer": 1,
+    "description": "Recovery breaks the cycle by either terminating one or more deadlocked processes (or rolling back a DB transaction) or forcibly preempting resources from a victim.",
+    "difficulty": "easy",
+    "tags": [
+      "deadlock",
+      "recovery",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What is the 'Ostrich Algorithm' for handling deadlocks in general-purpose OSes like Linux, Windows, and macOS?",
+    "options": [
+      "Ignore rare deadlocks due to high overhead",
+      "Pre-allocating every file and socket at system boot",
+      "Running Banker's Algorithm before every syscall",
+      "Killing the process with the highest PID every 10 seconds"
+    ],
+    "answer": 0,
+    "description": "General-purpose OSes stick their heads in the sand for rare user-level deadlocks because strict prevention/avoidance would severely hurt everyday performance and flexibility.",
+    "difficulty": "medium",
+    "tags": [
+      "deadlock",
+      "ostrich-algorithm",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "In a database, Tx1 locks Row 10 then waits for Row 20; Tx2 locks Row 20 then waits for Row 10. If the DB aborts Tx2 as a deadlock victim, which recovery mechanism is that?",
+    "options": [
+      "Lock Ordering Prevention",
+      "Deadlock Avoidance via Safe State",
+      "Deadlock Detection followed by Victim Rollback/Termination",
+      "Ostrich Algorithm"
+    ],
+    "answer": 2,
+    "description": "Databases commonly allow deadlocks to happen, detect the cycle in their lock wait-for graph, and abort/roll back the cheapest victim transaction.",
+    "difficulty": "medium",
+    "tags": [
+      "deadlock",
+      "databases",
+      "recovery",
+      "scenario",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Which summary accurately captures Deadlocks?",
+    "options": [
+      "Hold and Wait is impossible to break; Mutual Exclusion is easy",
+      "4 Coffman rules; lock ordering stops Circular Wait",
+      "Unsafe states are deadlocked; single-instance RAG cycles are safe",
+      "Livelock threads sleep silently while Deadlock threads spin"
+    ],
+    "answer": 1,
+    "description": "Deadlock requires Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait; global lock ordering breaks Circular Wait, Banker's checks Safe States, and OSes often use Detection or Ostrich.",
+    "difficulty": "easy",
+    "tags": [
+      "deadlock",
+      "coffman-conditions",
+      "summary",
+      "intermediate"
+    ]
+  }
+]
+
+---
+# Intermediate #6: Virtual Memory & Paging (MMU, Page Tables, Address Translation, TLB)
+---
+
+[
+  {
+    "question": "In Virtual Memory terminology, how do a 'Page' and a 'Frame' differ?",
+    "options": [
+      "A Page is 4 KB; a Frame is always 64 KB",
+      "A Page is virtual memory; a Frame is physical RAM",
+      "A Page holds code; a Frame holds only Stack data",
+      "A Page is in RAM; a Frame is a segment on the SSD"
+    ],
+    "answer": 1,
+    "description": "The OS divides a process's virtual address space into fixed-size Pages and divides physical RAM into identically sized Frames.",
+    "difficulty": "easy",
+    "tags": [
+      "virtual-memory",
+      "paging",
+      "frames",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "How does Paging completely eliminate External Fragmentation in physical RAM?",
+    "options": [
+      "By disabling Base and Limit checks in User Mode",
+      "By keeping all unused pages swapped out on the SSD",
+      "By compressing every process into a single contiguous block",
+      "Scattered physical frames back one virtual space"
+    ],
+    "answer": 3,
+    "description": "Because virtual pages can map to any scattered free frames in physical RAM, the OS never needs a large contiguous physical hole.",
+    "difficulty": "easy",
+    "tags": [
+      "paging",
+      "external-fragmentation",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Which type of fragmentation still occurs in a Paged memory system, and why?",
+    "options": [
+      "Stack Fragmentation between global and static variables",
+      "Zero fragmentation of any kind ever occurs with Paging",
+      "External Fragmentation between scattered 4 KB frames",
+      "Internal Fragmentation in the last partial page"
+    ],
+    "answer": 3,
+    "description": "If a process's Heap or Stack only needs 100 bytes of its final 4 KB page, the remaining 3,996 bytes inside that page frame are wasted (Internal Fragmentation).",
+    "difficulty": "easy",
+    "tags": [
+      "paging",
+      "internal-fragmentation",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What hardware component translates Virtual Addresses to Physical Addresses on every memory reference?",
+    "options": [
+      "The MMU (Memory Management Unit)",
+      "The SSD Controller",
+      "The Kernel PCB Scheduler",
+      "The DMA Engine"
+    ],
+    "answer": 0,
+    "description": "The MMU sits inside the CPU package and translates every virtual address emitted by executing instructions into a physical RAM address.",
+    "difficulty": "easy",
+    "tags": [
+      "mmu",
+      "address-translation",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "How is a Virtual Address split for Paging translation?",
+    "options": [
+      "[Dirty Bit | Valid Bit]",
+      "[Physical Frame Number (PFN) | Process ID]",
+      "[Segment ID | Base Register]",
+      "[Virtual Page Number (VPN) | Page Offset]"
+    ],
+    "answer": 3,
+    "description": "The upper bits form the Virtual Page Number (VPN) to look up the Physical Frame Number (PFN); the lower bits form the Offset within that page.",
+    "difficulty": "easy",
+    "tags": [
+      "paging",
+      "vpn",
+      "offset",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "During Paging address translation, what happens to the Page Offset bits?",
+    "options": [
+      "They are hashed together with the process PID",
+      "They stay unchanged from virtual to physical",
+      "They are shifted left by 12 bits in the MMU",
+      "They are replaced by the Dirty and Permission bits"
+    ],
+    "answer": 1,
+    "description": "Since Pages and Frames have the exact same size, the byte offset within a Page is identical to the byte offset within its Physical Frame.",
+    "difficulty": "medium",
+    "tags": [
+      "paging",
+      "address-translation",
+      "offset",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "If a system uses 4 KB (4,096-byte) pages, how many bits of a Virtual Address belong to the Page Offset?",
+    "options": [
+      "10 bits",
+      "20 bits",
+      "12 bits",
+      "16 bits"
+    ],
+    "answer": 2,
+    "description": "4 KB = 4,096 = 2^12 bytes, so addressing any individual byte inside a 4 KB page requires 12 offset bits.",
+    "difficulty": "easy",
+    "tags": [
+      "paging",
+      "calculation",
+      "offset",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Page size = 4,096 bytes. Virtual Page 2 maps to Physical Frame 7. What Physical Address corresponds to Virtual Address 9,000?",
+    "options": [
+      "36,864",
+      "29,480",
+      "17,192",
+      "28,672"
+    ],
+    "answer": 1,
+    "description": "VPN = 9000 // 4096 = 2, Offset = 9000 % 4096 = 808. Frame 7 starts at 7 * 4096 = 28,672, so Physical Address = 28,672 + 808 = 29,480.",
+    "difficulty": "medium",
+    "tags": [
+      "paging",
+      "address-translation",
+      "calculation",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Besides the Physical Frame Number (PFN), what control metadata does a Page Table Entry (PTE) store?",
+    "options": [
+      "The Round Robin quantum and Aging counter",
+      "The thread's CPU registers and Program Counter",
+      "Valid, R/W/X permissions, Dirty, Accessed bits",
+      "The file's human-readable name and inode number"
+    ],
+    "answer": 2,
+    "description": "Each PTE carries status and protection bits: Valid (mapped in RAM?), Read/Write/Execute permissions, Dirty (modified?), and Accessed (recently used?).",
+    "difficulty": "easy",
+    "tags": [
+      "page-table",
+      "pte",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What happens if a process tries to write to a Virtual Page whose PTE has the Read-Only permission bit set (e.g., the Text code segment)?",
+    "options": [
+      "MMU traps a Protection Fault to the Kernel",
+      "The write silently succeeds in the TLB cache",
+      "The Offset bits are inverted by the CPU",
+      "The hardware allocates a brand-new Heap frame automatically"
+    ],
+    "answer": 0,
+    "description": "The MMU enforces PTE permissions on every access; writing to a read-only page traps to the OS, which typically kills the process with SIGSEGV.",
+    "difficulty": "easy",
+    "tags": [
+      "pte",
+      "permissions",
+      "mmu",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Where is a process's Page Table physically stored, and how does the MMU locate it?",
+    "options": [
+      "Inside L1 cache, located by the Stack Pointer",
+      "Inside the MMU chip's permanent SRAM",
+      "On the SSD, read via open() on every memory load",
+      "In physical RAM, pointed to by CR3"
+    ],
+    "answer": 3,
+    "description": "Page tables are far too large to fit inside the CPU chip, so they live in RAM and a hardware register (like x86 CR3) points to the current process's root table.",
+    "difficulty": "medium",
+    "tags": [
+      "page-table",
+      "cr3",
+      "mmu",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Without a TLB, why does a single-level Page Table double the number of RAM accesses for every instruction load or store?",
+    "options": [
+      "Because the CPU must flush the Page Table after every read",
+      "Because virtual addresses are twice as wide as physical ones",
+      "Because every byte must be read twice for parity checking",
+      "1st RAM read gets PTE; 2nd gets data"
+    ],
+    "answer": 3,
+    "description": "To translate a virtual address without a TLB hit, the MMU must first read the PTE from RAM to get the PFN, then read RAM a second time for the data itself.",
+    "difficulty": "easy",
+    "tags": [
+      "page-table",
+      "tlb",
+      "performance",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What is the TLB (Translation Lookaside Buffer)?",
+    "options": [
+      "Fast MMU cache of recent VPN -> PFN maps",
+      "A disk buffer that caches recently read file blocks",
+      "A software queue holding processes waiting for I/O",
+      "A kernel table mapping filenames to inode numbers"
+    ],
+    "answer": 0,
+    "description": "The TLB is a tiny, ultra-fast associative cache inside the MMU storing recent Virtual-to-Physical page mappings so most translations skip walking the Page Table in RAM.",
+    "difficulty": "easy",
+    "tags": [
+      "tlb",
+      "mmu",
+      "caching",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "If TLB lookup takes 1 ns and RAM takes 100 ns, roughly how long does a memory read take on a TLB Hit versus a TLB Miss (single-level page table)?",
+    "options": [
+      "TLB Hit: 101 ns; TLB Miss: 201 ns",
+      "TLB Hit: 1 ns; TLB Miss: 100 ns",
+      "Both take 101 ns",
+      "TLB Hit: 201 ns; TLB Miss: 101 ns"
+    ],
+    "answer": 0,
+    "description": "On a TLB Hit, you pay 1 ns (TLB) + 100 ns (data in RAM) = 101 ns. On a TLB Miss, you pay 1 ns (TLB) + 100 ns (PTE in RAM) + 100 ns (data in RAM) = 201 ns.",
+    "difficulty": "medium",
+    "tags": [
+      "tlb",
+      "calculation",
+      "performance",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Why does a Process context switch hurt TLB performance (unless hardware tags entries with ASID/PCID)?",
+    "options": [
+      "Because processes have larger Page Offsets than threads",
+      "Because the TLB is cleared every time a Timer Interrupt fires",
+      "Because threads share no memory with their parent process",
+      "Swapping Page Tables flushes old TLB maps"
+    ],
+    "answer": 3,
+    "description": "Because VPN 5 in Process A maps to a different frame than VPN 5 in Process B, switching address spaces traditionally flushes the TLB, causing cold misses.",
+    "difficulty": "medium",
+    "tags": [
+      "tlb",
+      "context-switch",
+      "asid",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What is the purpose of the 'Dirty' (Modified) bit inside a Page Table Entry?",
+    "options": [
+      "To track if a page was written so eviction writes it back",
+      "To prevent User Mode from executing instructions in that page",
+      "To mark a page as corrupted by a hardware bit flip",
+      "To indicate that the page is currently locked by a Mutex"
+    ],
+    "answer": 0,
+    "description": "If Dirty = 0 when evicting a page, RAM matches disk and the frame can be reused immediately; if Dirty = 1, the OS must write it back to disk first.",
+    "difficulty": "medium",
+    "tags": [
+      "pte",
+      "dirty-bit",
+      "paging",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What is the main trade-off of using Huge Pages (e.g., 2 MB) instead of standard 4 KB pages?",
+    "options": [
+      "Better TLB coverage/fewer misses, at higher Internal Fragmentation",
+      "Zero Internal Fragmentation, at the cost of disabling the MMU",
+      "Huge Pages eliminate the need for Page Tables completely",
+      "Higher External Fragmentation and slower TLB hits"
+    ],
+    "answer": 0,
+    "description": "One 2 MB TLB entry covers 512x more memory than a 4 KB entry (boosting TLB hit rate for big DBs/VMs), but small allocations waste more space inside a 2 MB page.",
+    "difficulty": "hard",
+    "tags": [
+      "huge-pages",
+      "tlb",
+      "internal-fragmentation",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Two separate processes both access Virtual Address 0x400000 at the same time. Why don't they overwrite each other's data?",
+    "options": [
+      "Because the MMU only lets one process use RAM per second",
+      "Each process maps to distinct RAM frames",
+      "Because 0x400000 is always mapped to the loopback interface",
+      "Because the compiler offsets Process B's binary by 100 MB"
+    ],
+    "answer": 1,
+    "description": "Virtual addresses are per-process illusions; Process A's Page Table maps 0x400000 to Frame X, while Process B's Page Table maps 0x400000 to Frame Y.",
+    "difficulty": "easy",
+    "tags": [
+      "virtual-memory",
+      "isolation",
+      "page-table",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What does the 'Accessed' (Referenced) bit in a PTE help the OS do?",
+    "options": [
+      "Encrypt the page before writing it to the SSD",
+      "Count how many threads are currently inside a Mutex",
+      "Decide which page to evict during Page Replacement (e.g., Clock/LRU)",
+      "Bypass the TLB on every second read"
+    ],
+    "answer": 2,
+    "description": "The MMU sets the Accessed bit whenever a page is read or written, letting the OS's page-replacement algorithm identify active vs. cold pages.",
+    "difficulty": "medium",
+    "tags": [
+      "pte",
+      "accessed-bit",
+      "page-replacement",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Which summary accurately captures Virtual Memory and Paging?",
+    "options": [
+      "Huge Pages reduce Internal Fragmentation at the cost of TLB hits",
+      "Paging causes External Fragmentation; TLB lives on the SSD",
+      "MMU translates VPN+Offset via RAM Page Tables cached by TLB",
+      "Page Offset bits change at every frame; Dirty bit tracks reads"
+    ],
+    "answer": 2,
+    "description": "The MMU splits virtual addresses into VPN + unchanged Offset, looks up PFN and permission bits in per-process Page Tables in RAM, and accelerates lookups with the TLB.",
+    "difficulty": "easy",
+    "tags": [
+      "virtual-memory",
+      "paging",
+      "tlb",
+      "summary",
+      "intermediate"
+    ]
+  }
+]
+
+---
+# Intermediate #7: Page Replacement & Thrashing (Page Faults, FIFO, LRU, Clock, Working Set)
+---
+
+[
+  {
+    "question": "When does a CPU trigger a Page Fault trap into the OS Kernel?",
+    "options": [
+      "Every time a Context Switch swaps two threads",
+      "Whenever a process accesses a valid page cached in the TLB",
+      "Whenever a thread calls malloc() inside the Heap",
+      "MMU sees Present = 0 in the PTE"
+    ],
+    "answer": 3,
+    "description": "If a page is valid in the process's virtual address space but not currently in physical RAM (Present/Valid bit = 0), the MMU traps to the Kernel's page-fault handler.",
+    "difficulty": "easy",
+    "tags": [
+      "page-fault",
+      "mmu",
+      "pte",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What is Demand Paging?",
+    "options": [
+      "Copying every Stack frame to the SSD on every function call",
+      "Load each page lazily on first access",
+      "Pre-allocating all physical frames to the highest-priority job",
+      "Loading the entire 2 GB executable into RAM before main() starts"
+    ],
+    "answer": 1,
+    "description": "Demand paging starts a process with minimal pages in RAM and loads remaining code/data pages lazily on demand as Page Faults occur.",
+    "difficulty": "easy",
+    "tags": [
+      "demand-paging",
+      "page-fault",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "How does a Major (Hard) Page Fault differ from a Minor (Soft) Page Fault?",
+    "options": [
+      "Major faults kill the process; Minor faults allocate Heap",
+      "Both require reading at least one 4 KB block from the SSD",
+      "Minor faults happen in Kernel Mode; Major faults in User Mode",
+      "Major faults require disk I/O; Minor faults resolve in RAM"
+    ],
+    "answer": 3,
+    "description": "A Minor fault occurs when the page is already in RAM (e.g., shared library or zero-fill page) and just needs a PTE link; a Major fault must read from slow disk/SSD.",
+    "difficulty": "medium",
+    "tags": [
+      "page-fault",
+      "major-fault",
+      "minor-fault",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "During a Page Fault, how does the OS distinguish a recoverable fault from a Segmentation Fault (SIGSEGV)?",
+    "options": [
+      "It looks at the Page Offset bits inside the TLB",
+      "Checks if the virtual address is mapped",
+      "It retries the instruction three times before killing the process",
+      "It checks if the CPU is currently in Kernel Mode or User Mode"
+    ],
+    "answer": 1,
+    "description": "The Kernel consults the process's memory map (VMAs). If the address is unmapped (like NULL 0x0) or violates permissions, it sends SIGSEGV; otherwise it loads the page.",
+    "difficulty": "medium",
+    "tags": [
+      "page-fault",
+      "segfault",
+      "virtual-memory",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "After the OS loads a faulted page into RAM and updates its PTE, what happens next?",
+    "options": [
+      "The CPU restarts the exact instruction that faulted",
+      "The process stays in the Waiting queue until exit()",
+      "The process restarts execution from the beginning of main()",
+      "The OS advances the Program Counter past the faulted instruction"
+    ],
+    "answer": 0,
+    "description": "Page faults are transparent: once the PTE is updated with Present = 1 and the PFN, the OS resumes the process by re-executing the exact faulting instruction.",
+    "difficulty": "medium",
+    "tags": [
+      "page-fault",
+      "os-internals",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Why is Belady's Optimal (MIN) page replacement algorithm only a theoretical benchmark?",
+    "options": [
+      "Because it only works on systems with 16 MB of RAM",
+      "Because it takes O(N^2) disk seeks per memory read",
+      "It requires knowing future page accesses",
+      "Because it suffers severely from Belady's Anomaly"
+    ],
+    "answer": 2,
+    "description": "Optimal evicts the page that won't be used for the longest time in the future\u2014impossible in real life, but useful as the theoretical lower bound on page faults.",
+    "difficulty": "easy",
+    "tags": [
+      "page-replacement",
+      "optimal",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What is the main weakness of FIFO (First-In, First-Out) page replacement?",
+    "options": [
+      "It requires hardware timestamps on every memory access",
+      "It refuses to evict clean pages when Dirty = 0",
+      "It causes External Fragmentation across 4 KB frames",
+      "Ignores frequency and evicts hot pages"
+    ],
+    "answer": 3,
+    "description": "FIFO evicts purely by load age, so a page loaded at startup that is still accessed constantly gets evicted just because it is old.",
+    "difficulty": "easy",
+    "tags": [
+      "fifo",
+      "page-replacement",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What is Belady's Anomaly?",
+    "options": [
+      "Writing to a read-only page silently succeeding in User Mode",
+      "LRU causing thrashing when Working Set fits inside RAM",
+      "TLB misses doubling when Huge Pages are enabled",
+      "Giving a process more RAM frames causes MORE page faults"
+    ],
+    "answer": 3,
+    "description": "Counter-intuitively, non-stack algorithms like FIFO can suffer *more* page faults when allocated 4 frames instead of 3 on certain reference strings.",
+    "difficulty": "medium",
+    "tags": [
+      "beladys-anomaly",
+      "fifo",
+      "page-replacement",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Why is LRU (Least Recently Used) immune to Belady's Anomaly?",
+    "options": [
+      "Because LRU always runs in User Mode without Page Faults",
+      "Because LRU evicts random pages on every Timer Interrupt",
+      "LRU obeys the stack subset property",
+      "Because LRU never evicts any page once loaded into RAM"
+    ],
+    "answer": 2,
+    "description": "In stack algorithms like LRU and Optimal, the pages kept in N frames are always a subset of the pages kept in N+1 frames\u2014guaranteeing faults never increase with more RAM.",
+    "difficulty": "hard",
+    "tags": [
+      "lru",
+      "beladys-anomaly",
+      "stack-property",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "With 3 empty frames and reference string [1, 2, 3, 1, 4], which page is evicted when 4 arrives under FIFO vs. LRU?",
+    "options": [
+      "Both FIFO and LRU evict 1",
+      "FIFO evicts 2; LRU evicts 1",
+      "Both FIFO and LRU evict 3",
+      "FIFO evicts 1; LRU evicts 2"
+    ],
+    "answer": 3,
+    "description": "After [1, 2, 3, 1], frame contents are {1, 2, 3}. FIFO evicts the oldest loaded page (1), while LRU evicts 2 because 1 was just accessed.",
+    "difficulty": "medium",
+    "tags": [
+      "fifo",
+      "lru",
+      "calculation",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Why don't real OSes implement exact, pure LRU on every memory instruction?",
+    "options": [
+      "Because LRU suffers from Belady's Anomaly on 64-bit CPUs",
+      "Updating timestamps per access is too slow",
+      "Because pure LRU requires knowing future page accesses",
+      "Because MMUs lack a Present bit in Page Table Entries"
+    ],
+    "answer": 1,
+    "description": "Maintaining exact recency order on every single CPU load/store (every ~1 ns) would add huge hardware or kernel overhead, so OSes approximate LRU instead.",
+    "difficulty": "medium",
+    "tags": [
+      "lru",
+      "performance",
+      "hardware",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "How does the Clock (Second-Chance) algorithm approximate LRU cheaply?",
+    "options": [
+      "Circular scan clears Accessed=1, evicts 0",
+      "It sorts all RAM frames by PID once every 10 seconds",
+      "It evicts whichever frame has the smallest physical address",
+      "It always evicts pages whose Dirty bit equals 1 first"
+    ],
+    "answer": 0,
+    "description": "The Clock hand checks the hardware Accessed bit: if 1, it gives a second chance (sets Accessed=0 and moves on); if 0, that page hasn't been used recently and is evicted.",
+    "difficulty": "medium",
+    "tags": [
+      "clock-algorithm",
+      "second-chance",
+      "lru",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "When choosing a victim frame to evict, why do OSes prefer a clean page (Dirty = 0) over a dirty page (Dirty = 1)?",
+    "options": [
+      "Because dirty pages cannot be stored on SSDs",
+      "Because clean pages are smaller than 4 KB",
+      "Clean pages need no slow disk writeback",
+      "Because clean pages never cause TLB misses"
+    ],
+    "answer": 2,
+    "description": "A clean page already matches its copy on disk/swap, saving a slow disk writeback; evicting a dirty page requires writing it to disk first before reusing the frame.",
+    "difficulty": "easy",
+    "tags": [
+      "dirty-bit",
+      "page-replacement",
+      "io",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What is 'Thrashing' in a virtual memory system?",
+    "options": [
+      "A CPU core running at 100% on pure math with zero I/O",
+      "Excessive paging to disk causes CPU utilization to collapse",
+      "Two threads spinning on a lock inside Kernel Space",
+      "Deleting a hard link while a process still holds an open FD"
+    ],
+    "answer": 1,
+    "description": "During thrashing, processes lack enough frames for their active pages, so they constantly fault, wait on disk swap I/O, and get almost zero real work done.",
+    "difficulty": "easy",
+    "tags": [
+      "thrashing",
+      "virtual-memory",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What directly triggers Thrashing across a system?",
+    "options": [
+      "Setting the Round Robin time quantum to 20 ms",
+      "Active Working Sets exceed physical RAM",
+      "Using 4 KB pages for a single small process",
+      "Enabling the TLB hardware cache inside the MMU"
+    ],
+    "answer": 1,
+    "description": "When too many processes run concurrently and their combined active Working Sets don't fit in RAM, every process constantly steals frames from the others.",
+    "difficulty": "easy",
+    "tags": [
+      "thrashing",
+      "working-set",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "What is a process's 'Working Set' W(t, Delta)?",
+    "options": [
+      "The total size of the executable binary file on disk",
+      "Pages actively used in a recent window",
+      "The number of open file descriptors stored in the PCB",
+      "All free frames currently sitting on the OS free list"
+    ],
+    "answer": 1,
+    "description": "A process's Working Set is the subset of its virtual pages it actively uses right now (over recent window Delta); keeping it in RAM prevents thrashing.",
+    "difficulty": "easy",
+    "tags": [
+      "working-set",
+      "locality",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "How does an OS recover when it detects severe Thrashing?",
+    "options": [
+      "By disabling Page Faults and running directly from disk",
+      "By spawning even more processes to keep CPU cores busy",
+      "By suspending/swapping out some processes to free RAM frames",
+      "By switching page replacement from Clock to FIFO"
+    ],
+    "answer": 2,
+    "description": "Reducing the degree of multiprogramming (suspending a few processes or letting the OOM killer act) frees enough frames so the remaining processes' Working Sets fit in RAM.",
+    "difficulty": "medium",
+    "tags": [
+      "thrashing",
+      "recovery",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Why can a single-pass sequential scan of a 50 GB video file hurt a naive LRU cache?",
+    "options": [
+      "Because LRU cannot cache files larger than 4 MB",
+      "Because sequential reads bypass the Page Table",
+      "Because sequential scans cause Belady's Anomaly",
+      "It floods the cache with 1-time pages, evicting hot working data"
+    ],
+    "answer": 3,
+    "description": "Every newly read page looks 'most recently used' to naive LRU, pushing out genuinely hot frequently accessed pages (solved by 2Q, ARC, or MADV_SEQUENTIAL).",
+    "difficulty": "hard",
+    "tags": [
+      "lru",
+      "scan-resistance",
+      "caching",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "A server's disk I/O is 100% saturated, load average is sky-high, yet user CPU usage is only 3%. vmstat shows huge swap-in/swap-out rates. What is happening?",
+    "options": [
+      "A Spinlock deadlock inside a single thread",
+      "CPU-bound jobs starving in MLFQ Q1",
+      "Memory Thrashing\u2014active Working Sets exceed physical RAM",
+      "A Minor Page Fault storm with zero disk I/O"
+    ],
+    "answer": 2,
+    "description": "High swap-in/swap-out rates paired with collapsed CPU utilization is the textbook signature of Thrashing.",
+    "difficulty": "medium",
+    "tags": [
+      "thrashing",
+      "troubleshooting",
+      "scenario",
+      "intermediate"
+    ]
+  },
+  {
+    "question": "Which summary accurately captures Page Replacement and Thrashing?",
+    "options": [
+      "Optimal evicts oldest pages while Working Set measures disk size",
+      "Minor faults read disk; Major faults resolve in RAM without I/O",
+      "FIFO avoids Belady's Anomaly; Thrashing raises CPU utilization",
+      "Page faults load demand pages; Clock approximates LRU; Thrashing"
+    ],
+    "answer": 3,
+    "description": "Demand paging loads pages on fault, Clock approximates LRU cheaply via the Accessed bit (avoiding FIFO's Belady's Anomaly), and Thrashing occurs when Working Sets exceed RAM.",
+    "difficulty": "easy",
+    "tags": [
+      "page-replacement",
+      "thrashing",
+      "summary",
+      "intermediate"
+    ]
+  }
+]
+
+---
+# Advanced #1: Multi-Level Page Tables, Copy-on-Write & mmap
+---
+
+[
+  {
+    "question": "Why is a flat, single-level Page Table completely unusable on 64-bit operating systems?",
+    "options": [
+      "Because 64-bit CPUs cannot store Page Offsets in the TLB",
+      "A flat 48-bit table needs ~512 GB per process",
+      "Because single-level tables cannot hold Dirty or Valid bits",
+      "Because 64-bit OSes forbid processes from using sparse memory"
+    ],
+    "answer": 1,
+    "description": "With 4 KB pages, a 48-bit virtual space has 2^36 pages; at 8 bytes per PTE, one flat table would require 512 GB of RAM per process even if the process only uses 1 MB.",
+    "difficulty": "easy",
+    "tags": [
+      "multi-level-page-table",
+      "virtual-memory",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How does a Multi-Level Page Table (like x86-64's 4-level tree) save massive amounts of RAM?",
+    "options": [
+      "Empty upper entries skip child table allocation",
+      "It compresses PTEs using gzip inside the MMU hardware",
+      "It stores all Page Tables on the SSD instead of physical RAM",
+      "It forces Stack and Heap to share the same virtual page"
+    ],
+    "answer": 0,
+    "description": "Because virtual address spaces are mostly empty (sparse), upper-level directory entries for unused regions stay empty, so lower-level page tables are never allocated.",
+    "difficulty": "easy",
+    "tags": [
+      "multi-level-page-table",
+      "paging",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What is the main performance cost of a 4-level Page Table when a TLB Miss occurs?",
+    "options": [
+      "MMU walks 4 levels in RAM before data",
+      "The CPU disables Hardware Interrupts for 1 millisecond",
+      "The OS must flush all CPU registers to the SSD",
+      "The process transitions from Running to Waiting on every miss"
+    ],
+    "answer": 0,
+    "description": "Each TLB miss requires 4 sequential RAM reads to walk PGD -> PUD -> PMD -> PTE before the 5th RAM read fetches the actual byte\u2014making TLB hits even more critical.",
+    "difficulty": "medium",
+    "tags": [
+      "multi-level-page-table",
+      "tlb-miss",
+      "performance",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How does an Inverted Page Table differ from standard per-process Page Tables?",
+    "options": [
+      "It lives inside User Space so threads can edit their own PTEs",
+      "It eliminates the need for an MMU or TLB in hardware",
+      "It reverses the Page Offset bits inside the virtual address",
+      "One global frame-indexed table scales with RAM"
+    ],
+    "answer": 3,
+    "description": "Instead of one table per process sized by virtual space, an inverted table has one entry per physical RAM frame (storing PID + VPN), keeping table size proportional to physical RAM.",
+    "difficulty": "hard",
+    "tags": [
+      "inverted-page-table",
+      "paging",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How does Copy-on-Write (CoW) optimize the fork() system call?",
+    "options": [
+      "Parent and child share RO frames until write",
+      "It writes the parent's memory to swap before launching the child",
+      "It skips creating a new PCB for the child process",
+      "It copies only the Stack and deletes the parent's Heap"
+    ],
+    "answer": 0,
+    "description": "Instead of eagerly copying gigabytes of RAM, fork() points both Page Tables at the same physical frames marked Read-Only, copying a 4 KB page only when modified.",
+    "difficulty": "easy",
+    "tags": [
+      "copy-on-write",
+      "fork",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Under Copy-on-Write after fork(), what happens the instant the Child process writes to a shared global variable?",
+    "options": [
+      "The Parent process immediately sees the Child's new value",
+      "Write fault copies that 4 KB page as RW",
+      "The Kernel disables CoW and copies the entire 32 GB Heap",
+      "The Child is killed with SIGSEGV for writing to read-only RAM"
+    ],
+    "answer": 1,
+    "description": "The MMU traps on the Read-Only PTE; the Kernel sees it's a valid CoW page, allocates a fresh frame, copies that single 4 KB page, marks it Read-Write, and resumes.",
+    "difficulty": "medium",
+    "tags": [
+      "copy-on-write",
+      "page-fault",
+      "fork",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why is the shell pattern fork() followed immediately by exec() so fast on modern OSes thanks to Copy-on-Write?",
+    "options": [
+      "Because CoW automatically pre-loads the new binary into RAM",
+      "Big Heap pages aren't modified before exec()",
+      "Because exec() runs in User Mode without a trap",
+      "Because fork() reuses the parent's exact same PID"
+    ],
+    "answer": 1,
+    "description": "Copying gigabytes during fork() only to wipe them milliseconds later in exec() would be huge waste; with CoW, almost zero pages are copied before exec().",
+    "difficulty": "easy",
+    "tags": [
+      "copy-on-write",
+      "fork",
+      "exec",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How does Redis leverage Copy-on-Write during BGSAVE (background disk snapshotting)?",
+    "options": [
+      "Child snapshots RAM; only mutated pages copy",
+      "It maps the RDB file using MAP_PRIVATE and never calls fork()",
+      "It disables Virtual Memory so Redis writes directly to raw SSD",
+      "It pauses all client writes for minutes while saving to disk"
+    ],
+    "answer": 0,
+    "description": "The forked child sees a frozen point-in-time snapshot of Redis's memory via CoW while the parent keeps serving clients, copying only pages modified during the save.",
+    "difficulty": "hard",
+    "tags": [
+      "copy-on-write",
+      "redis",
+      "fork",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What does the mmap() system call accomplish?",
+    "options": [
+      "It converts a multi-level page table into a flat array",
+      "It allocates a fixed hardware interrupt vector for a device",
+      "It maps a file or anonymous RAM directly into virtual memory",
+      "It locks all threads of a process onto CPU Core 0"
+    ],
+    "answer": 2,
+    "description": "mmap() creates a virtual memory region (VMA) backed either by a file on disk or anonymous zeroed RAM, letting code access it via normal pointers.",
+    "difficulty": "easy",
+    "tags": [
+      "mmap",
+      "virtual-memory",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why can reading a file via mmap() be faster than repeated read() syscalls?",
+    "options": [
+      "Maps Kernel Page Cache directly, skipping copies",
+      "read() always forces a full disk seek on every 4 KB page",
+      "mmap() reads directly from the SSD without using RAM",
+      "mmap() disables all Page Faults and MMU permission checks"
+    ],
+    "answer": 0,
+    "description": "read() copies bytes from the Kernel Page Cache into a User Space buffer; mmap() maps those exact Page Cache frames into User Space, avoiding the copy and extra syscalls.",
+    "difficulty": "medium",
+    "tags": [
+      "mmap",
+      "page-cache",
+      "zero-copy",
+      "advanced"
+    ]
+  },
+  {
+    "question": "You call mmap() on a 50 GB file, then read only 100 bytes at offset 40 GB. How much of the 50 GB file does the OS load into RAM?",
+    "options": [
+      "Only the touched 4 KB page(s) via lazy demand paging",
+      "0 bytes\u2014mmap() reads directly from the SSD controller cache",
+      "All 50 GB immediately during the mmap() syscall",
+      "40 GB from the start of the file up to the offset"
+    ],
+    "answer": 0,
+    "description": "mmap() only records the virtual address range; physical frames are loaded lazily on demand via Page Faults only for the pages actually accessed.",
+    "difficulty": "easy",
+    "tags": [
+      "mmap",
+      "demand-paging",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What is the difference between MAP_SHARED and MAP_PRIVATE in mmap()?",
+    "options": [
+      "Both flags write changes back to the underlying file on disk",
+      "MAP_SHARED updates file; MAP_PRIVATE uses CoW",
+      "MAP_SHARED is read-only; MAP_PRIVATE allows writing to disk",
+      "MAP_PRIVATE shares writes across processes; MAP_SHARED hides them"
+    ],
+    "answer": 1,
+    "description": "MAP_SHARED updates the shared Page Cache and flushes changes to the file; MAP_PRIVATE triggers Copy-on-Write on writes so changes remain private to that process.",
+    "difficulty": "medium",
+    "tags": [
+      "mmap",
+      "map-shared",
+      "map-private",
+      "copy-on-write",
+      "advanced"
+    ]
+  },
+  {
+    "question": "200 separate processes on Linux all link against libc.so. How does mmap() prevent 200 duplicate copies of libc's code from wasting RAM?",
+    "options": [
+      "By running libc.so inside a single shared Kernel thread",
+      "All 200 Page Tables map the same physical Text frames",
+      "By swapping 199 copies of libc.so to the SSD",
+      "By compressing libc.so inside each process's Stack"
+    ],
+    "answer": 1,
+    "description": "Shared libraries are mmap'd read-only into each process's virtual space, all pointing to the exact same physical RAM frames.",
+    "difficulty": "medium",
+    "tags": [
+      "mmap",
+      "shared-libraries",
+      "virtual-memory",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What security defense does ASLR (Address Space Layout Randomization) provide?",
+    "options": [
+      "It disables Copy-on-Write for all shared libraries",
+      "It encrypts every 4 KB RAM frame with AES-GCM in the MMU",
+      "Randomizes Stack/Heap/lib bases against exploits",
+      "It blocks User Mode processes from calling fork() or exec()"
+    ],
+    "answer": 2,
+    "description": "By randomizing virtual addresses at process launch, ASLR makes it much harder for memory-corruption exploits to predict where shellcode or libc functions live.",
+    "difficulty": "medium",
+    "tags": [
+      "aslr",
+      "security",
+      "virtual-memory",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What is a 'Guard Page' placed right below a thread's Stack in virtual memory?",
+    "options": [
+      "An unmapped/no-access page that traps Stack Overflow immediately",
+      "A Huge Page reserved for the Kernel's Page Table",
+      "A shared page used for fast IPC between sibling threads",
+      "A 4 KB page storing a backup copy of the thread's CPU registers"
+    ],
+    "answer": 0,
+    "description": "Marking a guard page with no R/W/X permissions ensures an overflowing Stack hits an immediate trap (SIGSEGV) instead of silently overwriting an adjacent thread's Stack or Heap.",
+    "difficulty": "medium",
+    "tags": [
+      "guard-page",
+      "stack-overflow",
+      "virtual-memory",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What does the madvise() system call (e.g., MADV_SEQUENTIAL or MADV_DONTNEED) allow an application to do?",
+    "options": [
+      "Disable the TLB cache for the current process",
+      "Bypass MMU page permission checks for faster writes",
+      "Give the Kernel hints on access patterns for smarter paging",
+      "Directly allocate a specific physical RAM frame number"
+    ],
+    "answer": 2,
+    "description": "madvise() lets databases and runtimes advise the Kernel\u2014such as requesting aggressive read-ahead for sequential scans or freeing unneeded anonymous pages.",
+    "difficulty": "hard",
+    "tags": [
+      "madvise",
+      "mmap",
+      "performance",
+      "advanced"
+    ]
+  },
+  {
+    "question": "A 32 GB Python ML process calls fork() and the child immediately calls exec('echo hi'). Without Copy-on-Write, what would happen?",
+    "options": [
+      "The OS would try to copy 32 GB upfront, risking OOM failure",
+      "The child would share the 32 GB read-only automatically",
+      "The parent process would lose its 32 GB Heap",
+      "exec() would fail unless MAP_SHARED was passed to fork()"
+    ],
+    "answer": 0,
+    "description": "Eagerly copying 32 GB during fork() just to discard it milliseconds later in exec() wastes huge time and memory (often failing commit/OOM checks).",
+    "difficulty": "easy",
+    "tags": [
+      "copy-on-write",
+      "fork",
+      "exec",
+      "scenario",
+      "advanced"
+    ]
+  },
+  {
+    "question": "A process maps a 10 GB file with mmap(..., MAP_PRIVATE), modifies 1 MB of data in memory, and exits. How much of the 10 GB file on disk changed?",
+    "options": [
+      "1 MB was written back to the file on exit",
+      "0 bytes\u2014MAP_PRIVATE keeps writes private via CoW",
+      "The file was truncated to 1 MB",
+      "All 10 GB were rewritten on disk"
+    ],
+    "answer": 1,
+    "description": "MAP_PRIVATE creates private Copy-on-Write pages on modification and never writes changes back to the underlying file.",
+    "difficulty": "medium",
+    "tags": [
+      "mmap",
+      "map-private",
+      "scenario",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Process A maps data.bin with MAP_SHARED while Process B reads data.bin via standard read(). When Process A writes a byte to its mmap pointer, why does Process B see it?",
+    "options": [
+      "Because both access the same underlying Kernel Page Cache",
+      "Because mmap() always flushes to SSD synchronously on every store",
+      "Because Process B automatically receives a SIGPIPE signal",
+      "Because MAP_SHARED disables User Space virtual memory"
+    ],
+    "answer": 0,
+    "description": "Both MAP_SHARED mmap() and standard read()/write() syscalls operate on the unified Kernel Page Cache in RAM, keeping them coherent.",
+    "difficulty": "hard",
+    "tags": [
+      "mmap",
+      "page-cache",
+      "map-shared",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Which summary accurately captures Multi-Level Page Tables, Copy-on-Write, and mmap()?",
+    "options": [
+      "Flat tables save RAM; CoW copies upfront; MAP_PRIVATE writes to disk",
+      "Inverted tables grow with virtual space; Guard Pages prevent thrashing",
+      "ASLR speeds up TLB walks; mmap() loads the entire file upfront",
+      "Sparse multi-level tables save RAM; CoW defers copies; mmap maps cache"
+    ],
+    "answer": 3,
+    "description": "Multi-level page tables avoid allocating tables for sparse unmapped regions, CoW makes fork() fast by deferring copies until writes, and mmap() maps files/Page Cache directly into virtual memory.",
+    "difficulty": "easy",
+    "tags": [
+      "multi-level-page-table",
+      "copy-on-write",
+      "mmap",
+      "summary",
+      "advanced"
+    ]
+  }
+]
+
+---
+# Advanced #2: Kernel Locks & Lock-Free Concurrency (Spinlocks, Priority Inversion, Futex, RCU)
+---
+
+[
+  {
+    "question": "When is a Spinlock faster and more appropriate than a blocking Mutex?",
+    "options": [
+      "When running on a single-core CPU with no preemption",
+      "When threads hold the lock during slow disk or network I/O",
+      "Hold time is shorter than two context switches",
+      "When a User Space app wants to conserve laptop battery"
+    ],
+    "answer": 2,
+    "description": "Sleeping and waking a thread costs two context switches (microseconds). If a kernel critical section takes only ~50 ns on another core, spinning avoids that overhead.",
+    "difficulty": "easy",
+    "tags": [
+      "spinlock",
+      "mutex",
+      "performance",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why can a Linux Kernel Interrupt Handler (ISR) NEVER acquire a sleeping Mutex?",
+    "options": [
+      "Because Mutexes disable the CPU Timer Interrupt forever",
+      "Because ISRs run in User Mode with no Kernel privileges",
+      "ISRs have no PCB context to sleep on",
+      "Because Mutexes only work with User Space virtual addresses"
+    ],
+    "answer": 2,
+    "description": "An ISR borrows whatever thread was interrupted and cannot be put to sleep in a wait queue; ISRs must use spinlocks (e.g., spin_lock_irqsave).",
+    "difficulty": "hard",
+    "tags": [
+      "spinlock",
+      "interrupts",
+      "kernel",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why are Spinlocks usually a poor choice in User Space applications?",
+    "options": [
+      "Because User Space CPUs cannot execute atomic CAS instructions",
+      "Because Spinlocks always trigger a Page Fault on acquire",
+      "Because Spinlocks cannot protect Heap-allocated data",
+      "Preempted holders leave waiters burning CPU"
+    ],
+    "answer": 3,
+    "description": "If the OS scheduler preempts a User Space thread while it holds a spinlock, every waiting thread burns 100% CPU for an entire time quantum doing nothing.",
+    "difficulty": "medium",
+    "tags": [
+      "spinlock",
+      "user-space",
+      "preemption",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What happens in 'Priority Inversion'?",
+    "options": [
+      "High thread stalls behind medium preempting low",
+      "A high-priority thread runs ahead of all low-priority threads",
+      "Two equal-priority threads deadlock on two separate Mutexes",
+      "Aging raises a low-priority thread above a medium thread"
+    ],
+    "answer": 0,
+    "description": "High-priority H waits for a lock held by Low-priority L; Medium-priority M (which doesn't need the lock) keeps preempting L, indirectly starving H!",
+    "difficulty": "medium",
+    "tags": [
+      "priority-inversion",
+      "scheduling",
+      "locks",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How does Priority Inheritance fix Priority Inversion?",
+    "options": [
+      "Temporarily boosts L to H's priority",
+      "It replaces all Mutexes with non-blocking Spinlocks",
+      "It lowers H's priority down to L's priority permanently",
+      "It kills the Medium-priority thread immediately on preemption"
+    ],
+    "answer": 0,
+    "description": "While Low-priority L holds a Mutex that High-priority H is waiting on, L inherits H's priority so Medium-priority M cannot preempt L; once L unlocks, it drops back.",
+    "difficulty": "easy",
+    "tags": [
+      "priority-inheritance",
+      "priority-inversion",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How does the Priority Ceiling Protocol prevent Priority Inversion (and Deadlock) compared to Priority Inheritance?",
+    "options": [
+      "It moves all locked threads into Kernel Interrupt mode",
+      "It waits until H blocks before boosting L's priority",
+      "It disables all scheduling priorities while any lock exists",
+      "Boosts lock holder to the lock's ceiling"
+    ],
+    "answer": 3,
+    "description": "Each lock has a pre-assigned ceiling equal to the highest-priority thread that may ever use it; acquiring it immediately raises the holder to that ceiling.",
+    "difficulty": "hard",
+    "tags": [
+      "priority-ceiling",
+      "priority-inversion",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How does a Linux Futex (Fast Userspace Mutex) avoid Kernel syscall overhead in the common uncontended case?",
+    "options": [
+      "It spins forever in User Space without ever calling the Kernel",
+      "It uses Shared Memory pipes instead of atomic instructions",
+      "Uncontended ops stay in User Space via atomics",
+      "It runs the entire Kernel scheduler inside User Space"
+    ],
+    "answer": 2,
+    "description": "A futex checks/sets an integer with a single User Space atomic CAS (0 syscalls when free). Only when a thread actually collides does it invoke sys_futex to sleep.",
+    "difficulty": "medium",
+    "tags": [
+      "futex",
+      "mutex",
+      "linux",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why are modern pthread_mutex locks on Linux (built on Futex) dramatically faster than legacy OS-only semaphores under low contention?",
+    "options": [
+      "Because Futex skips atomic instructions completely",
+      "Because Futex pins every thread to Core 0",
+      "Uncontended locks avoid User/Kernel mode switches",
+      "Because legacy semaphores always write to the SSD"
+    ],
+    "answer": 2,
+    "description": "Legacy kernel locks paid a full syscall mode switch on every lock() and unlock() even when nobody else wanted the lock; futex keeps the fast path 100% in User Space.",
+    "difficulty": "easy",
+    "tags": [
+      "futex",
+      "performance",
+      "syscall",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What is 'False Sharing' in multi-core lock-free or concurrent code?",
+    "options": [
+      "Two threads accidentally locking two different Mutexes",
+      "Cores edit different vars in one 64B line",
+      "Sharing a single Stack pointer across two processes",
+      "A Reader seeing a stale pointer after an RCU Grace Period"
+    ],
+    "answer": 1,
+    "description": "CPU caches cohere at 64-byte cache-line granularity. Even if Core 0 writes var_A and Core 1 writes var_B, if both sit in the same 64B line, cores ping-pong invalidations.",
+    "difficulty": "hard",
+    "tags": [
+      "false-sharing",
+      "cache-coherency",
+      "multi-core",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How does an MCS Spinlock improve scalability on 64-core servers compared to a simple Test-and-Set spinlock?",
+    "options": [
+      "It disables L1/L2 caches on all 64 cores",
+      "It allows 64 threads inside the Critical Section at once",
+      "It puts waiting threads to sleep on disk",
+      "Each waiter spins on its own local node"
+    ],
+    "answer": 3,
+    "description": "In a naive spinlock, 63 waiting cores hammer the same cache line on every release (thundering herd). MCS forms a queue where each core spins quietly on its own cache line.",
+    "difficulty": "hard",
+    "tags": [
+      "mcs-lock",
+      "spinlock",
+      "scalability",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What is RCU (Read-Copy-Update) in the Linux Kernel primarily optimized for?",
+    "options": [
+      "Synchronizing two processes over a TCP socket",
+      "Read-heavy data with zero-lock Readers",
+      "Write-heavy workloads with 99% mutations and 1% reads",
+      "Replacing Page Tables on 32-bit embedded CPUs"
+    ],
+    "answer": 1,
+    "description": "RCU lets Readers traverse shared structures (like routing tables or VFS caches) with zero locks and zero atomic writes, ideal when reads vastly outnumber writes.",
+    "difficulty": "easy",
+    "tags": [
+      "rcu",
+      "lock-free",
+      "linux",
+      "advanced"
+    ]
+  },
+  {
+    "question": "In what exact order does an RCU Writer update a shared node while Readers are actively reading?",
+    "options": [
+      "Swap pointer -> free old immediately -> copy node",
+      "Copy & update -> swap pointer -> wait Grace Period -> free old",
+      "Delete old node -> wait Grace Period -> write new node",
+      "Lock all Readers -> mutate in place -> unlock all Readers"
+    ],
+    "answer": 1,
+    "description": "The Writer leaves the old node intact for active Readers, prepares a modified Copy, atomically swings the pointer for new Readers, waits a Grace Period, then frees the old node.",
+    "difficulty": "medium",
+    "tags": [
+      "rcu",
+      "grace-period",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What does an RCU 'Grace Period' (e.g., synchronize_rcu()) guarantee before the Writer frees the old data?",
+    "options": [
+      "Pre-existing Readers exited their read sections",
+      "That no new Readers will ever arrive in the future",
+      "That the old data has been written back to the SSD",
+      "That all CPU cores have flushed their TLBs"
+    ],
+    "answer": 0,
+    "description": "Once every CPU passes through a quiescent state (e.g., context switch) after the pointer swap, no pre-existing Reader can still hold a reference to the old node.",
+    "difficulty": "medium",
+    "tags": [
+      "rcu",
+      "grace-period",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why are RCU Readers forbidden from sleeping (calling blocking syscalls) inside an RCU read-side critical section in classic Linux RCU?",
+    "options": [
+      "Because blocking would trigger Belady's Anomaly",
+      "Because RCU Readers hold a global sleeping Mutex",
+      "Because RCU Readers run in User Mode without a Stack",
+      "Sleeping inside a read section would stall the Grace Period"
+    ],
+    "answer": 3,
+    "description": "Classic RCU detects Grace Period completion via context switches/quiescent states; a sleeping reader wouldn't cleanly mark exit and could stall memory reclamation.",
+    "difficulty": "hard",
+    "tags": [
+      "rcu",
+      "grace-period",
+      "kernel",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What distinguishes a Lock-Free algorithm from a Wait-Free algorithm?",
+    "options": [
+      "Wait-Free allows one thread to starve forever; Lock-Free does not",
+      "Lock-Free guarantees system progress; Wait-Free guarantees every thread",
+      "Both terms mean the exact same progress guarantee",
+      "Lock-Free uses Mutexes; Wait-Free uses Spinlocks"
+    ],
+    "answer": 1,
+    "description": "Lock-Free guarantees at least one thread finishes in finite steps (no system deadlock, though 1 thread could retry); Wait-Free is stronger\u2014every thread finishes in bounded steps.",
+    "difficulty": "hard",
+    "tags": [
+      "lock-free",
+      "wait-free",
+      "progress",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How does a Seqlock (Sequence Lock) work in kernel synchronization?",
+    "options": [
+      "It orders all threads strictly by their numeric PID",
+      "Writers bump an odd/even sequence; Readers retry if changed",
+      "Readers lock a Mutex while Writers spin on an atomic flag",
+      "It copies the entire Heap on every single read"
+    ],
+    "answer": 1,
+    "description": "A Writer increments seq (making it odd while writing, even when done). Readers read seq before and after reading data; if odd or changed, they simply retry.",
+    "difficulty": "hard",
+    "tags": [
+      "seqlock",
+      "kernel",
+      "synchronization",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why does a naive single-core Spinlock deadlock if Thread A acquires it and then a Hardware Interrupt on that SAME core tries to acquire the same Spinlock?",
+    "options": [
+      "Because Thread A automatically releases all locks on interrupts",
+      "Because Hardware Interrupts cannot execute CAS instructions",
+      "Because spinlocks only work on 64-bit virtual addresses",
+      "The ISR spins forever preempting A, so A can never unlock"
+    ],
+    "answer": 3,
+    "description": "The ISR interrupted Thread A on the same core and will not return until it gets the spinlock\u2014which A holds! That's why kernel code uses spin_lock_irqsave() to mask local interrupts.",
+    "difficulty": "hard",
+    "tags": [
+      "spinlock",
+      "interrupts",
+      "deadlock",
+      "scenario",
+      "advanced"
+    ]
+  },
+  {
+    "question": "On a 64-core server, 64 threads increment one shared global counter via atomic CAS in a tight loop. Throughput actually DROPS as cores increase. Why?",
+    "options": [
+      "Severe cache-line bouncing invalidates that 64B line across cores",
+      "CAS puts 63 cores to sleep in Kernel Space",
+      "The CPU runs out of Virtual Memory pages",
+      "Timer Interrupts stop firing on 64-core CPUs"
+    ],
+    "answer": 0,
+    "description": "Every atomic write invalidates the shared cache line in the other 63 cores' L1/L2 caches, turning memory bus coherency traffic into a massive bottleneck (fixed by per-core counters).",
+    "difficulty": "medium",
+    "tags": [
+      "atomics",
+      "cache-coherency",
+      "scalability",
+      "scenario",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why was the Mars Pathfinder spacecraft famously resetting itself in 1997, and how was it fixed?",
+    "options": [
+      "Belady's Anomaly in FIFO paging; fixed with Clock",
+      "A Stack Overflow in User Mode; fixed with a Guard Page",
+      "A PMTUD Black Hole; fixed with TCP MSS Clamping",
+      "Priority Inversion on a shared bus mutex; fixed via Priority Inheritance"
+    ],
+    "answer": 3,
+    "description": "A low-priority meteorological task holding a shared bus mutex was preempted by medium-priority tasks, starving the high-priority bus manager until the watchdog rebooted it. Enabling Priority Inheritance fixed it.",
+    "difficulty": "medium",
+    "tags": [
+      "priority-inversion",
+      "priority-inheritance",
+      "real-world",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Which summary accurately captures Kernel Locks and Lock-Free Concurrency?",
+    "options": [
+      "False Sharing speeds up multi-core atomic counters",
+      "ISRs use sleeping Mutexes; Futex always traps into Kernel",
+      "Priority Inheritance causes Priority Inversion; RCU blocks Readers",
+      "Spinlocks suit brief kernel/ISR locks; Futex fast-paths userspace; RCU scales reads"
+    ],
+    "answer": 3,
+    "description": "Spinlocks (with irqsave for ISRs) handle ultra-short kernel holds, Priority Inheritance prevents inversion, Futex keeps uncontended locks in User Space, and RCU gives lock-free read scaling.",
+    "difficulty": "easy",
+    "tags": [
+      "spinlock",
+      "futex",
+      "rcu",
+      "priority-inversion",
+      "summary",
+      "advanced"
+    ]
+  }
+]
+
+---
+# Advanced #3: Linux CFS & Real-Time Scheduling (vruntime, RB-Tree, cgroups)
+---
+
+[
+  {
+    "question": "What core scheduling principle drives Linux's CFS (Completely Fair Scheduler)?",
+    "options": [
+      "Give every runnable task a fair weighted share of CPU time",
+      "Assign fixed 10 ms time slices strictly in FIFO order",
+      "Prioritize tasks solely by lowest Process ID (PID)",
+      "Always run the shortest predicted CPU burst first like SJF"
+    ],
+    "answer": 0,
+    "description": "CFS approximates an ideal multitasking CPU where all N runnable tasks receive equal (or weight-adjusted) CPU progress over time.",
+    "difficulty": "easy",
+    "tags": [
+      "cfs",
+      "linux",
+      "scheduling",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What does 'vruntime' (Virtual Runtime) track for each task in Linux CFS?",
+    "options": [
+      "Time spent waiting in the Blocked I/O queue",
+      "CPU time consumed, inversely weighted by the task's priority",
+      "Total bytes read from the SSD Page Cache",
+      "Total wall-clock time since the process was created by fork()"
+    ],
+    "answer": 1,
+    "description": "vruntime advances as a task executes on the CPU, scaled by its weight: higher-priority tasks accumulate vruntime slower, while lower-priority tasks accumulate it faster.",
+    "difficulty": "easy",
+    "tags": [
+      "cfs",
+      "vruntime",
+      "advanced"
+    ]
+  },
+  {
+    "question": "When CFS selects the next runnable task to execute on a CPU core, which task does it always pick?",
+    "options": [
+      "The task that arrived most recently",
+      "The runnable task with the smallest vruntime",
+      "The task with the largest vruntime",
+      "The task with the lowest nice value regardless of CPU usage"
+    ],
+    "answer": 1,
+    "description": "Smallest vruntime means the task has received the least weighted CPU time so far and has fallen furthest behind\u2014so CFS runs it next.",
+    "difficulty": "easy",
+    "tags": [
+      "cfs",
+      "vruntime",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How do I/O-bound interactive tasks naturally get fast response in CFS without needing MLFQ's multi-queue demotion rules?",
+    "options": [
+      "Paused vruntime on sleep puts them behind CPU hogs",
+      "CFS hardcodes a list of GUI applications at boot",
+      "I/O-bound tasks bypass the Red-Black Tree completely",
+      "CFS promotes every task that calls read() to SCHED_FIFO"
+    ],
+    "answer": 0,
+    "description": "While an interactive editor sleeps waiting for keystrokes, its vruntime freezes while CPU hogs keep advancing theirs\u2014so on wakeup its lower vruntime lets it preempt immediately.",
+    "difficulty": "medium",
+    "tags": [
+      "cfs",
+      "vruntime",
+      "io-bound",
+      "advanced"
+    ]
+  },
+  {
+    "question": "In Linux, nice values range from -20 (highest priority) to +19 (lowest). How does a negative nice value (e.g., nice = -5) give a task more CPU time in CFS?",
+    "options": [
+      "Its higher weight makes vruntime tick slower per real ms",
+      "It doubles the hardware Timer Interrupt frequency for that task",
+      "It sets the task's vruntime permanently to zero",
+      "It prevents the task from ever being preempted by any other job"
+    ],
+    "answer": 0,
+    "description": "Because nice = -5 has ~3x the weight of nice = 0, its vruntime grows ~3x slower per millisecond of real execution\u2014so it stays leftmost in the tree longer.",
+    "difficulty": "medium",
+    "tags": [
+      "cfs",
+      "nice",
+      "vruntime",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why does Linux CFS store runnable tasks in a Red-Black Tree (self-balancing BST) keyed by vruntime?",
+    "options": [
+      "To sort tasks alphabetically by executable filename",
+      "O(log N) updates with O(1) leftmost lookup",
+      "Because Red-Black Trees eliminate all Context Switches",
+      "To compress task PCBs in physical RAM"
+    ],
+    "answer": 1,
+    "description": "CFS caches a pointer to the leftmost node (smallest vruntime) for O(1) next-task selection, while insertions/removals take O(log N) even with thousands of tasks.",
+    "difficulty": "medium",
+    "tags": [
+      "cfs",
+      "red-black-tree",
+      "data-structures",
+      "advanced"
+    ]
+  },
+  {
+    "question": "If a task sleeps on disk I/O for 10 minutes and then wakes up, why doesn't its stale small vruntime let it monopolize the CPU for the next 10 minutes?",
+    "options": [
+      "CFS resets all tasks' vruntime to 0 every second",
+      "Sleeping tasks are permanently demoted to nice +19",
+      "The Timer Interrupt kills tasks that sleep over 1 minute",
+      "Clamps waking tasks near min_vruntime"
+    ],
+    "answer": 3,
+    "description": "CFS clamps a waking or newly forked task's vruntime near min_vruntime (allowing only a small wakeup credit), preventing old sleepers from starving active tasks.",
+    "difficulty": "hard",
+    "tags": [
+      "cfs",
+      "min-vruntime",
+      "starvation",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How does CFS avoid excessive context-switching overhead when 1,000 runnable tasks are queued on one core?",
+    "options": [
+      "It runs only 10 tasks per hour",
+      "Clamps slices at min_granularity",
+      "It drops the bottom 900 tasks into swap space",
+      "It switches to non-preemptive FCFS above 100 tasks"
+    ],
+    "answer": 1,
+    "description": "Normally CFS divides target latency by N tasks, but if N is huge it enforces a floor (min_granularity, e.g., 0.75 ms) so slices never shrink to microsecond thrashing.",
+    "difficulty": "hard",
+    "tags": [
+      "cfs",
+      "min-granularity",
+      "context-switch",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What improvement did Linux 6.6's EEVDF (Earliest Eligible Virtual Deadline First) introduce over classic CFS?",
+    "options": [
+      "Virtual deadlines let short-slice tasks run early",
+      "Replacing virtual runtime with static FCFS queues",
+      "Eliminating Real-Time scheduling classes completely",
+      "Removing Red-Black Trees in favor of linear linked lists"
+    ],
+    "answer": 0,
+    "description": "EEVDF tracks eligibility and virtual deadlines: tasks requesting smaller time slices get earlier virtual deadlines for tighter latency without needing ad-hoc CFS wakeup heuristics.",
+    "difficulty": "hard",
+    "tags": [
+      "eevdf",
+      "cfs",
+      "linux",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How do Linux Real-Time classes (SCHED_FIFO / SCHED_RR) interact with normal CFS tasks (SCHED_OTHER)?",
+    "options": [
+      "Real-Time tasks only run when all CFS tasks are sleeping",
+      "CFS tasks can preempt Real-Time tasks using nice -20",
+      "CFS tasks and Real-Time tasks share the same Red-Black Tree",
+      "Real-Time tasks (prio 1-99) always preempt normal CFS tasks"
+    ],
+    "answer": 3,
+    "description": "Real-Time tasks sit in strictly higher priority classes than SCHED_OTHER; as long as any RT task is runnable, no normal CFS task runs on that core.",
+    "difficulty": "easy",
+    "tags": [
+      "real-time",
+      "sched-fifo",
+      "cfs",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What is the key difference between Linux's SCHED_FIFO and SCHED_RR real-time policies?",
+    "options": [
+      "SCHED_FIFO only runs on Core 0",
+      "SCHED_RR is non-preemptive; SCHED_FIFO uses time quanta",
+      "SCHED_FIFO uses vruntime; SCHED_RR uses MLFQ",
+      "FIFO runs to block/yield; RR rotates peers"
+    ],
+    "answer": 3,
+    "description": "Both preempt lower priorities, but among equal-priority RT tasks, SCHED_FIFO runs one until it yields/blocks, whereas SCHED_RR gives each a fixed time slice.",
+    "difficulty": "medium",
+    "tags": [
+      "sched-fifo",
+      "sched-rr",
+      "real-time",
+      "advanced"
+    ]
+  },
+  {
+    "question": "A buggy SCHED_FIFO real-time thread enters an infinite `while (1)` loop. What prevents it from locking up SSH and all normal CFS system processes forever?",
+    "options": [
+      "RT throttling reserves ~5% CPU for CFS",
+      "SCHED_FIFO threads automatically demote to nice +19",
+      "CFS Aging raises SSH's priority above SCHED_FIFO",
+      "The MMU automatically kills any loop running over 10 ms"
+    ],
+    "answer": 0,
+    "description": "By default Linux caps real-time tasks at 950 ms out of every 1,000 ms (95%), leaving 5% CPU headroom so admins can still SSH in and kill runaway RT tasks.",
+    "difficulty": "hard",
+    "tags": [
+      "sched-fifo",
+      "rt-throttling",
+      "troubleshooting",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How does Hard Real-Time scheduling differ from Soft Real-Time scheduling?",
+    "options": [
+      "Hard misses mean catastrophic failure; Soft misses degrade quality",
+      "Hard Real-Time runs faster on SSDs; Soft Real-Time runs in RAM",
+      "Both treat missed deadlines as normal best-effort behavior",
+      "Soft Real-Time forbids preemption; Hard Real-Time uses Round Robin"
+    ],
+    "answer": 0,
+    "description": "In Hard Real-Time (airbags, pacemakers, flight control), a late result is a total failure; in Soft Real-Time (live audio/video), rare missed deadlines just cause a glitch.",
+    "difficulty": "easy",
+    "tags": [
+      "real-time",
+      "hard-real-time",
+      "soft-real-time",
+      "advanced"
+    ]
+  },
+  {
+    "question": "In Linux cgroups (used by Docker and Kubernetes), what is the difference between `cpu.weight` (shares) and `cpu.max` (quota)?",
+    "options": [
+      "Both impose strict hard ceilings that waste idle CPU cores",
+      "cpu.max only limits RAM usage; cpu.weight limits disk I/O",
+      "cpu.weight shares contention; cpu.max sets cap",
+      "cpu.weight caps max CPU even when idle; cpu.max only applies under contention"
+    ],
+    "answer": 2,
+    "description": "cpu.weight (proportional) lets a container burst to 100% if the host is idle, whereas cpu.max (CFS bandwidth quota) strictly throttles it even when cores are free.",
+    "difficulty": "medium",
+    "tags": [
+      "cgroups",
+      "containers",
+      "cpu-quota",
+      "advanced"
+    ]
+  },
+  {
+    "question": "A 16-thread JVM runs in a Kubernetes pod with `cpu.max` = 1 core (100 ms quota per 100 ms period). Why can it suffer severe 90+ ms latency stalls?",
+    "options": [
+      "Because 16 threads cannot share one Page Table",
+      "Because cgroups convert all threads to non-preemptive FCFS",
+      "Because Kubernetes disables the TLB on throttled containers",
+      "16 threads burn 100 ms in 6.25 ms, then stall"
+    ],
+    "answer": 3,
+    "description": "CFS quota tracks total CPU time across *all* threads in the cgroup: 16 active threads consume 100 ms of CPU in just 6.25 ms of wall time, getting frozen until the next 100 ms period!",
+    "difficulty": "hard",
+    "tags": [
+      "cgroups",
+      "cfs-throttling",
+      "kubernetes",
+      "scenario",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why does Linux CFS give each CPU core its own per-CPU runqueue (Red-Black Tree) instead of one shared global runqueue?",
+    "options": [
+      "To disable load balancing across multi-socket servers",
+      "To avoid global lock contention and keep caches core-local",
+      "Because 64-bit kernels can only store 16 tasks per Red-Black Tree",
+      "Because threads cannot migrate between CPU cores"
+    ],
+    "answer": 1,
+    "description": "A single global runqueue lock would bottleneck 64+ cores horribly. Per-core runqueues scale cleanly and keep cache locality, with periodic load balancing across cores.",
+    "difficulty": "medium",
+    "tags": [
+      "cfs",
+      "multi-core",
+      "runqueue",
+      "scalability",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What problem does CFS Group Scheduling (autogroup / cgroup fairness) solve?",
+    "options": [
+      "It eliminates the need for Page Faults during fork()",
+      "Stops 100-thread users starving 1-thread users",
+      "It guarantees every process gets exact hard real-time deadlines",
+      "It merges all threads into one shared Stack segment"
+    ],
+    "answer": 1,
+    "description": "Without group scheduling, spawning 100 compile threads would steal 100/101 of the CPU from another user's 1-thread task. Group scheduling divides CPU fairly by group/session first.",
+    "difficulty": "medium",
+    "tags": [
+      "cfs",
+      "group-scheduling",
+      "cgroups",
+      "fairness",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Two CPU-bound tasks run on 1 core: Task A has nice = 0 (weight 1024) and Task B has nice = -5 (weight 3121). Roughly what share of the CPU does Task B get?",
+    "options": [
+      "~75% of the CPU (about 3x Task A's share)",
+      "100% of the CPU\u2014Task A starves completely",
+      "50% of the CPU\u2014nice values only affect I/O",
+      "25% of the CPU"
+    ],
+    "answer": 0,
+    "description": "CPU share is proportional to weight: 3121 / (1024 + 3121) \u2248 75.3%. Each nice step changes CPU share by roughly ~10% (weight factor ~1.25).",
+    "difficulty": "medium",
+    "tags": [
+      "cfs",
+      "nice",
+      "calculation",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why is calling sched_yield() in a CFS spin-wait loop generally discouraged in modern Linux?",
+    "options": [
+      "Yielding won't help if vruntime stays smallest",
+      "Because sched_yield() triggers a full TLB flush on all cores",
+      "Because sched_yield() kills the calling thread with SIGKILL",
+      "Because sched_yield() converts the thread to SCHED_FIFO"
+    ],
+    "answer": 0,
+    "description": "In CFS, if the yielding task's vruntime is still smallest (or it's the only task on that core), it may immediately be picked again\u2014proper blocking via Futex/CondVar is far better.",
+    "difficulty": "hard",
+    "tags": [
+      "cfs",
+      "sched-yield",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Which summary accurately captures Linux CFS, Real-Time, and cgroups?",
+    "options": [
+      "SCHED_RR ignores priority; cpu.max only applies under contention",
+      "CFS uses vruntime RB-Tree; RT preempts; cgroups cap",
+      "CFS picks largest vruntime; RT tasks yield to nice -20; cpu.weight is a hard cap",
+      "EEVDF removes virtual time in favor of single-core FCFS"
+    ],
+    "answer": 1,
+    "description": "CFS uses per-core RB-Trees keyed by weighted vruntime, Real-Time (SCHED_FIFO/RR) strictly preempts CFS (with RT throttling), and cgroups enforce cpu.weight and cpu.max.",
+    "difficulty": "easy",
+    "tags": [
+      "cfs",
+      "real-time",
+      "cgroups",
+      "summary",
+      "advanced"
+    ]
+  }
+]
+
+---
+# Advanced #4: File System Internals & Crash Consistency (Inodes, Journaling/WAL, SSDs)
+---
+
+[
+  {
+    "question": "What does the Superblock store in a classic Unix-style file system?",
+    "options": [
+      "The actual file data bytes for recently opened files",
+      "Per-process open file descriptors and Seek offsets",
+      "The list of human-readable filenames inside the root directory",
+      "Global FS metadata (magic, sizes, counts)"
+    ],
+    "answer": 3,
+    "description": "The Superblock describes the file system's overall geometry and health (block size, total blocks, inode counts, magic signature) and is replicated across backup blocks.",
+    "difficulty": "easy",
+    "tags": [
+      "superblock",
+      "file-systems",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How do classic Inodes locate data blocks for both tiny 1 KB files and multi-gigabyte files without bloating every inode?",
+    "options": [
+      "Direct pointers plus indirect pointer trees",
+      "By forcing every file to occupy one contiguous disk region",
+      "By storing a full hash table inside every directory entry",
+      "By keeping all block lists inside the CPU TLB"
+    ],
+    "answer": 0,
+    "description": "Direct pointers give O(1) access for small files, while single/double/triple indirect pointers expand on demand for huge files.",
+    "difficulty": "medium",
+    "tags": [
+      "inode",
+      "indirect-blocks",
+      "file-systems",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How do modern file systems like ext4 and XFS use 'Extents' to improve on classic 4 KB block pointer lists?",
+    "options": [
+      "Store (start_block, length) extent ranges",
+      "By doubling the page offset inside the MMU",
+      "By compressing every 4 KB block with zlib before writing",
+      "By removing the Superblock and storing metadata in RAM only"
+    ],
+    "answer": 0,
+    "description": "One extent descriptor can represent thousands of contiguous 4 KB blocks (e.g., 128 MB) in a few bytes, shrinking metadata and speeding up large-file I/O.",
+    "difficulty": "medium",
+    "tags": [
+      "extents",
+      "ext4",
+      "xfs",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Appending a new block requires updating Inode, Data Bitmap, and Data Block. If power fails AFTER updating Inode + Bitmap but BEFORE writing the Data Block, what happens?",
+    "options": [
+      "The file disappears completely from the directory tree",
+      "File points to stale/garbage disk data",
+      "The SSD controller reconstructs the missing data block",
+      "The file system automatically rolls back to the previous version"
+    ],
+    "answer": 1,
+    "description": "Without crash-consistency ordering, the inode legally points to a newly allocated block that still contains leftover bytes from some previously deleted file\u2014a data/security hazard.",
+    "difficulty": "medium",
+    "tags": [
+      "crash-consistency",
+      "file-systems",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why is relying solely on full fsck scans after a power outage impractical on multi-terabyte file systems?",
+    "options": [
+      "Scanning millions of inodes takes hours",
+      "fsck cannot read Superblocks larger than 4 GB",
+      "fsck only works on read-only optical media",
+      "fsck deletes all hard links whenever it runs"
+    ],
+    "answer": 0,
+    "description": "A full fsck must walk the entire disk metadata graph to reconcile inconsistencies\u2014taking hours on multi-TB arrays.",
+    "difficulty": "easy",
+    "tags": [
+      "fsck",
+      "crash-consistency",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How does Write-Ahead Logging (Journaling) guarantee fast Crash Consistency in ext4/NTFS/XFS?",
+    "options": [
+      "It disables caching in the OS Page Cache completely",
+      "It buffers all writes in RAM for 24 hours before touching disk",
+      "Logs changes + Commit before final writes",
+      "It writes every file twice to two separate physical SSDs"
+    ],
+    "answer": 2,
+    "description": "Writing a sequential journal transaction + Commit block first lets recovery either replay committed entries in seconds or ignore uncommitted ones.",
+    "difficulty": "easy",
+    "tags": [
+      "journaling",
+      "wal",
+      "crash-consistency",
+      "advanced"
+    ]
+  },
+  {
+    "question": "During Journal recovery after a crash, how does the file system handle a journal transaction that has NO Commit record versus one that HAS a Commit record?",
+    "options": [
+      "Replays uncommitted ones; discards committed ones",
+      "Runs a full 4-hour fsck in both cases",
+      "Deletes the entire file associated with the transaction",
+      "Skips uncommitted; replays committed entries"
+    ],
+    "answer": 3,
+    "description": "No Commit record means the crash happened mid-log (safe to discard\u2014final disk blocks weren't touched yet); a Commit record means all logged updates are complete and safe to replay.",
+    "difficulty": "medium",
+    "tags": [
+      "journaling",
+      "recovery",
+      "wal",
+      "advanced"
+    ]
+  },
+  {
+    "question": "In ext4's default `data=ordered` mode, why does the Kernel write the new Data Block to disk BEFORE committing Metadata to the journal?",
+    "options": [
+      "Skips double-writing data, stops stale pointers",
+      "To double-write every data byte into the journal as well",
+      "To skip updating the Data Bitmap entirely",
+      "Because SSDs cannot write metadata blocks before data blocks"
+    ],
+    "answer": 0,
+    "description": "Full data journaling (data=journal) writes data twice (slow). data=ordered logs only metadata, but flushes data blocks first so committed metadata never points to stale/unwritten blocks.",
+    "difficulty": "hard",
+    "tags": [
+      "ext4",
+      "data-ordered",
+      "journaling",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How do Copy-on-Write (CoW) file systems like ZFS and Btrfs achieve crash consistency without a traditional redo Journal?",
+    "options": [
+      "They overwrite inodes in place using atomic CPU CAS instructions",
+      "Write new blocks, then atomically swap root",
+      "They store the entire file system inside the CPU L3 cache",
+      "They disable power-loss caching on the motherboard BIOS"
+    ],
+    "answer": 1,
+    "description": "Because live blocks are never overwritten in place, a crash before the final atomic root-pointer swap leaves the entire previous consistent tree completely intact (and makes snapshots nearly free).",
+    "difficulty": "medium",
+    "tags": [
+      "cow-filesystem",
+      "zfs",
+      "btrfs",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why can't an SSD overwrite a single 4 KB NAND Flash page in place like a magnetic HDD?",
+    "options": [
+      "Flash writes pages, but erases whole blocks",
+      "Because SATA and NVMe cables only transfer 1 MB blocks",
+      "Because SSDs lack a Flash Translation Layer",
+      "Because NAND Flash is volatile and loses data on reads"
+    ],
+    "answer": 0,
+    "description": "In NAND Flash, you can program (write) empty pages, but resetting bits back to 1 requires erasing an entire multi-megabyte Erase Block (hundreds of pages).",
+    "difficulty": "medium",
+    "tags": [
+      "ssd",
+      "nand-flash",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What is 'Write Amplification' on an SSD?",
+    "options": [
+      "Doubling SSD read speed using RAID-0 striping",
+      "1 page update forces copying/erasing whole block",
+      "Writing a file's permissions twice in the Superblock",
+      "Compressing data in the OS Page Cache before flushing"
+    ],
+    "answer": 1,
+    "description": "Because NAND erases at block granularity, garbage-collecting a partially stale block requires reading valid pages, erasing the block, and rewriting them\u2014multiplying physical writes.",
+    "difficulty": "medium",
+    "tags": [
+      "ssd",
+      "write-amplification",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What is the primary job of the FTL (Flash Translation Layer) inside an SSD controller?",
+    "options": [
+      "To format partitions into ext4 or NTFS automatically",
+      "Map LBAs to NAND pages, wear-level, GC",
+      "To translate Virtual Memory addresses into Physical RAM frames",
+      "To manage POSIX permissions and hard-link counts"
+    ],
+    "answer": 1,
+    "description": "The FTL hides NAND erase constraints from the OS by remapping logical block addresses (LBAs) dynamically, spreading wear evenly, and running background garbage collection.",
+    "difficulty": "easy",
+    "tags": [
+      "ftl",
+      "ssd",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why is Wear Leveling critical for SSD longevity?",
+    "options": [
+      "To keep the dentry cache warm inside Linux VFS",
+      "To prevent External Fragmentation in physical RAM",
+      "Because SSDs spin faster near the outer edge of the platter",
+      "NAND cells fail after finite erase cycles"
+    ],
+    "answer": 3,
+    "description": "Each flash cell degrades after a finite number of erase cycles; Wear Leveling distributes writes across all blocks so hot files don't kill one block early.",
+    "difficulty": "easy",
+    "tags": [
+      "ssd",
+      "wear-leveling",
+      "ftl",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What does the OS TRIM / DISCARD command tell an SSD when you delete a large file?",
+    "options": [
+      "To disable the SSD's internal DRAM cache",
+      "Which blocks are free so GC skips them",
+      "To immediately zero-out every byte of the file synchronously",
+      "To shrink the file system's Superblock size"
+    ],
+    "answer": 1,
+    "description": "Without TRIM, the SSD FTL doesn't know a file was deleted and keeps copying dead pages during garbage collection, worsening write amplification and slowing writes.",
+    "difficulty": "medium",
+    "tags": [
+      "ssd",
+      "trim",
+      "ftl",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What role does the VFS (Virtual File System) layer play in the Linux Kernel?",
+    "options": [
+      "It exposes uniform open/read/write syscalls across all FS types",
+      "It replaces the MMU for memory-mapped files",
+      "It encrypts all files on ext4 partitions automatically",
+      "It acts as the SSD's internal Flash Translation Layer"
+    ],
+    "answer": 0,
+    "description": "VFS defines abstract objects (superblock, inode, dentry, file) so User Space uses the exact same syscalls whether talking to ext4, XFS, NFS, or /proc.",
+    "difficulty": "easy",
+    "tags": [
+      "vfs",
+      "linux",
+      "file-systems",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How does Linux VFS's 'dentry cache' (dcache) accelerate file operations?",
+    "options": [
+      "It merges multiple hard links into one directory entry",
+      "It caches path-to-inode lookups in RAM, skipping disk walks",
+      "It pre-allocates 10 GB of Swap space on boot",
+      "It stores file contents directly inside CPU L1 registers"
+    ],
+    "answer": 1,
+    "description": "Resolving /usr/local/bin/python would otherwise require reading 4 directories from disk; the dentry cache keeps recent name -> inode mappings in RAM.",
+    "difficulty": "medium",
+    "tags": [
+      "vfs",
+      "dentry-cache",
+      "linux",
+      "performance",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why can running traditional HDD-style 'defragmentation' on an SSD actually be harmful?",
+    "options": [
+      "SSDs cannot read contiguous logical blocks sequentially",
+      "Defragmentation converts ext4 partitions into FAT32",
+      "SSDs have ~0 seek penalty, and rewriting wastes finite P/E cycles",
+      "Defragmentation deletes the Superblock on every run"
+    ],
+    "answer": 2,
+    "description": "HDDs suffer mechanical seek delays on fragmented files, whereas SSDs access scattered pages in microseconds\u2014so shuffling gigabytes just burns finite NAND flash life.",
+    "difficulty": "easy",
+    "tags": [
+      "ssd",
+      "defragmentation",
+      "performance",
+      "advanced"
+    ]
+  },
+  {
+    "question": "An SSD is 95% full and suddenly its random write speed drops by 5x. Which internal SSD mechanism is likely bottlenecking it?",
+    "options": [
+      "The HDD platter motor slowed down",
+      "The VFS dentry cache ran out of RAM",
+      "Heavy Garbage Collection + Write Amplification from few free blocks",
+      "The Superblock's magic number changed"
+    ],
+    "answer": 2,
+    "description": "When an SSD is nearly full, the FTL has very few clean erased blocks left and must constantly copy valid pages and erase blocks synchronously on incoming writes.",
+    "difficulty": "hard",
+    "tags": [
+      "ssd",
+      "garbage-collection",
+      "write-amplification",
+      "scenario",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why are File System Journals typically written to a circular, sequential region on disk?",
+    "options": [
+      "So hard links can point directly into the journal",
+      "Because VFS forbids random reads on SSDs",
+      "Sequential writes are much faster and easy to bound in size",
+      "Because circular regions never need a Superblock"
+    ],
+    "answer": 2,
+    "description": "A fixed-size circular log turns scattered metadata updates into fast sequential writes and automatically reclaims space once transactions are checkpointed.",
+    "difficulty": "medium",
+    "tags": [
+      "journaling",
+      "wal",
+      "performance",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Which summary accurately captures File System Internals and SSDs?",
+    "options": [
+      "fsck is faster than Journaling; SSDs overwrite 4 KB pages in place",
+      "data=ordered double-writes all file bytes; TRIM erases RAM",
+      "VFS replaces the FTL inside the SSD controller",
+      "Extents compact block lists; WAL/CoW ensure crash safety; FTL manages flash"
+    ],
+    "answer": 3,
+    "description": "Modern FSes use extents and VFS caching, ensure crash consistency via WAL/Journaling or CoW (ZFS/Btrfs), and rely on SSD FTLs (wear leveling, GC, TRIM) to handle NAND flash constraints.",
+    "difficulty": "easy",
+    "tags": [
+      "file-systems",
+      "journaling",
+      "ssd",
+      "summary",
+      "advanced"
+    ]
+  }
+]
+
+---
+# Advanced #5: I/O Subsystem & Page Cache (DMA, Page Cache, fsync, Zero-Copy sendfile)
+---
+
+[
+  {
+    "question": "How does DMA (Direct Memory Access) free the CPU during large disk or network transfers?",
+    "options": [
+      "The CPU copies each byte one word at a time using registers",
+      "The CPU disables User Mode until the SSD finishes reading",
+      "DMA stores all file transfers inside the L1 instruction cache",
+      "DMA copies between device and RAM directly"
+    ],
+    "answer": 3,
+    "description": "The CPU programs the DMA controller with source, destination, and byte count, then runs other tasks while DMA streams bytes directly to/from RAM and raises one interrupt on completion.",
+    "difficulty": "easy",
+    "tags": [
+      "dma",
+      "io",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What is the OS Page Cache?",
+    "options": [
+      "Unused RAM caching disk file pages",
+      "A hardware cache inside the SSD controller",
+      "The swap partition on disk used during Thrashing",
+      "A fixed 4 MB buffer inside the CPU MMU"
+    ],
+    "answer": 0,
+    "description": "Instead of leaving spare RAM idle, the Kernel caches recently read and written file blocks in RAM's Page Cache, turning repeated disk reads into nanosecond RAM hits.",
+    "difficulty": "easy",
+    "tags": [
+      "page-cache",
+      "memory",
+      "io",
+      "advanced"
+    ]
+  },
+  {
+    "question": "On a healthy Linux server, `free -h` shows only 150 MB in the 'free' column out of 32 GB RAM, while 'buff/cache' shows 24 GB. Is the server running out of memory?",
+    "options": [
+      "Yes, because the Kernel cannot evict Page Cache pages",
+      "No, because 24 GB is permanently reserved for the CPU TLB",
+      "Yes, it is seconds away from an OOM Killer crash",
+      "No; Page Cache reclaims cleanly on demand"
+    ],
+    "answer": 3,
+    "description": "Linux follows 'unused RAM is wasted RAM.' Clean Page Cache pages are immediately reclaimed whenever applications need memory, so check 'available' rather than 'free'.",
+    "difficulty": "easy",
+    "tags": [
+      "page-cache",
+      "linux",
+      "memory",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How does Page Cache Read-Ahead (Prefetching) speed up sequential file reads?",
+    "options": [
+      "Loads upcoming sequential blocks into RAM early",
+      "It skips reading from disk by predicting file bytes in User Space",
+      "It disables DMA to use faster CPU programmed I/O",
+      "It turns random 4 KB writes into synchronous fsync() calls"
+    ],
+    "answer": 0,
+    "description": "When the Kernel detects sequential access, it asynchronously fetches the next several blocks into the Page Cache ahead of time so subsequent read() calls hit RAM immediately.",
+    "difficulty": "easy",
+    "tags": [
+      "page-cache",
+      "read-ahead",
+      "performance",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why does a normal write() syscall return in microseconds on a slow HDD or SSD?",
+    "options": [
+      "Because write() only updates the directory filename string",
+      "Because DMA finishes writing to magnetic platters in 10 ns",
+      "Because write() bypasses RAM and writes to CPU registers",
+      "Writes Dirty pages to RAM, flushes later"
+    ],
+    "answer": 3,
+    "description": "Write-back caching marks modified Page Cache frames as Dirty in RAM and returns immediately; background kernel flusher threads write them to disk seconds later.",
+    "difficulty": "easy",
+    "tags": [
+      "page-cache",
+      "write-back",
+      "io",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What happens to Dirty pages sitting in the OS Page Cache if the server loses power before background flushers write them to disk?",
+    "options": [
+      "The file system Journal replays them from RAM on reboot",
+      "Buffered RAM writes are permanently lost",
+      "The MMU automatically saves them to the BIOS flash chip",
+      "DMA flushes them over the network after power loss"
+    ],
+    "answer": 1,
+    "description": "RAM is volatile; any writes not yet flushed to non-volatile disk (or battery-backed NVRAM) vanish on a sudden power cut.",
+    "difficulty": "easy",
+    "tags": [
+      "page-cache",
+      "durability",
+      "crash-consistency",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How does fdatasync(fd) improve performance over fsync(fd) for database WAL commits?",
+    "options": [
+      "fdatasync() runs completely in User Space without syscalls",
+      "fdatasync() skips writing the file data blocks to disk",
+      "fsync() flushes every file on the entire server at once",
+      "Skips mtime metadata if file size holds"
+    ],
+    "answer": 3,
+    "description": "fsync() flushes both data and all metadata (timestamps, permissions). If file size didn't change (e.g., pre-allocated WAL), fdatasync() skips updating mtime, saving an extra metadata write.",
+    "difficulty": "hard",
+    "tags": [
+      "fsync",
+      "fdatasync",
+      "databases",
+      "durability",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why do high-performance databases (like PostgreSQL or InnoDB) often open data files with `O_DIRECT` to bypass the OS Page Cache?",
+    "options": [
+      "Because O_DIRECT stores database tables inside CPU L2 cache",
+      "Because the OS Page Cache cannot cache files larger than 2 GB",
+      "Because O_DIRECT disables all disk permissions checks",
+      "Avoids double-caching; DB controls eviction"
+    ],
+    "answer": 3,
+    "description": "Databases maintain their own smart buffer pools (e.g., clock-sweep/2Q). Bypassing the OS Page Cache via O_DIRECT avoids storing two copies of every page and wasting CPU copies.",
+    "difficulty": "hard",
+    "tags": [
+      "o-direct",
+      "page-cache",
+      "databases",
+      "advanced"
+    ]
+  },
+  {
+    "question": "In the traditional `read(file)` followed by `write(socket)` loop to serve a static file, how many context switches and data copies happen per chunk?",
+    "options": [
+      "2 context switches and 1 data copy",
+      "4 context switches and 0 data copies",
+      "4 context switches and 4 data copies (2 DMA + 2 CPU)",
+      "1 context switch and 0 data copies"
+    ],
+    "answer": 2,
+    "description": "Each read()+write() pair crosses User/Kernel twice (4 switches) and copies: Disk->PageCache (DMA), PageCache->UserBuf (CPU), UserBuf->SocketBuf (CPU), SocketBuf->NIC (DMA).",
+    "difficulty": "medium",
+    "tags": [
+      "zero-copy",
+      "read-write",
+      "context-switch",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How does Linux's zero-copy `sendfile(out_fd, in_fd, ...)` eliminate User Space copies when serving a static file over a socket?",
+    "options": [
+      "It maps the SSD directly onto the client's remote RAM",
+      "It compresses the file in User Space before calling write()",
+      "It runs the entire web server inside the NIC firmware",
+      "Copies Page Cache to NIC in Kernel only"
+    ],
+    "answer": 3,
+    "description": "sendfile() stays inside Kernel Space (2 context switches total), and with Scatter-Gather DMA the NIC reads straight from Page Cache frames with zero CPU byte copies.",
+    "difficulty": "medium",
+    "tags": [
+      "sendfile",
+      "zero-copy",
+      "performance",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What does 'Scatter-Gather DMA' allow the NIC to do during a `sendfile()` call?",
+    "options": [
+      "Bypass the TCP 3-way handshake on port 80",
+      "Encrypt HTTP payloads using RSA inside the Ethernet cable",
+      "Combine multiple users' TCP connections into one UDP port",
+      "Reads Page Cache frames via descriptors"
+    ],
+    "answer": 3,
+    "description": "Instead of the CPU copying file pages into a contiguous socket buffer, the Kernel gives the NIC a list of (address, length) descriptors pointing straight to the Page Cache.",
+    "difficulty": "hard",
+    "tags": [
+      "scatter-gather",
+      "dma",
+      "sendfile",
+      "zero-copy",
+      "advanced"
+    ]
+  },
+  {
+    "question": "When CANNOT a web server use classic `sendfile()` directly on a file?",
+    "options": [
+      "When serving static MP4 or PNG files over plain HTTP",
+      "When the file is already cached in the OS Page Cache",
+      "When the file is larger than 10 MB",
+      "When User Space must gzip or TLS-encrypt"
+    ],
+    "answer": 3,
+    "description": "Because sendfile() never brings bytes into User Space, User Space cannot encrypt or compress them on the fly (unless using Kernel TLS `kTLS` or pre-compressed files).",
+    "difficulty": "medium",
+    "tags": [
+      "sendfile",
+      "zero-copy",
+      "tls",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why can calling `fsync()` on a cheap consumer SSD/HDD still occasionally lose data on sudden power loss?",
+    "options": [
+      "Because fsync() only flushes the dentry cache",
+      "Volatile drive DRAM may ack before flash",
+      "Because fsync() runs asynchronously in the background",
+      "Because SSDs never support non-volatile storage"
+    ],
+    "answer": 1,
+    "description": "Unless the OS issues a cache-flush/FUA command and the drive honors it (or has power-loss protection capacitors), a drive's internal DRAM cache can drop acknowledged writes.",
+    "difficulty": "hard",
+    "tags": [
+      "fsync",
+      "ssd",
+      "durability",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How does Linux `io_uring` improve disk and network I/O over traditional `epoll` + blocking thread pools?",
+    "options": [
+      "It disables DMA and uses CPU programmed I/O",
+      "It stores all files inside the CPU TLB",
+      "Shared ring buffers cut syscalls for async",
+      "It spawns 10,000 kernel threads per socket"
+    ],
+    "answer": 2,
+    "description": "io_uring maps lockless submission and completion ring buffers between User and Kernel space, supporting true asynchronous disk and network I/O with batched/zero syscalls.",
+    "difficulty": "hard",
+    "tags": [
+      "io_uring",
+      "async-io",
+      "linux",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What is the difference between Memory-Mapped I/O (MMIO) and Port-Mapped I/O (PMIO) at the hardware level?",
+    "options": [
+      "MMIO cannot be protected by Page Table permissions",
+      "MMIO maps device registers into RAM address space; PMIO uses IN/OUT",
+      "PMIO is faster than DMA for gigabyte transfers",
+      "MMIO is only for User Space; PMIO is only for SSDs"
+    ],
+    "answer": 1,
+    "description": "With MMIO, the CPU talks to device control registers using normal memory load/store instructions (protected by page tables); PMIO uses dedicated I/O port instructions.",
+    "difficulty": "hard",
+    "tags": [
+      "mmio",
+      "pmio",
+      "hardware",
+      "io",
+      "advanced"
+    ]
+  },
+  {
+    "question": "A video server streams 10 GB/s of static MP4 files via `read()` + `write()`, burning 80% CPU in kernel/user memory copies. What change fixes this?",
+    "options": [
+      "Switch to zero-copy sendfile() (or splice)",
+      "Shrink the TCP window size to 4 KB",
+      "Disable the OS Page Cache using O_DIRECT",
+      "Call fsync() after every socket write"
+    ],
+    "answer": 0,
+    "description": "Replacing read()+write() with sendfile() removes the User Space buffer copy and extra context switches, slashing CPU usage at high network throughput.",
+    "difficulty": "easy",
+    "tags": [
+      "sendfile",
+      "zero-copy",
+      "scenario",
+      "advanced"
+    ]
+  },
+  {
+    "question": "A storage benchmark writes 1 GB with `write()` in 0.2 s and claims '5 GB/s SSD speed!' on a 500 MB/s SSD. What flaw invalidates the benchmark?",
+    "options": [
+      "It measured RAM Page Cache speed, forgetting fsync()",
+      "It used DMA instead of Programmed I/O",
+      "It used 4 KB pages instead of 2 MB Huge Pages",
+      "It ran in Kernel Mode instead of User Mode"
+    ],
+    "answer": 0,
+    "description": "Without calling fsync() (or O_SYNC/O_DIRECT), write() only timed how fast the CPU copied 1 GB into the RAM Page Cache\u2014not actual SSD write speed.",
+    "difficulty": "easy",
+    "tags": [
+      "page-cache",
+      "fsync",
+      "benchmarking",
+      "scenario",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why does Kafka achieve extraordinary disk throughput even on spinning HDDs using sequential appends and `sendfile()`?",
+    "options": [
+      "Because Kafka disables the OS Page Cache",
+      "Because Kafka stores all messages inside CPU registers",
+      "Because Kafka forces fsync() on every single byte",
+      "Sequential I/O + Page Cache + sendfile()"
+    ],
+    "answer": 3,
+    "description": "Kafka appends sequentially to log segments (fast for disks), relies on the OS Page Cache for hot consumers, and uses sendfile() to stream directly from Page Cache to NIC.",
+    "difficulty": "medium",
+    "tags": [
+      "kafka",
+      "page-cache",
+      "sendfile",
+      "architecture",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What does 'Double Buffering' refer to when an application caches file data in its own User Space heap while reading via normal `read()`?",
+    "options": [
+      "Calling fsync() twice per transaction",
+      "Writing every file to two separate SSDs for RAID-1",
+      "Using two DMA controllers for one network card",
+      "Same bytes sit in both OS Page Cache and app heap, wasting RAM"
+    ],
+    "answer": 3,
+    "description": "Normal read() populates the OS Page Cache *and* copies into the app's own cache\u2014duplicating memory usage (why databases often use O_DIRECT).",
+    "difficulty": "medium",
+    "tags": [
+      "double-buffering",
+      "page-cache",
+      "o-direct",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Which summary accurately captures the I/O Subsystem and Page Cache?",
+    "options": [
+      "free -h showing low free RAM means Page Cache caused a crash",
+      "DMA offloads transfers; Page Cache speeds I/O; fsync persists; sendfile zero-copies",
+      "fdatasync() always writes slower than fsync() on pre-allocated WALs",
+      "PIO beats DMA for bulk I/O; sendfile() copies bytes twice into User Space"
+    ],
+    "answer": 1,
+    "description": "DMA frees the CPU, the Page Cache turns idle RAM into a fast disk cache, fsync/fdatasync guarantee durability, and sendfile() streams files without User Space copies.",
+    "difficulty": "easy",
+    "tags": [
+      "dma",
+      "page-cache",
+      "fsync",
+      "sendfile",
+      "summary",
+      "advanced"
+    ]
+  }
+]
+
+---
+# Advanced #6: Virtualization & Containers (Hypervisors, Namespaces, cgroups)
+---
+
+[
+  {
+    "question": "What is the fundamental architectural difference between a Virtual Machine (VM) and a Container?",
+    "options": [
+      "VMs run full Guest OSes; Containers share the Host Kernel",
+      "VMs share the Host Kernel; Containers boot their own Guest Kernel",
+      "Containers require Intel VT-x; VMs run purely in User Space",
+      "VMs cannot run on cloud servers; Containers only run on bare metal"
+    ],
+    "answer": 0,
+    "description": "A VM virtualizes physical hardware and boots an entire Guest OS kernel, whereas a Container is an isolated User Space process sharing the Host OS Kernel.",
+    "difficulty": "easy",
+    "tags": [
+      "virtualization",
+      "containers",
+      "vms",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why do Containers start in milliseconds with tiny memory overhead compared to VMs?",
+    "options": [
+      "They skip booting a Guest Kernel and share Host Page Cache",
+      "Because Containers skip allocating Virtual Memory Page Tables",
+      "Because VMs always emulate 32-bit CPUs in software",
+      "Because Containers run directly on the NIC without a CPU"
+    ],
+    "answer": 0,
+    "description": "Starting a container just forks a normal Host process inside namespaces\u2014no BIOS/UEFI, no kernel boot, and no duplicate kernel/driver RAM.",
+    "difficulty": "easy",
+    "tags": [
+      "containers",
+      "performance",
+      "vms",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How does a Type 1 (Bare-Metal) Hypervisor differ from a Type 2 (Hosted) Hypervisor?",
+    "options": [
+      "Type 1 runs inside a browser; Type 2 runs on the SSD",
+      "Type 1 runs directly on hardware; Type 2 runs atop a Host OS",
+      "Type 2 is used in cloud data centers; Type 1 is only for laptops",
+      "Type 1 cannot run Windows and Linux VMs simultaneously"
+    ],
+    "answer": 1,
+    "description": "Type 1 hypervisors (ESXi, Xen, Hyper-V, KVM) run directly on bare-metal hardware, while Type 2 hypervisors (VirtualBox, VMware Workstation) run as apps inside a Host OS.",
+    "difficulty": "easy",
+    "tags": [
+      "hypervisor",
+      "virtualization",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What do hardware extensions like Intel VT-x and AMD-V add to the CPU for Virtualization?",
+    "options": [
+      "Guest Ring-0 mode with clean hypervisor traps",
+      "Unlimited physical RAM frames for every container",
+      "Automatic translation of Windows syscalls into Linux syscalls",
+      "Built-in OverlayFS support inside the L1 cache"
+    ],
+    "answer": 0,
+    "description": "VT-x/AMD-V introduce VMX non-root mode so a Guest OS can run in its own Ring 0 safely, triggering a clean hardware VMExit trap to the hypervisor only on sensitive instructions.",
+    "difficulty": "medium",
+    "tags": [
+      "vt-x",
+      "amd-v",
+      "virtualization",
+      "hardware",
+      "advanced"
+    ]
+  },
+  {
+    "question": "With 2D hardware paging (Intel EPT / AMD RVI) inside a VM, why can a single TLB miss cost up to 24 memory accesses?",
+    "options": [
+      "Because EPT stores Page Tables on the SSD instead of RAM",
+      "Each of 4 Guest Page Table levels triggers a 4-level Host walk",
+      "Because the hypervisor copies the entire Guest RAM on each miss",
+      "Because VMs disable the MMU and walk Page Tables in Python"
+    ],
+    "answer": 1,
+    "description": "A 4-level Guest walk must translate each Guest Physical Address through the 4-level Host EPT\u2014multiplying walks (4\u00d74 + 4 + 4 = 24 accesses worst case), making TLB/Huge Pages vital in VMs.",
+    "difficulty": "hard",
+    "tags": [
+      "ept",
+      "slat",
+      "virtualization",
+      "paging",
+      "advanced"
+    ]
+  },
+  {
+    "question": "In Linux Containers, what is the distinct role of Namespaces versus cgroups?",
+    "options": [
+      "Both do the exact same resource throttling",
+      "Namespaces limit CPU/RAM; cgroups hide PIDs and networks",
+      "Namespaces isolate what you see; cgroups cap what you use",
+      "Namespaces emulate hardware; cgroups boot the Guest Kernel"
+    ],
+    "answer": 2,
+    "description": "Namespaces control visibility/isolation (PIDs, mounts, network, users), while cgroups control and account for physical resource consumption (CPU, RAM, I/O).",
+    "difficulty": "easy",
+    "tags": [
+      "namespaces",
+      "cgroups",
+      "containers",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Which Linux Namespace lets a containerized app believe it is PID 1 while the Host OS sees it as PID 24,891?",
+    "options": [
+      "Network Namespace (net)",
+      "PID Namespace (pid)",
+      "Mount Namespace (mnt)",
+      "UTS Namespace (uts)"
+    ],
+    "answer": 1,
+    "description": "PID namespaces virtualize the process ID tree: a process has PID 1 inside its container namespace while keeping a unique global PID on the Host.",
+    "difficulty": "easy",
+    "tags": [
+      "namespaces",
+      "pid-namespace",
+      "containers",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Which Linux Namespace gives each container its own isolated network stack, IP address, routing table, and port 80?",
+    "options": [
+      "Cgroup Namespace (cgroup)",
+      "Network Namespace (net)",
+      "User Namespace (user)",
+      "IPC Namespace (ipc)"
+    ],
+    "answer": 1,
+    "description": "Each Network Namespace (netns) has independent interfaces (lo, eth0/veth), IP addresses, iptables/nftables rules, and port bindings.",
+    "difficulty": "easy",
+    "tags": [
+      "namespaces",
+      "network-namespace",
+      "containers",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How do User Namespaces (userns) harden Linux Container security?",
+    "options": [
+      "They encrypt every syscall argument with TLS 1.3",
+      "They replace the Host Linux Kernel with a Guest Kernel",
+      "They map root (UID 0) inside to an unprivileged host UID",
+      "They give containers direct bare-metal access to GPU drivers"
+    ],
+    "answer": 2,
+    "description": "With User Namespaces, a process can appear as UID 0 (root) inside its container while remaining an unprivileged UID (like 100000) on the Host if it breaks out.",
+    "difficulty": "medium",
+    "tags": [
+      "namespaces",
+      "user-namespace",
+      "security",
+      "containers",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What happens when a process inside a container tries to allocate more RAM than its cgroup `memory.max` limit?",
+    "options": [
+      "The cgroup converts the RAM request into a Network Namespace",
+      "cgroup OOM killer kills a process inside it",
+      "The container automatically borrows infinite swap from neighbors",
+      "The entire Host server immediately crashes with Kernel Panic"
+    ],
+    "answer": 1,
+    "description": "cgroups enforce hard per-container memory ceilings; hitting memory.max triggers a cgroup-scoped OOM kill without taking down other containers or the Host.",
+    "difficulty": "medium",
+    "tags": [
+      "cgroups",
+      "oom-killer",
+      "containers",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How does OverlayFS allow 50 containers built from the same 200 MB Ubuntu image to consume almost zero extra disk space?",
+    "options": [
+      "50 containers share RO layers + tiny CoW layer",
+      "It stores all 50 containers inside a single Swap file",
+      "It runs all 50 containers inside the exact same PID namespace",
+      "It deletes the Ubuntu files as soon as each container boots"
+    ],
+    "answer": 0,
+    "description": "OverlayFS stacks immutable shared image layers (lowerdir) underneath a thin per-container writable layer (upperdir), copying files up only on write.",
+    "difficulty": "medium",
+    "tags": [
+      "overlayfs",
+      "copy-on-write",
+      "docker",
+      "containers",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why are VMs generally considered stronger than standard Containers for isolating untrusted multi-tenant code?",
+    "options": [
+      "Because VMs cannot use network interfaces or TCP sockets",
+      "Because Containers share physical RAM without Page Tables",
+      "VMs isolate a separate Guest Kernel behind a narrow hypervisor",
+      "Because VMs disable all CPU interrupts"
+    ],
+    "answer": 2,
+    "description": "Containers expose hundreds of Host Kernel syscalls; a single kernel exploit breaks out to the host. VMs add a second kernel + hardware hypervisor boundary.",
+    "difficulty": "medium",
+    "tags": [
+      "vms",
+      "containers",
+      "security",
+      "isolation",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why can't a native Windows Container run directly on a Linux Kernel host without a VM?",
+    "options": [
+      "Because Windows uses MAC addresses instead of IP addresses",
+      "Because Windows binaries cannot fit inside 4 KB pages",
+      "Because Linux cgroups only support Python and Go binaries",
+      "Containers share the Host Kernel; Windows apps need Win32 kernel"
+    ],
+    "answer": 3,
+    "description": "Since containers don't bring their own kernel, the Host Kernel must understand the container's system calls\u2014so Linux hosts run Linux containers and use a VM for Windows.",
+    "difficulty": "easy",
+    "tags": [
+      "containers",
+      "kernel",
+      "vms",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What security layer does `seccomp` (Secure Computing Mode) add to Docker/Kubernetes containers?",
+    "options": [
+      "It filters allowed Host Kernel syscalls to shrink attack surface",
+      "It caps container CPU shares under contention",
+      "It assigns each container a private virtual Ethernet pair",
+      "It encrypts OverlayFS layers on disk"
+    ],
+    "answer": 0,
+    "description": "seccomp-BPF blocks dangerous or unneeded syscalls (like kexec_load or reboot) before they ever reach vulnerable kernel code paths.",
+    "difficulty": "hard",
+    "tags": [
+      "seccomp",
+      "security",
+      "containers",
+      "syscalls",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What problem do MicroVMs (such as AWS Firecracker used in AWS Lambda) solve?",
+    "options": [
+      "They replace Linux Namespaces with Type 2 hypervisors",
+      "VM hardware isolation with ~125 ms fast boot",
+      "They allow 1,000 containers to share one Guest OS kernel",
+      "They run containers without any CPU or RAM"
+    ],
+    "answer": 1,
+    "description": "Firecracker strips out legacy BIOS/PCI/USB emulation so each function gets a genuine KVM hardware-isolated VM that boots in ~125 ms.",
+    "difficulty": "hard",
+    "tags": [
+      "microvm",
+      "firecracker",
+      "serverless",
+      "virtualization",
+      "advanced"
+    ]
+  },
+  {
+    "question": "You run `ps aux` on a Linux host and see a container's `nginx` process (PID 19402), yet `ps aux` inside the container shows `nginx` as PID 1. Why?",
+    "options": [
+      "The container is running inside a Type 1 VM hypervisor",
+      "Containers are Host processes viewed through a PID Namespace",
+      "nginx forked a second copy outside the container",
+      "The Host Kernel hides container processes unless root runs ps"
+    ],
+    "answer": 1,
+    "description": "There is no separate OS inside a container; the Host Kernel sees every container process normally, while the container's PID namespace restricts its own view.",
+    "difficulty": "easy",
+    "tags": [
+      "pid-namespace",
+      "containers",
+      "scenario",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How do two containers on the same Linux host typically communicate over the network when attached to a Docker bridge?",
+    "options": [
+      "Via shared Stack pointers in User Space",
+      "By writing directly to the Host Superblock",
+      "Via Type 1 hardware VMExits",
+      "veth pairs bridge netns to a host switch"
+    ],
+    "answer": 3,
+    "description": "Each container's Network Namespace gets one end of a virtual Ethernet (veth) pair, with the other end plugged into a virtual Linux bridge (e.g., docker0) on the host.",
+    "difficulty": "hard",
+    "tags": [
+      "veth",
+      "network-namespace",
+      "docker",
+      "containers",
+      "advanced"
+    ]
+  },
+  {
+    "question": "If a Host OS Kernel panics due to a buggy hardware driver, what happens to all running Containers vs. VMs on a separate physical host?",
+    "options": [
+      "Containers survive because they have their own Guest Kernels",
+      "Containers automatically migrate via OverlayFS to another host",
+      "Only containers exceeding cgroup cpu.max crash",
+      "All Containers on that Host crash immediately with the Host Kernel"
+    ],
+    "answer": 3,
+    "description": "Because all containers on a host share that single Host Kernel, a host kernel panic takes down every container on it simultaneously.",
+    "difficulty": "easy",
+    "tags": [
+      "containers",
+      "kernel-panic",
+      "isolation",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Which combination of Linux primitives makes up a standard Linux Container?",
+    "options": [
+      "Namespaces + cgroups + OverlayFS + seccomp/capabilities",
+      "Intel VT-x + EPT + Guest Kernel",
+      "Type 2 Hypervisor + NTFS + BIOS",
+      "Banker's Algorithm + Spinlocks + Swap"
+    ],
+    "answer": 0,
+    "description": "A Linux container isn't a single kernel feature\u2014it's a process wrapped in Namespaces (isolation), cgroups (limits), OverlayFS (layered rootfs), and seccomp/capabilities (security).",
+    "difficulty": "easy",
+    "tags": [
+      "containers",
+      "namespaces",
+      "cgroups",
+      "overlayfs",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Which summary accurately captures Virtualization and Containers?",
+    "options": [
+      "VMs virtualize hardware/kernels; Containers share Host Kernel via NS/cgroups",
+      "MicroVMs sacrifice hardware isolation for faster boot times",
+      "cgroups isolate PIDs while Namespaces throttle CPU and RAM",
+      "Containers boot separate kernels via EPT; VMs use Namespaces"
+    ],
+    "answer": 0,
+    "description": "VMs run full Guest OSes on hypervisors (with VT-x/EPT), whereas Containers share the Host Kernel using Namespaces, cgroups, and OverlayFS (with MicroVMs bridging the two).",
+    "difficulty": "easy",
+    "tags": [
+      "virtualization",
+      "containers",
+      "summary",
+      "advanced"
+    ]
+  }
+]
+
+---
+# Advanced #7: OS Performance & Debugging (Syscall Tracing, vmstat, OOM Killer, Load Avg)
+---
+
+[
+  {
+    "question": "In Linux (`uptime` or `top`), what does the Load Average (1m, 5m, 15m) actually measure?",
+    "options": [
+      "The percentage of physical RAM currently used by the Page Cache",
+      "Average Runnable (R) + D-state tasks",
+      "Average CPU clock frequency across all cores in GHz",
+      "The total number of Zombie processes waiting on wait()"
+    ],
+    "answer": 1,
+    "description": "Linux Load Average counts both CPU-demanding tasks (R) and tasks blocked in uninterruptible disk/NFS I/O (D)\u2014so high load does not always mean high CPU usage.",
+    "difficulty": "medium",
+    "tags": [
+      "load-average",
+      "linux",
+      "debugging",
+      "advanced"
+    ]
+  },
+  {
+    "question": "A 16-core Linux server reports a Load Average of 8.0, while a 2-core server reports 8.0. How healthy is each machine?",
+    "options": [
+      "Both machines are 4x overloaded equally",
+      "16-core is crashing; 2-core has plenty of idle headroom",
+      "16-core is ~50% busy; 2-core is 4x overloaded",
+      "Load Average is independent of CPU core count"
+    ],
+    "answer": 2,
+    "description": "Load Average must be divided by CPU core count: 8 / 16 = 0.5 per core (healthy), whereas 8 / 2 = 4.0 per core (heavy queuing).",
+    "difficulty": "easy",
+    "tags": [
+      "load-average",
+      "cpu",
+      "debugging",
+      "advanced"
+    ]
+  },
+  {
+    "question": "A server shows Load Average = 28.0, yet CPU usage is 96% idle (`0% us, 1% sy`). What is the most likely culprit?",
+    "options": [
+      "Too many processes sitting in User Mode Waiting for a CondVar",
+      "Tasks stuck in D-state on slow disk/NFS",
+      "A TCP SYN flood on port 80",
+      "A single-threaded Python infinite loop burning 100% CPU"
+    ],
+    "answer": 1,
+    "description": "Tasks stuck in kernel I/O (state D, e.g., hung NFS server or failing SSD) count toward Load Average while consuming zero CPU\u2014causing high load + idle CPUs.",
+    "difficulty": "medium",
+    "tags": [
+      "load-average",
+      "d-state",
+      "nfs",
+      "scenario",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why does `kill -9 <pid>` fail to immediately terminate a process stuck in Uninterruptible Sleep (`D` state)?",
+    "options": [
+      "Because D-state processes are already dead Zombies",
+      "Because D-state processes run inside a separate VM",
+      "Because SIGKILL is ignored by User Space signal handlers",
+      "Blocked in kernel I/O until driver finishes"
+    ],
+    "answer": 3,
+    "description": "Signals are delivered when returning from Kernel Mode or exiting interruptible sleep; a D-state task cannot wake for signals until its underlying hardware/driver I/O completes or fails.",
+    "difficulty": "hard",
+    "tags": [
+      "d-state",
+      "sigkill",
+      "debugging",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What does `strace` on Linux inspect?",
+    "options": [
+      "Physical RAM fragmentation across 4 KB frames",
+      "Syscalls made by a process with args/returns",
+      "BGP routing updates between Autonomous Systems",
+      "CPU L1/L2 cache miss rates per C function"
+    ],
+    "answer": 1,
+    "description": "strace uses ptrace to intercept every system call entry and exit\u2014ideal for seeing missing config files (ENOENT), failed connects, or slow blocking syscalls.",
+    "difficulty": "easy",
+    "tags": [
+      "strace",
+      "syscalls",
+      "debugging",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why is attaching `strace` to a busy high-throughput production service dangerous?",
+    "options": [
+      "Because strace disables the CPU MMU and TLB",
+      "Because strace automatically deletes open file descriptors",
+      "ptrace stops app twice per syscall (10x-50x)",
+      "Because strace triggers the Linux OOM Killer immediately"
+    ],
+    "answer": 2,
+    "description": "Each syscall under ptrace requires two extra context switches between the traced process and strace, severely throttling syscall-heavy production apps (prefer eBPF/perf).",
+    "difficulty": "medium",
+    "tags": [
+      "strace",
+      "ptrace",
+      "production",
+      "advanced"
+    ]
+  },
+  {
+    "question": "When debugging a slow service, how does `perf` (CPU Flame Graphs) complement `strace`?",
+    "options": [
+      "perf only works on UDP sockets; strace only works on disks",
+      "perf logs every open() path; strace profiles CPU math loops",
+      "Both use ptrace to pause the process on every instruction",
+      "perf samples CPU stacks; strace logs syscalls"
+    ],
+    "answer": 3,
+    "description": "perf uses hardware performance counters/timers to sample where CPU time is spent (great for User/Kernel CPU hotspots), whereas strace inspects exact syscall arguments and errors.",
+    "difficulty": "medium",
+    "tags": [
+      "perf",
+      "strace",
+      "profiling",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Why has `eBPF` revolutionized Linux production observability compared to `strace`?",
+    "options": [
+      "It disables hardware interrupts while collecting logs",
+      "It replaces TCP with shared memory pipes",
+      "It moves the entire Linux Kernel into User Space JavaScript",
+      "Runs verified in-kernel probes at near-zero cost"
+    ],
+    "answer": 3,
+    "description": "eBPF programs are verified for safety by the Kernel and JIT-compiled in-kernel, aggregating syscall latencies and histograms without pausing the app via ptrace.",
+    "difficulty": "medium",
+    "tags": [
+      "ebpf",
+      "observability",
+      "linux",
+      "advanced"
+    ]
+  },
+  {
+    "question": "In `vmstat`, you see `us = 8%`, `sy = 88%`, and `cs = 450,000` (context switches/sec). What is the server spending its time doing?",
+    "options": [
+      "Swapping memory pages to disk via si/so",
+      "Computing heavy User Space scientific math",
+      "Waiting idly on slow spinning hard drives",
+      "Kernel overhead (syscalls, locks, switches)"
+    ],
+    "answer": 3,
+    "description": "Sky-high system/kernel CPU (`sy`) combined with hundreds of thousands of context switches (`cs`) points to excessive syscalls, unbuffered tiny I/O, or lock thrashing.",
+    "difficulty": "medium",
+    "tags": [
+      "vmstat",
+      "syscalls",
+      "context-switch",
+      "debugging",
+      "advanced"
+    ]
+  },
+  {
+    "question": "In `vmstat`, `r = 1`, `b = 14`, `wa = 78%`, and `si = 0, so = 0`. What is bottlenecking the system?",
+    "options": [
+      "Memory Thrashing (heavy swapping to disk)",
+      "User Space CPU saturation",
+      "Lack of hardware Timer Interrupts",
+      "Storage I/O latency (tasks blocked on disk)"
+    ],
+    "answer": 3,
+    "description": "High blocked processes (`b=14`) and high I/O wait (`wa=78%`) with zero swap activity (`si=so=0`) indicate a disk/storage I/O bottleneck, not memory thrashing.",
+    "difficulty": "medium",
+    "tags": [
+      "vmstat",
+      "io-wait",
+      "debugging",
+      "advanced"
+    ]
+  },
+  {
+    "question": "In `vmstat`, which columns directly confirm that a machine is actively Thrashing (swapping memory to/from disk)?",
+    "options": [
+      "`si` (swap-in) and `so` (swap-out) spiking",
+      "`free` and `buff`",
+      "`us` and `id`",
+      "`r` and `in`"
+    ],
+    "answer": 0,
+    "description": "Seeing sustained non-zero `si` (pages read from swap) and `so` (pages written to swap) proves RAM is oversubscribed and actively thrashing.",
+    "difficulty": "easy",
+    "tags": [
+      "vmstat",
+      "thrashing",
+      "swap",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What does 'Memory Overcommit' mean in Linux?",
+    "options": [
+      "Forcing every process to lock all its pages into RAM",
+      "Doubling the size of the Page Cache beyond physical RAM",
+      "Allowing virtual allocations past physical RAM",
+      "Disabling Virtual Memory so apps share physical addresses"
+    ],
+    "answer": 2,
+    "description": "Linux overcommits virtual address space optimistically because programs (and CoW forks) rarely touch every byte they allocate\u2014though if they all touch it at once, the OOM Killer steps in.",
+    "difficulty": "medium",
+    "tags": [
+      "overcommit",
+      "virtual-memory",
+      "oom-killer",
+      "advanced"
+    ]
+  },
+  {
+    "question": "When does the Linux OOM (Out-Of-Memory) Killer trigger?",
+    "options": [
+      "Whenever a process calls fork() with Copy-on-Write",
+      "Whenever the `free` column in `free -h` drops below 10%",
+      "RAM + swap exhausted, cache irreclaimable",
+      "Every time a Minor Page Fault occurs"
+    ],
+    "answer": 2,
+    "description": "Only after the Kernel exhausts swap and reclaims all droppable Page Cache without satisfying a memory allocation does the OOM Killer sacrifice a process.",
+    "difficulty": "easy",
+    "tags": [
+      "oom-killer",
+      "memory",
+      "linux",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How does the Linux OOM Killer decide which process to terminate when memory runs out?",
+    "options": [
+      "Highest `oom_score` (RAM used + adj)",
+      "It kills whichever process has the smallest Virtual Memory size",
+      "It always kills PID 1 (init/systemd) first",
+      "It terminates all processes running in User Mode"
+    ],
+    "answer": 0,
+    "description": "The kernel scores each process primarily by RSS/swap usage (`oom_score`) plus admin tuning (`oom_score_adj`, e.g., -1000 protects critical daemons) and kills the highest scorer.",
+    "difficulty": "medium",
+    "tags": [
+      "oom-killer",
+      "oom-score",
+      "linux",
+      "advanced"
+    ]
+  },
+  {
+    "question": "What does `%wa` (I/O Wait) in `top` or `vmstat` actually measure?",
+    "options": [
+      "Time spent waiting for a Mutex in User Space",
+      "Total latency of network TCP packets in milliseconds",
+      "Percentage of CPU time actively executing disk driver code",
+      "Idle CPU time while tasks await block I/O"
+    ],
+    "answer": 3,
+    "description": "I/O Wait is a sub-category of *idle* CPU time: the CPU had nothing else runnable to do and sat idle specifically because at least one task was waiting on local disk I/O.",
+    "difficulty": "hard",
+    "tags": [
+      "io-wait",
+      "top",
+      "vmstat",
+      "advanced"
+    ]
+  },
+  {
+    "question": "How can you tell a true Application Memory Leak apart from healthy Linux Page Cache growth?",
+    "options": [
+      "In a memory leak, `buff/cache` grows; in Page Cache, RSS grows",
+      "Both look identical and always trigger the OOM Killer",
+      "Memory leaks only increase Swap `si` without changing RSS",
+      "Leaks grow RSS to OOM; Page Cache reclaims"
+    ],
+    "answer": 3,
+    "description": "A leaking process keeps allocating anonymous heap pages (its private RSS climbs steadily and can't be dropped), whereas Page Cache is clean/reclaimable and keeps `available` RAM healthy.",
+    "difficulty": "medium",
+    "tags": [
+      "memory-leak",
+      "page-cache",
+      "rss",
+      "debugging",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Which metric in `iostat -xz` directly reveals whether your storage device's queue is saturated with slow requests?",
+    "options": [
+      "`await` (avg ms per I/O including queue) and `%util`",
+      "`Load Average`",
+      "`cs` (context switches)",
+      "`oom_score_adj`"
+    ],
+    "answer": 0,
+    "description": "`await` shows total time (queue wait + service time) per disk request in milliseconds, and `aqu-sz` / `%util` show queue depth and saturation.",
+    "difficulty": "medium",
+    "tags": [
+      "iostat",
+      "disk-io",
+      "debugging",
+      "advanced"
+    ]
+  },
+  {
+    "question": "A Java backend abruptly vanishes; `dmesg` shows `Out of memory: Killed process 4120 (java) total-vm:16GB anon-rss:14GB`. What happened?",
+    "options": [
+      "The user ran `kill -9` on a Zombie process",
+      "The Kernel OOM Killer terminated Java after RAM exhaustion",
+      "Java hit a Segmentation Fault in a User Space Guard Page",
+      "CFS bandwidth throttling paused Java for 5 seconds"
+    ],
+    "answer": 1,
+    "description": "The Linux OOM Killer logs the exact victim PID, virtual size, and anonymous RSS in the kernel ring buffer (`dmesg` / journalctl) when reclaiming memory under exhaustion.",
+    "difficulty": "easy",
+    "tags": [
+      "oom-killer",
+      "dmesg",
+      "debugging",
+      "scenario",
+      "advanced"
+    ]
+  },
+  {
+    "question": "A microservice has normal CPU (`20%`) and normal RAM, yet `vmstat` shows `sy = 18%` and `strace -c` reveals 90% of time is spent in `futex()` calls. What is the bottleneck?",
+    "options": [
+      "Heavy lock/mutex contention between threads",
+      "A broken SSD FTL controller",
+      "Disk fragmentation on ext4",
+      "DNS lookup timeouts over UDP 53"
+    ],
+    "answer": 0,
+    "description": "High time spent in `futex()` syscalls is the smoking gun for threads colliding and sleeping/waking constantly on contended User Space mutexes or condition variables.",
+    "difficulty": "hard",
+    "tags": [
+      "futex",
+      "strace",
+      "lock-contention",
+      "scenario",
+      "advanced"
+    ]
+  },
+  {
+    "question": "Which summary accurately captures OS Performance and Debugging?",
+    "options": [
+      "Load Avg counts R+D; vmstat spots CPU/IO/swap; eBPF/perf profile safely",
+      "High %wa means the CPU is saturated by heavy User Space math",
+      "Load Avg ignores D-state I/O; strace has zero production overhead",
+      "OOM Killer triggers whenever Page Cache exceeds 50% of RAM"
+    ],
+    "answer": 0,
+    "description": "Load Average tracks R+D tasks, vmstat pinpoints CPU vs. syscall vs. disk vs. swap bottlenecks, eBPF/perf profile production safely, and the OOM Killer acts only on true RAM exhaustion.",
+    "difficulty": "easy",
+    "tags": [
+      "performance",
+      "debugging",
+      "vmstat",
+      "oom-killer",
+      "summary",
+      "advanced"
+    ]
+  }
+]
